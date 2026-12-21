@@ -1,5 +1,7 @@
 import { validate, draw } from './lottery.js';
 import { updateSlots } from './slot-edit.js';
+import { sortResults } from './result-sort.js';
+const resultSort = new Map();
 const selectedSlots = new Set();
 const $ = (id) => document.getElementById(id),
   ns = 'http://www.w3.org/2000/svg';
@@ -330,32 +332,73 @@ function render() {
     }
   }
 
-  const rows = results.filter((r) => r.floor === active);
+  renderResults();
+}
+function renderResults() {
+  const sorting = resultSort.get(active);
+  let rows = results.filter((r) => r.floor === active);
+  if (sorting) rows = sortResults(rows, sorting.field, sorting.direction);
   $('results').replaceChildren();
   if (!rows.length) {
     $('results').textContent = '尚未抽籤';
     return;
   }
   const table = document.createElement('table');
-  for (const row of [
-    ['輪次', '順位', '使用人', '車牌', '車種', '車位'],
-    ...rows.map((r) => [
+  const thead = document.createElement('thead');
+  const headings = document.createElement('tr');
+  for (const [field, label] of [
+    ['round', '輪次'],
+    ['rank', '順位'],
+    ['user', '使用人'],
+    ['plate', '車牌'],
+    ['type', '車種'],
+    ['slot', '車位'],
+  ]) {
+    const th = document.createElement('th');
+    th.scope = 'col';
+    const current = sorting?.field === field;
+    th.setAttribute(
+      'aria-sort',
+      current
+        ? sorting.direction === 'asc'
+          ? 'ascending'
+          : 'descending'
+        : 'none',
+    );
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.sortField = field;
+    button.textContent = `${label} ${current ? (sorting.direction === 'asc' ? '▲' : '▼') : '↕'}`;
+    button.onclick = () => {
+      resultSort.set(active, {
+        field,
+        direction: current && sorting.direction === 'asc' ? 'desc' : 'asc',
+      });
+      renderResults();
+      $('results').querySelector(`[data-sort-field="${field}"]`).focus();
+    };
+    th.append(button);
+    headings.append(th);
+  }
+  thead.append(headings);
+  const tbody = document.createElement('tbody');
+  for (const r of rows) {
+    const tr = document.createElement('tr');
+    for (const value of [
       r.round,
       r.rank,
       r.user,
       r.plate,
       r.type,
       r.slot ?? '未分配',
-    ]),
-  ]) {
-    const tr = document.createElement('tr');
-    for (const value of row) {
+    ]) {
       const td = document.createElement('td');
       td.textContent = value;
       tr.append(td);
     }
-    table.append(tr);
+    tbody.append(tr);
   }
+  table.append(thead, tbody);
   $('results').append(table);
 }
 function edit(selection) {
