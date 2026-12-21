@@ -2,6 +2,7 @@ import { validate, draw } from './lottery.js';
 import { updateSlots } from './slot-edit.js';
 import { sortResults } from './result-sort.js';
 import { formatSlot } from './result-format.js';
+import { attributeSetKey, slotColors } from './slot-colors.js';
 const resultSort = new Map();
 const selectedSlots = new Set();
 const $ = (id) => document.getElementById(id),
@@ -185,6 +186,7 @@ function render() {
   $('map').replaceChildren(svg);
   const centers = new Map();
   const geometry = new Map();
+  const colors = slotColors(config.floors);
   const matches = [...svg.querySelectorAll('[data-slot-id], [id]')];
   for (const slot of floor.slots) {
     const el = matches.find(
@@ -192,6 +194,11 @@ function render() {
     );
     if (!el) continue;
     el.setAttribute('data-slot-id', slot.id);
+    const color = colors.get(attributeSetKey(slot.attributes));
+    const shapes = 'rect, path, circle, ellipse, polygon, polyline';
+    if (el.matches(shapes)) el.setAttribute('fill', color);
+    for (const shape of el.querySelectorAll(shapes))
+      shape.setAttribute('fill', color);
     el.classList.toggle('selected-slot', selectedSlots.has(slot.id));
     el.onclick = (event) => {
       event.stopPropagation();
