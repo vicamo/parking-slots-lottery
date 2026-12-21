@@ -29,8 +29,8 @@ def walking_distance(x, aisle_y):
 def main():
     path = ROOT / "examples/parking.json"
     config = json.loads(path.read_text())
-    for floor in config["floors"]:
-        root = ET.parse(ROOT / f"examples/{floor['id']}.svg").getroot()
+    for area in config["areas"]:
+        root = ET.parse(ROOT / f"examples/{area['id']}.svg").getroot()
         bands = {}
         for group in root.findall("svg:g", NS):
             slot_id = group.get("data-slot-id")
@@ -43,12 +43,12 @@ def main():
             # All bays have the same short approach to their facing aisle.
             bands[slot_id] = int(walking_distance(x, aisle) // BAND_WIDTH)
         ranks = {band: rank for rank, band in enumerate(sorted(set(bands.values())))}
-        for slot in floor["slots"]:
+        for slot in area["slots"]:
             slot["preference"] = ranks[bands[slot["id"]]] + sum(
                 ATTRIBUTE_OFFSETS.get(attribute, 0) for attribute in slot["attributes"]
             )
-        by_id = {slot["id"]: slot for slot in floor["slots"]}
-        prefix = floor["id"] + "-"
+        by_id = {slot["id"]: slot for slot in area["slots"]}
+        prefix = area["id"] + "-"
         assert by_id[prefix + "D03"]["preference"] == by_id[prefix + "F01"]["preference"]
     path.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n")
 

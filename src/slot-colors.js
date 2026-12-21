@@ -2,11 +2,11 @@ export function attributeSetKey(attributes) {
   return JSON.stringify([...new Set(attributes)].sort());
 }
 
-export function slotColors(floors) {
+export function slotColors(areas) {
   const keys = [
     ...new Set(
-      floors.flatMap((floor) =>
-        floor.slots.map((slot) => attributeSetKey(slot.attributes)),
+      areas.flatMap((area) =>
+        area.slots.map((slot) => attributeSetKey(slot.attributes)),
       ),
     ),
   ].sort();
