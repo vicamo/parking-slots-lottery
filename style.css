@@ -185,3 +185,26 @@ td {
   min-width: max-content;
   white-space: nowrap;
 }
+
+.lottery-rules,
+.lottery-rules ol {
+  counter-reset: rule;
+  list-style: none;
+  padding-left: 0;
+}
+.lottery-rules ol {
+  margin-top: 8px;
+}
+.lottery-rules li {
+  counter-increment: rule;
+  position: relative;
+  padding-left: 4.5em;
+  margin-bottom: 8px;
+  line-height: 1.7;
+}
+.lottery-rules li::before {
+  content: counters(rule, '.') '.';
+  position: absolute;
+  left: 0;
+  font-variant-numeric: tabular-nums;
+}
