@@ -55,9 +55,26 @@
         </div>
         <article>
           <h2>抽籤規則</h2>
-          <p>
-            各樓層獨立抽籤；逐輪打亂仍有需求的使用人。依順位選擇涵蓋全部必要屬性的車位，喜好順序數字越小越優先。未分配者仍可參與下一輪。普通車種無屬性限制，因此也可能分到特殊車位。
-          </p>
+          <ol class="lottery-rules" role="list">
+            <li>各區塊／樓層使用自己的車位與需求名單，獨立抽籤。</li>
+            <li>從第一車位需求開始，每輪只處理各使用人的該輪需求。</li>
+            <li>隨機排列本輪有需求的使用人，決定本輪權利順位。</li>
+            <li>
+              依權利順位，從尚未分配的車位中篩選完全涵蓋需求屬性的車位。
+              <ol role="list">
+                <li>在符合需求的車位中選擇喜好順序最前的一個。</li>
+                <li>
+                  無符合需求的車位，在所有剩餘車位選擇喜好順序最前的一個。
+                </li>
+              </ol>
+            </li>
+            <li>
+              分配成功後，該車位不再參與後續分配；沒有剩餘車位時，立即結束該樓層分配與後續輪次抽籤，尚未處理的需求列為未分配。
+            </li>
+            <li>
+              若仍有剩餘車位，本輪處理完成後再處理第二、第三等需求，每輪重新抽權利順位，直到所有需求處理完畢或車位耗盡。
+            </li>
+          </ol>
           <label
             >同喜好順序
             <select id="tie">
@@ -77,16 +94,42 @@
               accept=".svg,image/svg+xml" /></label
           ><label
             ><input type="checkbox" id="showResults" checked />結果圖層</label
-          ><label
-            ><input type="checkbox" id="showLinks" checked />相鄰關係</label
-          >
+          ><label><input type="checkbox" id="showLinks" />相鄰關係</label>
         </div>
         <p>
           點選車位編輯屬性、喜好順序與相鄰關係。SVG 元素以 data-slot-id 或 id
-          對應車位 ID。
+          對應車位 ID。拖曳非車位區域可平移圖面。按住 Ctrl／⌘
+          點擊可增減選取，多選時僅能統一修改屬性與喜好順序。
         </p>
         <div class="columns map-layout">
           <div id="map"></div>
+          <div class="zoom-controls" role="group" aria-label="平面圖縮放">
+            <button
+              type="button"
+              id="zoomIn"
+              aria-label="放大平面圖"
+              title="放大"
+            >
+              +
+            </button>
+            <button
+              type="button"
+              id="zoomOut"
+              aria-label="縮小平面圖"
+              title="縮小"
+            >
+              −
+            </button>
+            <button
+              type="button"
+              id="zoomReset"
+              aria-label="重設為符合寬度"
+              title="符合寬度"
+            >
+              =
+            </button>
+            <output id="zoomLevel" aria-live="polite">100%</output>
+          </div>
           <article id="editor">選擇車位以編輯</article>
         </div>
         <article>

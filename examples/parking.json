@@ -2,244 +2,875 @@
   "schemaVersion": 1,
   "vehicleTypes": {
     "普通": [],
-    "充電": ["充電"],
-    "無障礙": ["無障礙"],
-    "重機": ["重機"]
+    "充電": [
+      {
+        "name": "充電",
+        "emoji": "⚡"
+      }
+    ],
+    "無障礙": [
+      {
+        "name": "無障礙",
+        "emoji": "♿"
+      }
+    ],
+    "重機": [
+      {
+        "name": "重機",
+        "emoji": "🏍️"
+      }
+    ]
   },
   "floors": [
     {
       "id": "B1",
-      "name": "B1 機車停車場",
+      "name": "B1 六分區停車場",
       "slots": [
         {
-          "id": "B1-01",
-          "attributes": ["充電"],
-          "preference": 0,
-          "leftRight": ["B1-02"],
-          "frontBack": ["B1-09"]
+          "id": "B1-A01",
+          "attributes": [],
+          "preference": 10,
+          "leftRight": ["B1-A02"],
+          "frontBack": []
         },
         {
-          "id": "B1-02",
-          "attributes": ["充電"],
-          "preference": 0,
-          "leftRight": ["B1-01", "B1-03"],
-          "frontBack": ["B1-10"]
+          "id": "B1-A02",
+          "attributes": [],
+          "preference": 9,
+          "leftRight": ["B1-A01", "B1-A03"],
+          "frontBack": []
         },
         {
-          "id": "B1-03",
+          "id": "B1-A03",
+          "attributes": ["重機"],
+          "preference": 108,
+          "leftRight": ["B1-A02", "B1-A04"],
+          "frontBack": []
+        },
+        {
+          "id": "B1-A04",
+          "attributes": ["重機"],
+          "preference": 107,
+          "leftRight": ["B1-A03", "B1-A05"],
+          "frontBack": []
+        },
+        {
+          "id": "B1-A05",
+          "attributes": ["重機"],
+          "preference": 106,
+          "leftRight": ["B1-A04", "B1-A06"],
+          "frontBack": []
+        },
+        {
+          "id": "B1-A06",
+          "attributes": ["重機"],
+          "preference": 105,
+          "leftRight": ["B1-A05", "B1-A07"],
+          "frontBack": []
+        },
+        {
+          "id": "B1-A07",
+          "attributes": ["重機"],
+          "preference": 104,
+          "leftRight": ["B1-A06", "B1-A08"],
+          "frontBack": []
+        },
+        {
+          "id": "B1-A08",
+          "attributes": ["重機"],
+          "preference": 105,
+          "leftRight": ["B1-A07", "B1-A09"],
+          "frontBack": []
+        },
+        {
+          "id": "B1-A09",
+          "attributes": ["重機"],
+          "preference": 106,
+          "leftRight": ["B1-A08", "B1-A10"],
+          "frontBack": []
+        },
+        {
+          "id": "B1-A10",
+          "attributes": ["重機"],
+          "preference": 107,
+          "leftRight": ["B1-A09", "B1-A11"],
+          "frontBack": []
+        },
+        {
+          "id": "B1-A11",
+          "attributes": ["重機"],
+          "preference": 108,
+          "leftRight": ["B1-A10", "B1-A12"],
+          "frontBack": []
+        },
+        {
+          "id": "B1-A12",
+          "attributes": [],
+          "preference": 9,
+          "leftRight": ["B1-A11", "B1-A13"],
+          "frontBack": []
+        },
+        {
+          "id": "B1-A13",
+          "attributes": [],
+          "preference": 10,
+          "leftRight": ["B1-A12"],
+          "frontBack": []
+        },
+        {
+          "id": "B1-B01",
+          "attributes": [],
+          "preference": 10,
+          "leftRight": ["B1-B02"],
+          "frontBack": ["B1-B06"]
+        },
+        {
+          "id": "B1-B02",
+          "attributes": [],
+          "preference": 9,
+          "leftRight": ["B1-B01", "B1-B03"],
+          "frontBack": ["B1-B06"]
+        },
+        {
+          "id": "B1-B03",
+          "attributes": [],
+          "preference": 8,
+          "leftRight": ["B1-B02", "B1-B04"],
+          "frontBack": ["B1-B07"]
+        },
+        {
+          "id": "B1-B04",
+          "attributes": [],
+          "preference": 7,
+          "leftRight": ["B1-B03", "B1-B05"],
+          "frontBack": ["B1-B07"]
+        },
+        {
+          "id": "B1-B05",
+          "attributes": [],
+          "preference": 6,
+          "leftRight": ["B1-B04"],
+          "frontBack": []
+        },
+        {
+          "id": "B1-B06",
           "attributes": ["無障礙"],
-          "preference": 0,
-          "leftRight": ["B1-02", "B1-04"],
-          "frontBack": ["B1-11"]
+          "preference": 300,
+          "leftRight": ["B1-B07"],
+          "frontBack": ["B1-B01", "B1-B02"]
         },
         {
-          "id": "B1-04",
+          "id": "B1-B07",
+          "attributes": ["無障礙"],
+          "preference": 301,
+          "leftRight": ["B1-B06"],
+          "frontBack": ["B1-B03", "B1-B04"]
+        },
+        {
+          "id": "B1-C01",
+          "attributes": [],
+          "preference": 6,
+          "leftRight": ["B1-C02"],
+          "frontBack": ["B1-C06"]
+        },
+        {
+          "id": "B1-C02",
+          "attributes": [],
+          "preference": 7,
+          "leftRight": ["B1-C01", "B1-C03"],
+          "frontBack": ["B1-C07"]
+        },
+        {
+          "id": "B1-C03",
+          "attributes": [],
+          "preference": 8,
+          "leftRight": ["B1-C02", "B1-C04"],
+          "frontBack": ["B1-C08"]
+        },
+        {
+          "id": "B1-C04",
+          "attributes": [],
+          "preference": 9,
+          "leftRight": ["B1-C03", "B1-C05"],
+          "frontBack": ["B1-C09"]
+        },
+        {
+          "id": "B1-C05",
+          "attributes": [],
+          "preference": 10,
+          "leftRight": ["B1-C04"],
+          "frontBack": ["B1-C10"]
+        },
+        {
+          "id": "B1-C06",
+          "attributes": ["充電"],
+          "preference": 202,
+          "leftRight": ["B1-C07"],
+          "frontBack": ["B1-C01"]
+        },
+        {
+          "id": "B1-C07",
+          "attributes": ["充電"],
+          "preference": 203,
+          "leftRight": ["B1-C06", "B1-C08"],
+          "frontBack": ["B1-C02"]
+        },
+        {
+          "id": "B1-C08",
+          "attributes": ["充電"],
+          "preference": 204,
+          "leftRight": ["B1-C07", "B1-C09"],
+          "frontBack": ["B1-C03"]
+        },
+        {
+          "id": "B1-C09",
+          "attributes": ["充電"],
+          "preference": 205,
+          "leftRight": ["B1-C08", "B1-C10"],
+          "frontBack": ["B1-C04"]
+        },
+        {
+          "id": "B1-C10",
+          "attributes": ["充電"],
+          "preference": 206,
+          "leftRight": ["B1-C09"],
+          "frontBack": ["B1-C05"]
+        },
+        {
+          "id": "B1-D01",
+          "attributes": ["無障礙"],
+          "preference": 300,
+          "leftRight": ["B1-D02"],
+          "frontBack": ["B1-D03", "B1-D04"]
+        },
+        {
+          "id": "B1-D02",
+          "attributes": ["無障礙"],
+          "preference": 301,
+          "leftRight": ["B1-D01"],
+          "frontBack": ["B1-D05", "B1-D06"]
+        },
+        {
+          "id": "B1-D03",
+          "attributes": [],
+          "preference": 10,
+          "leftRight": ["B1-D04"],
+          "frontBack": ["B1-D01"]
+        },
+        {
+          "id": "B1-D04",
+          "attributes": [],
+          "preference": 9,
+          "leftRight": ["B1-D03", "B1-D05"],
+          "frontBack": ["B1-D01"]
+        },
+        {
+          "id": "B1-D05",
+          "attributes": [],
+          "preference": 8,
+          "leftRight": ["B1-D04", "B1-D06"],
+          "frontBack": ["B1-D02"]
+        },
+        {
+          "id": "B1-D06",
+          "attributes": [],
+          "preference": 7,
+          "leftRight": ["B1-D05", "B1-D07"],
+          "frontBack": ["B1-D02"]
+        },
+        {
+          "id": "B1-D07",
+          "attributes": [],
+          "preference": 6,
+          "leftRight": ["B1-D06"],
+          "frontBack": []
+        },
+        {
+          "id": "B1-E01",
+          "attributes": ["充電"],
+          "preference": 202,
+          "leftRight": ["B1-E02"],
+          "frontBack": ["B1-E06"]
+        },
+        {
+          "id": "B1-E02",
+          "attributes": ["充電"],
+          "preference": 203,
+          "leftRight": ["B1-E01", "B1-E03"],
+          "frontBack": ["B1-E07"]
+        },
+        {
+          "id": "B1-E03",
+          "attributes": ["充電"],
+          "preference": 204,
+          "leftRight": ["B1-E02", "B1-E04"],
+          "frontBack": ["B1-E08"]
+        },
+        {
+          "id": "B1-E04",
+          "attributes": ["充電"],
+          "preference": 205,
+          "leftRight": ["B1-E03", "B1-E05"],
+          "frontBack": ["B1-E09"]
+        },
+        {
+          "id": "B1-E05",
+          "attributes": ["充電"],
+          "preference": 206,
+          "leftRight": ["B1-E04"],
+          "frontBack": ["B1-E10"]
+        },
+        {
+          "id": "B1-E06",
+          "attributes": [],
+          "preference": 6,
+          "leftRight": ["B1-E07"],
+          "frontBack": ["B1-E01"]
+        },
+        {
+          "id": "B1-E07",
+          "attributes": [],
+          "preference": 7,
+          "leftRight": ["B1-E06", "B1-E08"],
+          "frontBack": ["B1-E02"]
+        },
+        {
+          "id": "B1-E08",
+          "attributes": [],
+          "preference": 8,
+          "leftRight": ["B1-E07", "B1-E09"],
+          "frontBack": ["B1-E03"]
+        },
+        {
+          "id": "B1-E09",
+          "attributes": [],
+          "preference": 9,
+          "leftRight": ["B1-E08", "B1-E10"],
+          "frontBack": ["B1-E04"]
+        },
+        {
+          "id": "B1-E10",
+          "attributes": [],
+          "preference": 10,
+          "leftRight": ["B1-E09"],
+          "frontBack": ["B1-E05"]
+        },
+        {
+          "id": "B1-F01",
+          "attributes": [],
+          "preference": 10,
+          "leftRight": ["B1-F02"],
+          "frontBack": []
+        },
+        {
+          "id": "B1-F02",
+          "attributes": [],
+          "preference": 9,
+          "leftRight": ["B1-F01", "B1-F03"],
+          "frontBack": []
+        },
+        {
+          "id": "B1-F03",
           "attributes": ["重機"],
-          "preference": 0,
-          "leftRight": ["B1-03", "B1-05"],
-          "frontBack": ["B1-12"]
+          "preference": 108,
+          "leftRight": ["B1-F02", "B1-F04"],
+          "frontBack": []
         },
         {
-          "id": "B1-05",
+          "id": "B1-F04",
           "attributes": ["重機"],
-          "preference": 1,
-          "leftRight": ["B1-04", "B1-06"],
-          "frontBack": ["B1-13"]
+          "preference": 107,
+          "leftRight": ["B1-F03", "B1-F05"],
+          "frontBack": []
         },
         {
-          "id": "B1-06",
+          "id": "B1-F05",
           "attributes": ["重機"],
-          "preference": 1,
-          "leftRight": ["B1-05", "B1-07"],
-          "frontBack": ["B1-14"]
+          "preference": 106,
+          "leftRight": ["B1-F04", "B1-F06"],
+          "frontBack": []
         },
         {
-          "id": "B1-07",
-          "attributes": [],
-          "preference": 1,
-          "leftRight": ["B1-06", "B1-08"],
-          "frontBack": ["B1-15"]
+          "id": "B1-F06",
+          "attributes": ["重機"],
+          "preference": 105,
+          "leftRight": ["B1-F05", "B1-F07"],
+          "frontBack": []
         },
         {
-          "id": "B1-08",
-          "attributes": [],
-          "preference": 1,
-          "leftRight": ["B1-07"],
-          "frontBack": ["B1-16"]
+          "id": "B1-F07",
+          "attributes": ["重機"],
+          "preference": 104,
+          "leftRight": ["B1-F06", "B1-F08"],
+          "frontBack": []
         },
         {
-          "id": "B1-09",
-          "attributes": [],
-          "preference": 2,
-          "leftRight": ["B1-10"],
-          "frontBack": ["B1-01"]
+          "id": "B1-F08",
+          "attributes": ["重機"],
+          "preference": 105,
+          "leftRight": ["B1-F07", "B1-F09"],
+          "frontBack": []
         },
         {
-          "id": "B1-10",
-          "attributes": [],
-          "preference": 2,
-          "leftRight": ["B1-09", "B1-11"],
-          "frontBack": ["B1-02"]
+          "id": "B1-F09",
+          "attributes": ["重機"],
+          "preference": 106,
+          "leftRight": ["B1-F08", "B1-F10"],
+          "frontBack": []
         },
         {
-          "id": "B1-11",
-          "attributes": [],
-          "preference": 2,
-          "leftRight": ["B1-10", "B1-12"],
-          "frontBack": ["B1-03"]
+          "id": "B1-F10",
+          "attributes": ["重機"],
+          "preference": 107,
+          "leftRight": ["B1-F09", "B1-F11"],
+          "frontBack": []
         },
         {
-          "id": "B1-12",
-          "attributes": [],
-          "preference": 2,
-          "leftRight": ["B1-11", "B1-13"],
-          "frontBack": ["B1-04"]
+          "id": "B1-F11",
+          "attributes": ["重機"],
+          "preference": 108,
+          "leftRight": ["B1-F10", "B1-F12"],
+          "frontBack": []
         },
         {
-          "id": "B1-13",
+          "id": "B1-F12",
           "attributes": [],
-          "preference": 3,
-          "leftRight": ["B1-12", "B1-14"],
-          "frontBack": ["B1-05"]
+          "preference": 9,
+          "leftRight": ["B1-F11", "B1-F13"],
+          "frontBack": []
         },
         {
-          "id": "B1-14",
+          "id": "B1-F13",
           "attributes": [],
-          "preference": 3,
-          "leftRight": ["B1-13", "B1-15"],
-          "frontBack": ["B1-06"]
-        },
-        {
-          "id": "B1-15",
-          "attributes": [],
-          "preference": 3,
-          "leftRight": ["B1-14", "B1-16"],
-          "frontBack": ["B1-07"]
-        },
-        {
-          "id": "B1-16",
-          "attributes": [],
-          "preference": 3,
-          "leftRight": ["B1-15"],
-          "frontBack": ["B1-08"]
+          "preference": 10,
+          "leftRight": ["B1-F12"],
+          "frontBack": []
         }
       ]
     },
     {
       "id": "B2",
-      "name": "B2 機車停車場",
+      "name": "B2 六分區停車場",
       "slots": [
         {
-          "id": "B2-01",
-          "attributes": ["充電"],
-          "preference": 0,
-          "leftRight": ["B2-02"],
-          "frontBack": ["B2-09"]
+          "id": "B2-A01",
+          "attributes": [],
+          "preference": 10,
+          "leftRight": ["B2-A02"],
+          "frontBack": []
         },
         {
-          "id": "B2-02",
-          "attributes": ["充電"],
-          "preference": 0,
-          "leftRight": ["B2-01", "B2-03"],
-          "frontBack": ["B2-10"]
+          "id": "B2-A02",
+          "attributes": [],
+          "preference": 9,
+          "leftRight": ["B2-A01", "B2-A03"],
+          "frontBack": []
         },
         {
-          "id": "B2-03",
+          "id": "B2-A03",
+          "attributes": ["重機"],
+          "preference": 108,
+          "leftRight": ["B2-A02", "B2-A04"],
+          "frontBack": []
+        },
+        {
+          "id": "B2-A04",
+          "attributes": ["重機"],
+          "preference": 107,
+          "leftRight": ["B2-A03", "B2-A05"],
+          "frontBack": []
+        },
+        {
+          "id": "B2-A05",
+          "attributes": ["重機"],
+          "preference": 106,
+          "leftRight": ["B2-A04", "B2-A06"],
+          "frontBack": []
+        },
+        {
+          "id": "B2-A06",
+          "attributes": ["重機"],
+          "preference": 105,
+          "leftRight": ["B2-A05", "B2-A07"],
+          "frontBack": []
+        },
+        {
+          "id": "B2-A07",
+          "attributes": ["重機"],
+          "preference": 104,
+          "leftRight": ["B2-A06", "B2-A08"],
+          "frontBack": []
+        },
+        {
+          "id": "B2-A08",
+          "attributes": ["重機"],
+          "preference": 105,
+          "leftRight": ["B2-A07", "B2-A09"],
+          "frontBack": []
+        },
+        {
+          "id": "B2-A09",
+          "attributes": ["重機"],
+          "preference": 106,
+          "leftRight": ["B2-A08", "B2-A10"],
+          "frontBack": []
+        },
+        {
+          "id": "B2-A10",
+          "attributes": ["重機"],
+          "preference": 107,
+          "leftRight": ["B2-A09", "B2-A11"],
+          "frontBack": []
+        },
+        {
+          "id": "B2-A11",
+          "attributes": ["重機"],
+          "preference": 108,
+          "leftRight": ["B2-A10", "B2-A12"],
+          "frontBack": []
+        },
+        {
+          "id": "B2-A12",
+          "attributes": [],
+          "preference": 9,
+          "leftRight": ["B2-A11", "B2-A13"],
+          "frontBack": []
+        },
+        {
+          "id": "B2-A13",
+          "attributes": [],
+          "preference": 10,
+          "leftRight": ["B2-A12"],
+          "frontBack": []
+        },
+        {
+          "id": "B2-B01",
+          "attributes": [],
+          "preference": 10,
+          "leftRight": ["B2-B02"],
+          "frontBack": ["B2-B06"]
+        },
+        {
+          "id": "B2-B02",
+          "attributes": [],
+          "preference": 9,
+          "leftRight": ["B2-B01", "B2-B03"],
+          "frontBack": ["B2-B06"]
+        },
+        {
+          "id": "B2-B03",
+          "attributes": [],
+          "preference": 8,
+          "leftRight": ["B2-B02", "B2-B04"],
+          "frontBack": ["B2-B07"]
+        },
+        {
+          "id": "B2-B04",
+          "attributes": [],
+          "preference": 7,
+          "leftRight": ["B2-B03", "B2-B05"],
+          "frontBack": ["B2-B07"]
+        },
+        {
+          "id": "B2-B05",
+          "attributes": [],
+          "preference": 6,
+          "leftRight": ["B2-B04"],
+          "frontBack": []
+        },
+        {
+          "id": "B2-B06",
           "attributes": ["無障礙"],
-          "preference": 0,
-          "leftRight": ["B2-02", "B2-04"],
-          "frontBack": ["B2-11"]
+          "preference": 300,
+          "leftRight": ["B2-B07"],
+          "frontBack": ["B2-B01", "B2-B02"]
         },
         {
-          "id": "B2-04",
+          "id": "B2-B07",
+          "attributes": ["無障礙"],
+          "preference": 301,
+          "leftRight": ["B2-B06"],
+          "frontBack": ["B2-B03", "B2-B04"]
+        },
+        {
+          "id": "B2-C01",
+          "attributes": [],
+          "preference": 6,
+          "leftRight": ["B2-C02"],
+          "frontBack": ["B2-C06"]
+        },
+        {
+          "id": "B2-C02",
+          "attributes": [],
+          "preference": 7,
+          "leftRight": ["B2-C01", "B2-C03"],
+          "frontBack": ["B2-C07"]
+        },
+        {
+          "id": "B2-C03",
+          "attributes": [],
+          "preference": 8,
+          "leftRight": ["B2-C02", "B2-C04"],
+          "frontBack": ["B2-C08"]
+        },
+        {
+          "id": "B2-C04",
+          "attributes": [],
+          "preference": 9,
+          "leftRight": ["B2-C03", "B2-C05"],
+          "frontBack": ["B2-C09"]
+        },
+        {
+          "id": "B2-C05",
+          "attributes": [],
+          "preference": 10,
+          "leftRight": ["B2-C04"],
+          "frontBack": ["B2-C10"]
+        },
+        {
+          "id": "B2-C06",
+          "attributes": ["充電"],
+          "preference": 202,
+          "leftRight": ["B2-C07"],
+          "frontBack": ["B2-C01"]
+        },
+        {
+          "id": "B2-C07",
+          "attributes": ["充電"],
+          "preference": 203,
+          "leftRight": ["B2-C06", "B2-C08"],
+          "frontBack": ["B2-C02"]
+        },
+        {
+          "id": "B2-C08",
+          "attributes": ["充電"],
+          "preference": 204,
+          "leftRight": ["B2-C07", "B2-C09"],
+          "frontBack": ["B2-C03"]
+        },
+        {
+          "id": "B2-C09",
+          "attributes": ["充電"],
+          "preference": 205,
+          "leftRight": ["B2-C08", "B2-C10"],
+          "frontBack": ["B2-C04"]
+        },
+        {
+          "id": "B2-C10",
+          "attributes": ["充電"],
+          "preference": 206,
+          "leftRight": ["B2-C09"],
+          "frontBack": ["B2-C05"]
+        },
+        {
+          "id": "B2-D01",
+          "attributes": ["無障礙"],
+          "preference": 300,
+          "leftRight": ["B2-D02"],
+          "frontBack": ["B2-D03", "B2-D04"]
+        },
+        {
+          "id": "B2-D02",
+          "attributes": ["無障礙"],
+          "preference": 301,
+          "leftRight": ["B2-D01"],
+          "frontBack": ["B2-D05", "B2-D06"]
+        },
+        {
+          "id": "B2-D03",
+          "attributes": [],
+          "preference": 10,
+          "leftRight": ["B2-D04"],
+          "frontBack": ["B2-D01"]
+        },
+        {
+          "id": "B2-D04",
+          "attributes": [],
+          "preference": 9,
+          "leftRight": ["B2-D03", "B2-D05"],
+          "frontBack": ["B2-D01"]
+        },
+        {
+          "id": "B2-D05",
+          "attributes": [],
+          "preference": 8,
+          "leftRight": ["B2-D04", "B2-D06"],
+          "frontBack": ["B2-D02"]
+        },
+        {
+          "id": "B2-D06",
+          "attributes": [],
+          "preference": 7,
+          "leftRight": ["B2-D05", "B2-D07"],
+          "frontBack": ["B2-D02"]
+        },
+        {
+          "id": "B2-D07",
+          "attributes": [],
+          "preference": 6,
+          "leftRight": ["B2-D06"],
+          "frontBack": []
+        },
+        {
+          "id": "B2-E01",
+          "attributes": ["充電"],
+          "preference": 202,
+          "leftRight": ["B2-E02"],
+          "frontBack": ["B2-E06"]
+        },
+        {
+          "id": "B2-E02",
+          "attributes": ["充電"],
+          "preference": 203,
+          "leftRight": ["B2-E01", "B2-E03"],
+          "frontBack": ["B2-E07"]
+        },
+        {
+          "id": "B2-E03",
+          "attributes": ["充電"],
+          "preference": 204,
+          "leftRight": ["B2-E02", "B2-E04"],
+          "frontBack": ["B2-E08"]
+        },
+        {
+          "id": "B2-E04",
+          "attributes": ["充電"],
+          "preference": 205,
+          "leftRight": ["B2-E03", "B2-E05"],
+          "frontBack": ["B2-E09"]
+        },
+        {
+          "id": "B2-E05",
+          "attributes": ["充電"],
+          "preference": 206,
+          "leftRight": ["B2-E04"],
+          "frontBack": ["B2-E10"]
+        },
+        {
+          "id": "B2-E06",
+          "attributes": [],
+          "preference": 6,
+          "leftRight": ["B2-E07"],
+          "frontBack": ["B2-E01"]
+        },
+        {
+          "id": "B2-E07",
+          "attributes": [],
+          "preference": 7,
+          "leftRight": ["B2-E06", "B2-E08"],
+          "frontBack": ["B2-E02"]
+        },
+        {
+          "id": "B2-E08",
+          "attributes": [],
+          "preference": 8,
+          "leftRight": ["B2-E07", "B2-E09"],
+          "frontBack": ["B2-E03"]
+        },
+        {
+          "id": "B2-E09",
+          "attributes": [],
+          "preference": 9,
+          "leftRight": ["B2-E08", "B2-E10"],
+          "frontBack": ["B2-E04"]
+        },
+        {
+          "id": "B2-E10",
+          "attributes": [],
+          "preference": 10,
+          "leftRight": ["B2-E09"],
+          "frontBack": ["B2-E05"]
+        },
+        {
+          "id": "B2-F01",
+          "attributes": [],
+          "preference": 10,
+          "leftRight": ["B2-F02"],
+          "frontBack": []
+        },
+        {
+          "id": "B2-F02",
+          "attributes": [],
+          "preference": 9,
+          "leftRight": ["B2-F01", "B2-F03"],
+          "frontBack": []
+        },
+        {
+          "id": "B2-F03",
           "attributes": ["重機"],
-          "preference": 0,
-          "leftRight": ["B2-03", "B2-05"],
-          "frontBack": ["B2-12"]
+          "preference": 108,
+          "leftRight": ["B2-F02", "B2-F04"],
+          "frontBack": []
         },
         {
-          "id": "B2-05",
+          "id": "B2-F04",
           "attributes": ["重機"],
-          "preference": 1,
-          "leftRight": ["B2-04", "B2-06"],
-          "frontBack": ["B2-13"]
+          "preference": 107,
+          "leftRight": ["B2-F03", "B2-F05"],
+          "frontBack": []
         },
         {
-          "id": "B2-06",
+          "id": "B2-F05",
           "attributes": ["重機"],
-          "preference": 1,
-          "leftRight": ["B2-05", "B2-07"],
-          "frontBack": ["B2-14"]
+          "preference": 106,
+          "leftRight": ["B2-F04", "B2-F06"],
+          "frontBack": []
         },
         {
-          "id": "B2-07",
-          "attributes": [],
-          "preference": 1,
-          "leftRight": ["B2-06", "B2-08"],
-          "frontBack": ["B2-15"]
+          "id": "B2-F06",
+          "attributes": ["重機"],
+          "preference": 105,
+          "leftRight": ["B2-F05", "B2-F07"],
+          "frontBack": []
         },
         {
-          "id": "B2-08",
-          "attributes": [],
-          "preference": 1,
-          "leftRight": ["B2-07"],
-          "frontBack": ["B2-16"]
+          "id": "B2-F07",
+          "attributes": ["重機"],
+          "preference": 104,
+          "leftRight": ["B2-F06", "B2-F08"],
+          "frontBack": []
         },
         {
-          "id": "B2-09",
-          "attributes": [],
-          "preference": 2,
-          "leftRight": ["B2-10"],
-          "frontBack": ["B2-01"]
+          "id": "B2-F08",
+          "attributes": ["重機"],
+          "preference": 105,
+          "leftRight": ["B2-F07", "B2-F09"],
+          "frontBack": []
         },
         {
-          "id": "B2-10",
-          "attributes": [],
-          "preference": 2,
-          "leftRight": ["B2-09", "B2-11"],
-          "frontBack": ["B2-02"]
+          "id": "B2-F09",
+          "attributes": ["重機"],
+          "preference": 106,
+          "leftRight": ["B2-F08", "B2-F10"],
+          "frontBack": []
         },
         {
-          "id": "B2-11",
-          "attributes": [],
-          "preference": 2,
-          "leftRight": ["B2-10", "B2-12"],
-          "frontBack": ["B2-03"]
+          "id": "B2-F10",
+          "attributes": ["重機"],
+          "preference": 107,
+          "leftRight": ["B2-F09", "B2-F11"],
+          "frontBack": []
         },
         {
-          "id": "B2-12",
-          "attributes": [],
-          "preference": 2,
-          "leftRight": ["B2-11", "B2-13"],
-          "frontBack": ["B2-04"]
+          "id": "B2-F11",
+          "attributes": ["重機"],
+          "preference": 108,
+          "leftRight": ["B2-F10", "B2-F12"],
+          "frontBack": []
         },
         {
-          "id": "B2-13",
+          "id": "B2-F12",
           "attributes": [],
-          "preference": 3,
-          "leftRight": ["B2-12", "B2-14"],
-          "frontBack": ["B2-05"]
+          "preference": 9,
+          "leftRight": ["B2-F11", "B2-F13"],
+          "frontBack": []
         },
         {
-          "id": "B2-14",
+          "id": "B2-F13",
           "attributes": [],
-          "preference": 3,
-          "leftRight": ["B2-13", "B2-15"],
-          "frontBack": ["B2-06"]
-        },
-        {
-          "id": "B2-15",
-          "attributes": [],
-          "preference": 3,
-          "leftRight": ["B2-14", "B2-16"],
-          "frontBack": ["B2-07"]
-        },
-        {
-          "id": "B2-16",
-          "attributes": [],
-          "preference": 3,
-          "leftRight": ["B2-15"],
-          "frontBack": ["B2-08"]
+          "preference": 10,
+          "leftRight": ["B2-F12"],
+          "frontBack": []
         }
       ]
     }

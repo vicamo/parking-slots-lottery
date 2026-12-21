@@ -1,4 +1,10 @@
 import { validate, draw } from './lottery.js';
+import { updateSlots } from './slot-edit.js';
+import { sortResults } from './result-sort.js';
+import { formatSlot } from './result-format.js';
+import { attributeSetKey, slotColors } from './slot-colors.js';
+const resultSort = new Map();
+const selectedSlots = new Set();
 const $ = (id) => document.getElementById(id),
   ns = 'http://www.w3.org/2000/svg';
 let config,
@@ -7,6 +13,7 @@ let config,
   active = null,
   snapshots = null;
 const maps = new Map();
+const floorZoom = new Map();
 const status = (message) => {
   $('status').textContent = message;
 };
@@ -34,6 +41,7 @@ function sync() {
   $('demand').value = JSON.stringify(demand, null, 2);
 }
 function invalidate() {
+  selectedSlots.clear();
   results = [];
   snapshots = null;
   $('editor').textContent = '選擇車位以編輯';
@@ -58,6 +66,8 @@ function tabs() {
     b.textContent = label;
     b.className = id === active ? 'active' : '';
     b.onclick = () => {
+      selectedSlots.clear();
+      $('editor').textContent = '選擇車位以編輯';
       active = id;
       tabs();
     };
@@ -127,6 +137,7 @@ function sanitize(text) {
           'stroke-width',
           'opacity',
           'font-size',
+          'font-weight',
           'text-anchor',
           'xmlns',
         ].includes(a.name) ||
@@ -137,6 +148,26 @@ function sanitize(text) {
   }
   clean(doc.documentElement);
   return document.importNode(doc.documentElement, true);
+}
+function updateZoom(value, preserveCenter = true) {
+  const viewport = $('map');
+  const svg = viewport.querySelector('svg');
+  if (!svg || active === null) return;
+  const oldWidth = svg.getBoundingClientRect().width;
+  const centerX = viewport.scrollLeft + viewport.clientWidth / 2;
+  const centerY = viewport.scrollTop + viewport.clientHeight / 2;
+  const zoom = Math.min(8, Math.max(0.5, value));
+  floorZoom.set(active, zoom);
+  svg.style.width = `${zoom * 100}%`;
+  svg.style.height = 'auto';
+  $('zoomLevel').textContent = `${Math.round(zoom * 100)}%`;
+  $('zoomOut').disabled = zoom <= 0.5;
+  $('zoomIn').disabled = zoom >= 8;
+  if (preserveCenter && oldWidth) {
+    const ratio = svg.getBoundingClientRect().width / oldWidth;
+    viewport.scrollLeft = centerX * ratio - viewport.clientWidth / 2;
+    viewport.scrollTop = centerY * ratio - viewport.clientHeight / 2;
+  }
 }
 function render() {
   const floor = config.floors.find((f) => f.id === active);
@@ -164,7 +195,8 @@ function render() {
           {
             x: 22 + (i % 8) * 98,
             y: 43 + Math.floor(i / 8) * 110,
-            'font-size': 13,
+            'font-size': 16,
+            'font-weight': 700,
           },
           s.id,
         ),
@@ -172,8 +204,13 @@ function render() {
       svg.append(g);
     });
   }
+  const scrollLeft = $('map').scrollLeft;
+  const scrollTop = $('map').scrollTop;
   $('map').replaceChildren(svg);
+  updateZoom(floorZoom.get(active) ?? 1, false);
   const centers = new Map();
+  const geometry = new Map();
+  const colors = slotColors(config.floors);
   const matches = [...svg.querySelectorAll('[data-slot-id], [id]')];
   for (const slot of floor.slots) {
     const el = matches.find(
@@ -181,7 +218,31 @@ function render() {
     );
     if (!el) continue;
     el.setAttribute('data-slot-id', slot.id);
-    el.onclick = () => edit(slot);
+    const color = colors.get(attributeSetKey(slot.attributes));
+    const shapes = 'rect, path, circle, ellipse, polygon, polyline';
+    if (el.matches(shapes)) el.setAttribute('fill', color);
+    for (const shape of el.querySelectorAll(shapes))
+      shape.setAttribute('fill', color);
+    el.classList.toggle('selected-slot', selectedSlots.has(slot.id));
+    el.onclick = (event) => {
+      event.stopPropagation();
+      if (event.ctrlKey || event.metaKey) {
+        if (selectedSlots.has(slot.id)) selectedSlots.delete(slot.id);
+        else selectedSlots.add(slot.id);
+      } else {
+        selectedSlots.clear();
+        selectedSlots.add(slot.id);
+      }
+      render();
+      const selection = floor.slots.filter((s) => selectedSlots.has(s.id));
+      if (selection.length) edit(selection);
+      else $('editor').textContent = '選擇車位以編輯';
+    };
+    const idLabel = el.matches('text') ? el : el.querySelector('text');
+    if (idLabel) {
+      idLabel.setAttribute('font-size', '16');
+      idLabel.setAttribute('font-weight', '700');
+    }
     const box = el.getBBox(),
       m = el.getCTM(),
       root = svg.getCTM();
@@ -191,6 +252,7 @@ function render() {
       box.y + box.height / 2,
     ).matrixTransform(root.inverse().multiply(m));
     centers.set(slot.id, p);
+    geometry.set(slot.id, { box, matrix: root.inverse().multiply(m) });
   }
   const layer = svgNode('g', { 'pointer-events': 'none' });
   svg.append(layer);
@@ -221,33 +283,67 @@ function render() {
       svgNode(
         'text',
         {
-          x: p.x,
-          y: p.y,
+          x: geometry.get(s.id).box.x + geometry.get(s.id).box.width / 2,
+          y: geometry.get(s.id).box.y + 30,
+          transform: geometry.get(s.id).matrix.toString(),
           'text-anchor': 'middle',
           'font-size': 10,
           fill: '#365f48',
         },
-        `${s.attributes.join(' / ') || '一般'} · ${s.preference}`,
+        `喜好 ${s.preference}`,
       ),
     );
     const r = results.find((r) => r.floor === active && r.slot === s.id);
-    if (r && $('showResults').checked) {
-      layer.append(
+    const showResult = r && $('showResults').checked;
+    if (s.attributes.length) {
+      const { box, matrix } = geometry.get(s.id);
+      const attributes = svgNode('g', { transform: matrix.toString() });
+      const rows = Math.ceil(s.attributes.length / 2);
+      const rowHeight = Math.min(
+        22,
+        Math.max(3, (box.height - (showResult ? 62 : 34)) / rows),
+      );
+      s.attributes.forEach((name, index) => {
+        const attribute = Object.values(config.vehicleTypes)
+          .flat()
+          .find((a) => a.name === name) || { name };
+        const row = Math.floor(index / 2);
+        const columns = Math.min(2, s.attributes.length - row * 2);
+        const columnWidth = box.width / columns;
+        const text = svgNode(
+          'text',
+          {
+            x: box.x + columnWidth * ((index % 2) + 0.5),
+            y: box.y + box.height - 6 - row * rowHeight,
+            'text-anchor': 'middle',
+            'font-size': Math.min(attribute.emoji ? 18 : 10, rowHeight - 2),
+            fill: '#365f48',
+          },
+          attribute.emoji || attribute.name,
+        );
+        attributes.append(text);
+      });
+      layer.append(attributes);
+    }
+    if (showResult) {
+      const { box, matrix } = geometry.get(s.id);
+      const resultLayer = svgNode('g', { transform: matrix.toString() });
+      resultLayer.append(
         svgNode('rect', {
-          x: p.x - 42,
-          y: p.y + 5,
-          width: 84,
-          height: 32,
+          x: box.x + 2,
+          y: box.y + 34,
+          width: Math.max(1, box.width - 4),
+          height: 22,
           fill: '#163e36',
-          rx: 4,
+          rx: 3,
         }),
         svgNode(
           'text',
           {
-            x: p.x,
-            y: p.y + 18,
+            x: box.x + box.width / 2,
+            y: box.y + 43,
             'text-anchor': 'middle',
-            'font-size': 10,
+            'font-size': 8,
             fill: 'white',
           },
           r.user,
@@ -255,58 +351,182 @@ function render() {
         svgNode(
           'text',
           {
-            x: p.x,
-            y: p.y + 30,
+            x: box.x + box.width / 2,
+            y: box.y + 53,
             'text-anchor': 'middle',
-            'font-size': 9,
+            'font-size': 8,
             fill: 'white',
           },
           r.plate,
         ),
       );
+      layer.append(resultLayer);
     }
   }
-  const rows = results.filter((r) => r.floor === active);
+
+  $('map').scrollLeft = scrollLeft;
+  $('map').scrollTop = scrollTop;
+  renderResults();
+}
+function renderResults() {
+  const sorting = resultSort.get(active);
+  let rows = results.filter((r) => r.floor === active);
+  if (sorting) rows = sortResults(rows, sorting.field, sorting.direction);
   $('results').replaceChildren();
   if (!rows.length) {
     $('results').textContent = '尚未抽籤';
     return;
   }
   const table = document.createElement('table');
-  for (const row of [
-    ['輪次', '順位', '使用人', '車牌', '車種', '車位'],
-    ...rows.map((r) => [
+  const thead = document.createElement('thead');
+  const headings = document.createElement('tr');
+  for (const [field, label] of [
+    ['round', '輪次'],
+    ['rank', '順位'],
+    ['user', '使用人'],
+    ['plate', '車牌'],
+    ['type', '車種'],
+    ['slot', '車位'],
+  ]) {
+    const th = document.createElement('th');
+    th.scope = 'col';
+    const current = sorting?.field === field;
+    th.setAttribute(
+      'aria-sort',
+      current
+        ? sorting.direction === 'asc'
+          ? 'ascending'
+          : 'descending'
+        : 'none',
+    );
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.sortField = field;
+    button.textContent = `${label} ${current ? (sorting.direction === 'asc' ? '▲' : '▼') : '↕'}`;
+    button.onclick = () => {
+      resultSort.set(active, {
+        field,
+        direction: current && sorting.direction === 'asc' ? 'desc' : 'asc',
+      });
+      renderResults();
+      $('results').querySelector(`[data-sort-field="${field}"]`).focus();
+    };
+    th.append(button);
+    headings.append(th);
+  }
+  thead.append(headings);
+  const tbody = document.createElement('tbody');
+  const slots = new Map(
+    config.floors
+      .find((f) => f.id === active)
+      .slots.map((slot) => [slot.id, slot]),
+  );
+  for (const r of rows) {
+    const tr = document.createElement('tr');
+    for (const value of [
       r.round,
-      r.rank,
+      r.rank ?? '—',
       r.user,
       r.plate,
       r.type,
-      r.slot ?? '未分配',
-    ]),
-  ]) {
-    const tr = document.createElement('tr');
-    for (const value of row) {
+      formatSlot(slots.get(r.slot), config.vehicleTypes),
+    ]) {
       const td = document.createElement('td');
       td.textContent = value;
       tr.append(td);
     }
-    table.append(tr);
+    tbody.append(tr);
   }
+  table.append(thead, tbody);
   $('results').append(table);
 }
-function edit(slot) {
+function edit(selection) {
+  const slot = selection[0];
+  const multiple = selection.length > 1;
+  let attributesChanged = false;
+  let preferenceChanged = false;
   const panel = $('editor');
   panel.replaceChildren();
   const heading = document.createElement('h2');
-  heading.textContent = slot.id;
+  heading.textContent = multiple
+    ? `已選取 ${selection.length} 個車位`
+    : slot.id;
   panel.append(heading);
+  if (multiple) {
+    const hint = document.createElement('p');
+    hint.textContent = `${selection.map((s) => s.id).join('、')}。僅套用修改過的欄位；屬性修改後將統一取代所有選取車位的屬性。`;
+    panel.append(hint);
+  }
+  const attributes = new Map();
+  for (const attrs of Object.values(config.vehicleTypes))
+    for (const attr of attrs) attributes.set(attr.name, attr);
+  for (const floor of config.floors)
+    for (const space of floor.slots)
+      for (const name of space.attributes)
+        if (!attributes.has(name)) attributes.set(name, { name });
+  const dropdown = document.createElement('details');
+  dropdown.className = 'attribute-select';
+  const summary = document.createElement('summary');
+  const choices = [];
+  const updateSummary = () => {
+    const selected = choices.filter(({ input }) => input.checked);
+    if (
+      multiple &&
+      !attributesChanged &&
+      selection.some(
+        (s) =>
+          JSON.stringify([...s.attributes].sort()) !==
+          JSON.stringify([...slot.attributes].sort()),
+      )
+    ) {
+      summary.textContent = '車位屬性：多種值（未修改）';
+      return;
+    }
+    summary.textContent = `車位屬性：${selected.map(({ attr }) => (attr.emoji ? `${attr.emoji} ${attr.name}` : attr.name)).join('、') || '無'}`;
+  };
+  dropdown.append(summary);
+  for (const attr of attributes.values()) {
+    const label = document.createElement('label');
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.checked = selection.every((s) => s.attributes.includes(attr.name));
+    input.indeterminate =
+      !input.checked && selection.some((s) => s.attributes.includes(attr.name));
+    input.onchange = () => {
+      attributesChanged = true;
+      for (const choice of choices) choice.input.indeterminate = false;
+      updateSummary();
+    };
+    label.append(
+      input,
+      document.createTextNode(
+        attr.emoji ? ` ${attr.emoji} ${attr.name}` : ` ${attr.name}`,
+      ),
+    );
+    dropdown.append(label);
+    choices.push({ input, attr });
+  }
+  updateSummary();
+  const clearAttributes = document.createElement('button');
+  clearAttributes.type = 'button';
+  clearAttributes.textContent = '清空屬性';
+  clearAttributes.onclick = () => {
+    attributesChanged = true;
+    for (const { input } of choices) {
+      input.checked = false;
+      input.indeterminate = false;
+    }
+    updateSummary();
+  };
+  dropdown.append(clearAttributes);
+  panel.append(dropdown);
   const inputs = {};
   for (const [key, label] of [
-    ['attributes', '屬性（逗號分隔）'],
     ['preference', '喜好順序'],
     ['leftRight', '左右相鄰 ID（逗號分隔）'],
     ['frontBack', '前後相鄰 ID（逗號分隔）'],
   ]) {
+    if (multiple && key !== 'preference') continue;
     const l = document.createElement('label');
     l.textContent = label;
     const input = document.createElement('input');
@@ -314,7 +534,17 @@ function edit(slot) {
     input.value = Array.isArray(slot[key])
       ? slot[key].join(', ')
       : (slot[key] ?? '');
-    if (key === 'preference') input.min = '0';
+    if (key === 'preference') {
+      input.min = '0';
+      input.step = '1';
+      if (multiple && selection.some((s) => s.preference !== slot.preference)) {
+        input.value = '';
+        input.placeholder = '多種值（未修改）';
+      }
+      input.oninput = () => {
+        preferenceChanged = true;
+      };
+    }
     l.append(input);
     panel.append(l);
     inputs[key] = input;
@@ -322,18 +552,31 @@ function edit(slot) {
   const save = document.createElement('button');
   save.textContent = '儲存車位';
   save.onclick = guard(() => {
-    const draft = structuredClone(config),
-      target = draft.floors
+    const changes = {};
+    if (!multiple || attributesChanged)
+      changes.attributes = choices
+        .filter(({ input }) => input.checked)
+        .map(({ attr }) => attr.name);
+    if (!multiple || preferenceChanged) {
+      if (!inputs.preference.value.trim()) throw Error('請輸入喜好順序');
+      changes.preference = Number(inputs.preference.value);
+    }
+    if (multiple && !Object.keys(changes).length) {
+      status('尚未修改任何欄位。');
+      return;
+    }
+    const ids = selection.map((s) => s.id);
+    const draft = updateSlots(config, active, ids, changes);
+    if (!multiple) {
+      const target = draft.floors
         .find((f) => f.id === active)
         .slots.find((s) => s.id === slot.id);
-    for (const [key, input] of Object.entries(inputs))
-      target[key] =
-        key === 'preference'
-          ? Number(input.value)
-          : input.value
-              .split(',')
-              .map((v) => v.trim())
-              .filter(Boolean);
+      for (const key of ['leftRight', 'frontBack'])
+        target[key] = inputs[key].value
+          .split(',')
+          .map((v) => v.trim())
+          .filter(Boolean);
+    }
     validate(draft, demand);
     config = draft;
     invalidate();
@@ -370,6 +613,13 @@ $('svgFile').onchange = guard(async (e) => {
   status('已載入安全清理後的 SVG。');
 });
 $('showLinks').onchange = render;
+$('zoomIn').onclick = () => updateZoom((floorZoom.get(active) ?? 1) * 1.25);
+$('zoomOut').onclick = () => updateZoom((floorZoom.get(active) ?? 1) / 1.25);
+$('zoomReset').onclick = () => {
+  updateZoom(1, false);
+  $('map').scrollLeft = 0;
+  $('map').scrollTop = 0;
+};
 $('showResults').onchange = render;
 $('draw').onclick = guard(() => {
   apply();
@@ -404,12 +654,78 @@ async function demo() {
     fetch('./examples/parking.json').then((r) => r.json()),
     fetch('./examples/demand.json').then((r) => r.json()),
   ]);
+  const floorMaps = await Promise.all(
+    c.floors.map(async (floor) => {
+      const response = await fetch(`./examples/${floor.id}.svg`);
+      if (!response.ok) throw Error(`無法載入範例平面圖：${floor.id}`);
+      return [floor.id, sanitize(await response.text())];
+    }),
+  );
   config = c;
   demand = d;
   active = null;
   maps.clear();
+  for (const [id, svg] of floorMaps) maps.set(id, svg);
   sync();
   apply();
 }
+const mapViewport = $('map');
+let pan = null;
+let suppressPanClick = false;
+mapViewport.addEventListener('pointerdown', (event) => {
+  suppressPanClick = false;
+  if (
+    !event.isPrimary ||
+    event.button !== 0 ||
+    event.target.closest('[data-slot-id]')
+  )
+    return;
+  const bounds = mapViewport.getBoundingClientRect();
+  if (
+    event.clientX >=
+      bounds.left + mapViewport.clientLeft + mapViewport.clientWidth ||
+    event.clientY >=
+      bounds.top + mapViewport.clientTop + mapViewport.clientHeight
+  )
+    return;
+  pan = {
+    pointerId: event.pointerId,
+    x: event.clientX,
+    y: event.clientY,
+    left: mapViewport.scrollLeft,
+    top: mapViewport.scrollTop,
+  };
+  mapViewport.setPointerCapture(event.pointerId);
+});
+mapViewport.addEventListener('pointermove', (event) => {
+  if (!pan || event.pointerId !== pan.pointerId) return;
+  const dx = event.clientX - pan.x;
+  const dy = event.clientY - pan.y;
+  if (!suppressPanClick && Math.hypot(dx, dy) < 4) return;
+  suppressPanClick = true;
+  mapViewport.classList.add('panning');
+  mapViewport.scrollLeft = pan.left - dx;
+  mapViewport.scrollTop = pan.top - dy;
+  event.preventDefault();
+});
+function endPan(event) {
+  if (!pan || event.pointerId !== pan.pointerId) return;
+  pan = null;
+  mapViewport.classList.remove('panning');
+  if (mapViewport.hasPointerCapture(event.pointerId))
+    mapViewport.releasePointerCapture(event.pointerId);
+}
+for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'])
+  mapViewport.addEventListener(type, endPan);
+mapViewport.addEventListener(
+  'click',
+  (event) => {
+    if (!suppressPanClick) return;
+    suppressPanClick = false;
+    event.preventDefault();
+    event.stopPropagation();
+  },
+  true,
+);
 $('demo').onclick = guard(demo);
 guard(demo)();

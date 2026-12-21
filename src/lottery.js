@@ -13,10 +13,17 @@ export function validate(config, demand) {
   for (const attrs of Object.values(config.vehicleTypes || {}))
     if (
       !Array.isArray(attrs) ||
-      attrs.some((a) => typeof a !== 'string') ||
-      !unique(attrs)
+      attrs.some(
+        (a) =>
+          !a ||
+          typeof a !== 'object' ||
+          typeof a.name !== 'string' ||
+          !a.name.trim() ||
+          (a.emoji !== undefined && typeof a.emoji !== 'string'),
+      ) ||
+      !unique(attrs.map((a) => a.name))
     )
-      errors.push('車種屬性必須為不重複字串陣列');
+      errors.push('車種屬性必須為名稱不重複的 {name, emoji?} 陣列');
   for (const floor of config.floors) {
     if (typeof floor.id !== 'string' || !floor.id || ids.has(floor.id))
       errors.push('樓層 ID 必須為非空且不重複的字串');
@@ -32,10 +39,10 @@ export function validate(config, demand) {
         errors.push(`${s.id}: 喜好順序必須為非負整數`);
       if (
         !Array.isArray(s.attributes) ||
-        s.attributes.some((a) => typeof a !== 'string') ||
+        s.attributes.some((a) => typeof a !== 'string' || !a.trim()) ||
         !unique(s.attributes)
       )
-        errors.push(`${s.id}: 屬性必須為不重複字串陣列`);
+        errors.push(`${s.id}: 屬性必須為不重複名稱字串陣列`);
     }
     for (const s of floor.slots)
       for (const key of ['leftRight', 'frontBack']) {
@@ -67,7 +74,10 @@ export function validate(config, demand) {
         if (
           typeof r.plate !== 'string' ||
           !r.plate.trim() ||
-          !Object.hasOwn(config.vehicleTypes || {}, r.type)
+          !Object.hasOwn(
+            config.vehicleTypes || {},
+            r.type === undefined ? '普通' : r.type,
+          )
         )
           errors.push(`${u.id}: 車牌或車種無效`);
     }
@@ -101,17 +111,24 @@ export function draw(
     const users = demand.floors.find((f) => f.id === floor.id)?.users ?? [];
     const available = new Map(floor.slots.map((s) => [s.id, s]));
     const rounds = Math.max(0, ...users.map((u) => u.requests.length));
-    for (let round = 0; round < rounds; round++) {
+    roundsLoop: for (let round = 0; round < rounds; round++) {
       const order = shuffle(
         users.filter((u) => u.requests[round]),
         pick,
       );
-      order.forEach((u, i) => {
-        const request = u.requests[round],
+      for (const [i, u] of order.entries()) {
+        const request = {
+            ...u.requests[round],
+            type:
+              u.requests[round].type === undefined
+                ? '普通'
+                : u.requests[round].type,
+          },
           attrs = config.vehicleTypes[request.type];
         let candidates = [...available.values()].filter((s) =>
-          attrs.every((a) => s.attributes.includes(a)),
+          attrs.every((a) => s.attributes.includes(a.name)),
         );
+        if (!candidates.length) candidates = [...available.values()];
         candidates.sort(
           (a, b) => a.preference - b.preference || a.id.localeCompare(b.id),
         );
@@ -131,7 +148,33 @@ export function draw(
           ...request,
           slot: slot?.id ?? null,
         });
-      });
+        if (!available.size) {
+          // Preserve unmet demand without running any further allocation or draw.
+          for (
+            let pendingRound = round;
+            pendingRound < rounds;
+            pendingRound++
+          ) {
+            const pending =
+              pendingRound === round
+                ? order.slice(i + 1)
+                : users.filter((user) => user.requests[pendingRound]);
+            for (const user of pending) {
+              const request = user.requests[pendingRound];
+              results.push({
+                floor: floor.id,
+                round: pendingRound + 1,
+                rank: pendingRound === round ? order.indexOf(user) + 1 : null,
+                user: user.id,
+                ...request,
+                type: request.type === undefined ? '普通' : request.type,
+                slot: null,
+              });
+            }
+          }
+          break roundsLoop;
+        }
+      }
     }
   }
   return results;
