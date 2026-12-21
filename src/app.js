@@ -404,10 +404,18 @@ async function demo() {
     fetch('./examples/parking.json').then((r) => r.json()),
     fetch('./examples/demand.json').then((r) => r.json()),
   ]);
+  const floorMaps = await Promise.all(
+    c.floors.map(async (floor) => {
+      const response = await fetch(`./examples/${floor.id}.svg`);
+      if (!response.ok) throw Error(`無法載入範例平面圖：${floor.id}`);
+      return [floor.id, sanitize(await response.text())];
+    }),
+  );
   config = c;
   demand = d;
   active = null;
   maps.clear();
+  for (const [id, svg] of floorMaps) maps.set(id, svg);
   sync();
   apply();
 }
