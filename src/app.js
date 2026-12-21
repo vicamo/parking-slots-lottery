@@ -1,4 +1,6 @@
 import { validate, draw } from './lottery.js';
+import { updateSlots } from './slot-edit.js';
+const selectedSlots = new Set();
 const $ = (id) => document.getElementById(id),
   ns = 'http://www.w3.org/2000/svg';
 let config,
@@ -34,6 +36,7 @@ function sync() {
   $('demand').value = JSON.stringify(demand, null, 2);
 }
 function invalidate() {
+  selectedSlots.clear();
   results = [];
   snapshots = null;
   $('editor').textContent = '選擇車位以編輯';
@@ -58,6 +61,8 @@ function tabs() {
     b.textContent = label;
     b.className = id === active ? 'active' : '';
     b.onclick = () => {
+      selectedSlots.clear();
+      $('editor').textContent = '選擇車位以編輯';
       active = id;
       tabs();
     };
@@ -184,7 +189,21 @@ function render() {
     );
     if (!el) continue;
     el.setAttribute('data-slot-id', slot.id);
-    el.onclick = () => edit(slot);
+    el.classList.toggle('selected-slot', selectedSlots.has(slot.id));
+    el.onclick = (event) => {
+      event.stopPropagation();
+      if (event.ctrlKey || event.metaKey) {
+        if (selectedSlots.has(slot.id)) selectedSlots.delete(slot.id);
+        else selectedSlots.add(slot.id);
+      } else {
+        selectedSlots.clear();
+        selectedSlots.add(slot.id);
+      }
+      render();
+      const selection = floor.slots.filter((s) => selectedSlots.has(s.id));
+      if (selection.length) edit(selection);
+      else $('editor').textContent = '選擇車位以編輯';
+    };
     const idLabel = el.matches('text') ? el : el.querySelector('text');
     if (idLabel) {
       idLabel.setAttribute('font-size', '16');
@@ -339,12 +358,23 @@ function render() {
   }
   $('results').append(table);
 }
-function edit(slot) {
+function edit(selection) {
+  const slot = selection[0];
+  const multiple = selection.length > 1;
+  let attributesChanged = false;
+  let preferenceChanged = false;
   const panel = $('editor');
   panel.replaceChildren();
   const heading = document.createElement('h2');
-  heading.textContent = slot.id;
+  heading.textContent = multiple
+    ? `已選取 ${selection.length} 個車位`
+    : slot.id;
   panel.append(heading);
+  if (multiple) {
+    const hint = document.createElement('p');
+    hint.textContent = `${selection.map((s) => s.id).join('、')}。僅套用修改過的欄位；屬性修改後將統一取代所有選取車位的屬性。`;
+    panel.append(hint);
+  }
   const attributes = new Map();
   for (const attrs of Object.values(config.vehicleTypes))
     for (const attr of attrs) attributes.set(attr.name, attr);
@@ -358,6 +388,18 @@ function edit(slot) {
   const choices = [];
   const updateSummary = () => {
     const selected = choices.filter(({ input }) => input.checked);
+    if (
+      multiple &&
+      !attributesChanged &&
+      selection.some(
+        (s) =>
+          JSON.stringify([...s.attributes].sort()) !==
+          JSON.stringify([...slot.attributes].sort()),
+      )
+    ) {
+      summary.textContent = '車位屬性：多種值（未修改）';
+      return;
+    }
     summary.textContent = `車位屬性：${selected.map(({ attr }) => (attr.emoji ? `${attr.emoji} ${attr.name}` : attr.name)).join('、') || '無'}`;
   };
   dropdown.append(summary);
@@ -365,8 +407,14 @@ function edit(slot) {
     const label = document.createElement('label');
     const input = document.createElement('input');
     input.type = 'checkbox';
-    input.checked = slot.attributes.includes(attr.name);
-    input.onchange = updateSummary;
+    input.checked = selection.every((s) => s.attributes.includes(attr.name));
+    input.indeterminate =
+      !input.checked && selection.some((s) => s.attributes.includes(attr.name));
+    input.onchange = () => {
+      attributesChanged = true;
+      for (const choice of choices) choice.input.indeterminate = false;
+      updateSummary();
+    };
     label.append(
       input,
       document.createTextNode(
@@ -377,6 +425,18 @@ function edit(slot) {
     choices.push({ input, attr });
   }
   updateSummary();
+  const clearAttributes = document.createElement('button');
+  clearAttributes.type = 'button';
+  clearAttributes.textContent = '清空屬性';
+  clearAttributes.onclick = () => {
+    attributesChanged = true;
+    for (const { input } of choices) {
+      input.checked = false;
+      input.indeterminate = false;
+    }
+    updateSummary();
+  };
+  dropdown.append(clearAttributes);
   panel.append(dropdown);
   const inputs = {};
   for (const [key, label] of [
@@ -384,6 +444,7 @@ function edit(slot) {
     ['leftRight', '左右相鄰 ID（逗號分隔）'],
     ['frontBack', '前後相鄰 ID（逗號分隔）'],
   ]) {
+    if (multiple && key !== 'preference') continue;
     const l = document.createElement('label');
     l.textContent = label;
     const input = document.createElement('input');
@@ -391,7 +452,17 @@ function edit(slot) {
     input.value = Array.isArray(slot[key])
       ? slot[key].join(', ')
       : (slot[key] ?? '');
-    if (key === 'preference') input.min = '0';
+    if (key === 'preference') {
+      input.min = '0';
+      input.step = '1';
+      if (multiple && selection.some((s) => s.preference !== slot.preference)) {
+        input.value = '';
+        input.placeholder = '多種值（未修改）';
+      }
+      input.oninput = () => {
+        preferenceChanged = true;
+      };
+    }
     l.append(input);
     panel.append(l);
     inputs[key] = input;
@@ -399,21 +470,31 @@ function edit(slot) {
   const save = document.createElement('button');
   save.textContent = '儲存車位';
   save.onclick = guard(() => {
-    const draft = structuredClone(config),
-      target = draft.floors
+    const changes = {};
+    if (!multiple || attributesChanged)
+      changes.attributes = choices
+        .filter(({ input }) => input.checked)
+        .map(({ attr }) => attr.name);
+    if (!multiple || preferenceChanged) {
+      if (!inputs.preference.value.trim()) throw Error('請輸入喜好順序');
+      changes.preference = Number(inputs.preference.value);
+    }
+    if (multiple && !Object.keys(changes).length) {
+      status('尚未修改任何欄位。');
+      return;
+    }
+    const ids = selection.map((s) => s.id);
+    const draft = updateSlots(config, active, ids, changes);
+    if (!multiple) {
+      const target = draft.floors
         .find((f) => f.id === active)
         .slots.find((s) => s.id === slot.id);
-    for (const [key, input] of Object.entries(inputs))
-      target[key] =
-        key === 'preference'
-          ? Number(input.value)
-          : input.value
-              .split(',')
-              .map((v) => v.trim())
-              .filter(Boolean);
-    target.attributes = choices
-      .filter(({ input }) => input.checked)
-      .map(({ attr }) => attr.name);
+      for (const key of ['leftRight', 'frontBack'])
+        target[key] = inputs[key].value
+          .split(',')
+          .map((v) => v.trim())
+          .filter(Boolean);
+    }
     validate(draft, demand);
     config = draft;
     invalidate();

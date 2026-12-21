@@ -164,3 +164,8 @@ td {
 .attribute-select label {
   margin: 10px 0 0;
 }
+
+.selected-slot {
+  outline: 3px solid #e19729;
+  outline-offset: 2px;
+}
