@@ -7,7 +7,7 @@
           "id": "住戶001",
           "requests": [
             {
-              "plate": "B1-001-1"
+              "plate": "VFO-302"
             }
           ]
         },
@@ -15,11 +15,11 @@
           "id": "住戶002",
           "requests": [
             {
-              "plate": "B1-002-1",
+              "plate": "BSE-113",
               "type": "充電"
             },
             {
-              "plate": "B1-002-2"
+              "plate": "CWE-505"
             }
           ]
         },
@@ -27,14 +27,14 @@
           "id": "住戶003",
           "requests": [
             {
-              "plate": "B1-003-1",
+              "plate": "VQK-579",
               "type": "無障礙"
             },
             {
-              "plate": "B1-003-2"
+              "plate": "NLT-189"
             },
             {
-              "plate": "B1-003-3"
+              "plate": "WJC-478"
             }
           ]
         },
@@ -42,7 +42,7 @@
           "id": "住戶004",
           "requests": [
             {
-              "plate": "B1-004-1",
+              "plate": "DQF-563",
               "type": "重機"
             }
           ]
@@ -51,10 +51,10 @@
           "id": "住戶005",
           "requests": [
             {
-              "plate": "B1-005-1"
+              "plate": "BBZ-172"
             },
             {
-              "plate": "B1-005-2"
+              "plate": "NZJ-536"
             }
           ]
         },
@@ -62,13 +62,13 @@
           "id": "住戶006",
           "requests": [
             {
-              "plate": "B1-006-1"
+              "plate": "GMO-135"
             },
             {
-              "plate": "B1-006-2"
+              "plate": "WPZ-321"
             },
             {
-              "plate": "B1-006-3"
+              "plate": "ADI-546"
             }
           ]
         },
@@ -76,7 +76,7 @@
           "id": "住戶007",
           "requests": [
             {
-              "plate": "B1-007-1"
+              "plate": "TAL-333"
             }
           ]
         },
@@ -84,11 +84,11 @@
           "id": "住戶008",
           "requests": [
             {
-              "plate": "B1-008-1",
+              "plate": "MJS-379",
               "type": "充電"
             },
             {
-              "plate": "B1-008-2"
+              "plate": "NST-791"
             }
           ]
         },
@@ -96,14 +96,14 @@
           "id": "住戶009",
           "requests": [
             {
-              "plate": "B1-009-1",
+              "plate": "VIW-270",
               "type": "無障礙"
             },
             {
-              "plate": "B1-009-2"
+              "plate": "OPJ-236"
             },
             {
-              "plate": "B1-009-3"
+              "plate": "QLB-117"
             }
           ]
         },
@@ -111,7 +111,7 @@
           "id": "住戶010",
           "requests": [
             {
-              "plate": "B1-010-1",
+              "plate": "NON-995",
               "type": "重機"
             }
           ]
@@ -120,10 +120,10 @@
           "id": "住戶011",
           "requests": [
             {
-              "plate": "B1-011-1"
+              "plate": "IZE-764"
             },
             {
-              "plate": "B1-011-2"
+              "plate": "OSW-252"
             }
           ]
         },
@@ -131,13 +131,13 @@
           "id": "住戶012",
           "requests": [
             {
-              "plate": "B1-012-1"
+              "plate": "SPP-464"
             },
             {
-              "plate": "B1-012-2"
+              "plate": "LRJ-377"
             },
             {
-              "plate": "B1-012-3"
+              "plate": "OTD-995"
             }
           ]
         },
@@ -145,7 +145,7 @@
           "id": "住戶013",
           "requests": [
             {
-              "plate": "B1-013-1"
+              "plate": "ILS-518"
             }
           ]
         },
@@ -153,11 +153,11 @@
           "id": "住戶014",
           "requests": [
             {
-              "plate": "B1-014-1",
+              "plate": "NPP-022",
               "type": "充電"
             },
             {
-              "plate": "B1-014-2"
+              "plate": "URO-428"
             }
           ]
         },
@@ -165,14 +165,14 @@
           "id": "住戶015",
           "requests": [
             {
-              "plate": "B1-015-1",
+              "plate": "ZAA-462",
               "type": "無障礙"
             },
             {
-              "plate": "B1-015-2"
+              "plate": "AMT-454"
             },
             {
-              "plate": "B1-015-3"
+              "plate": "BHA-197"
             }
           ]
         },
@@ -180,7 +180,7 @@
           "id": "住戶016",
           "requests": [
             {
-              "plate": "B1-016-1",
+              "plate": "UQT-919",
               "type": "重機"
             }
           ]
@@ -189,10 +189,10 @@
           "id": "住戶017",
           "requests": [
             {
-              "plate": "B1-017-1"
+              "plate": "KUN-063"
             },
             {
-              "plate": "B1-017-2"
+              "plate": "CWR-614"
             }
           ]
         },
@@ -200,13 +200,13 @@
           "id": "住戶018",
           "requests": [
             {
-              "plate": "B1-018-1"
+              "plate": "HCQ-338"
             },
             {
-              "plate": "B1-018-2"
+              "plate": "BLA-692"
             },
             {
-              "plate": "B1-018-3"
+              "plate": "ZQP-204"
             }
           ]
         },
@@ -214,7 +214,7 @@
           "id": "住戶019",
           "requests": [
             {
-              "plate": "B1-019-1"
+              "plate": "SBQ-823"
             }
           ]
         },
@@ -222,11 +222,11 @@
           "id": "住戶020",
           "requests": [
             {
-              "plate": "B1-020-1",
+              "plate": "EDH-145",
               "type": "充電"
             },
             {
-              "plate": "B1-020-2"
+              "plate": "HCI-912"
             }
           ]
         },
@@ -234,14 +234,14 @@
           "id": "住戶021",
           "requests": [
             {
-              "plate": "B1-021-1",
+              "plate": "BKU-459",
               "type": "無障礙"
             },
             {
-              "plate": "B1-021-2"
+              "plate": "UUA-669"
             },
             {
-              "plate": "B1-021-3"
+              "plate": "MYK-269"
             }
           ]
         },
@@ -249,7 +249,7 @@
           "id": "住戶022",
           "requests": [
             {
-              "plate": "B1-022-1",
+              "plate": "ZBE-774",
               "type": "重機"
             }
           ]
@@ -258,10 +258,10 @@
           "id": "住戶023",
           "requests": [
             {
-              "plate": "B1-023-1"
+              "plate": "FXO-029"
             },
             {
-              "plate": "B1-023-2"
+              "plate": "FRC-311"
             }
           ]
         },
@@ -269,13 +269,13 @@
           "id": "住戶024",
           "requests": [
             {
-              "plate": "B1-024-1"
+              "plate": "IQZ-009"
             },
             {
-              "plate": "B1-024-2"
+              "plate": "VLV-683"
             },
             {
-              "plate": "B1-024-3"
+              "plate": "LKT-281"
             }
           ]
         },
@@ -283,7 +283,7 @@
           "id": "住戶025",
           "requests": [
             {
-              "plate": "B1-025-1"
+              "plate": "JLA-413"
             }
           ]
         },
@@ -291,11 +291,11 @@
           "id": "住戶026",
           "requests": [
             {
-              "plate": "B1-026-1",
+              "plate": "HCM-734",
               "type": "充電"
             },
             {
-              "plate": "B1-026-2"
+              "plate": "XAB-659"
             }
           ]
         },
@@ -303,14 +303,14 @@
           "id": "住戶027",
           "requests": [
             {
-              "plate": "B1-027-1",
+              "plate": "PXA-712",
               "type": "無障礙"
             },
             {
-              "plate": "B1-027-2"
+              "plate": "SWO-301"
             },
             {
-              "plate": "B1-027-3"
+              "plate": "WTS-540"
             }
           ]
         },
@@ -318,7 +318,7 @@
           "id": "住戶028",
           "requests": [
             {
-              "plate": "B1-028-1",
+              "plate": "QWU-635",
               "type": "重機"
             }
           ]
@@ -327,10 +327,10 @@
           "id": "住戶029",
           "requests": [
             {
-              "plate": "B1-029-1"
+              "plate": "UNA-201"
             },
             {
-              "plate": "B1-029-2"
+              "plate": "HOZ-929"
             }
           ]
         },
@@ -338,13 +338,13 @@
           "id": "住戶030",
           "requests": [
             {
-              "plate": "B1-030-1"
+              "plate": "VLM-000"
             },
             {
-              "plate": "B1-030-2"
+              "plate": "GZE-813"
             },
             {
-              "plate": "B1-030-3"
+              "plate": "GXJ-042"
             }
           ]
         },
@@ -352,7 +352,7 @@
           "id": "住戶031",
           "requests": [
             {
-              "plate": "B1-031-1"
+              "plate": "NFB-322"
             }
           ]
         },
@@ -360,11 +360,11 @@
           "id": "住戶032",
           "requests": [
             {
-              "plate": "B1-032-1",
+              "plate": "JEC-784",
               "type": "充電"
             },
             {
-              "plate": "B1-032-2"
+              "plate": "IRI-211"
             }
           ]
         },
@@ -372,14 +372,14 @@
           "id": "住戶033",
           "requests": [
             {
-              "plate": "B1-033-1",
+              "plate": "NSV-049",
               "type": "無障礙"
             },
             {
-              "plate": "B1-033-2"
+              "plate": "UVR-313"
             },
             {
-              "plate": "B1-033-3"
+              "plate": "STX-664"
             }
           ]
         },
@@ -387,7 +387,7 @@
           "id": "住戶034",
           "requests": [
             {
-              "plate": "B1-034-1",
+              "plate": "DCK-234",
               "type": "重機"
             }
           ]
@@ -396,10 +396,10 @@
           "id": "住戶035",
           "requests": [
             {
-              "plate": "B1-035-1"
+              "plate": "NWJ-456"
             },
             {
-              "plate": "B1-035-2"
+              "plate": "BII-723"
             }
           ]
         },
@@ -407,13 +407,13 @@
           "id": "住戶036",
           "requests": [
             {
-              "plate": "B1-036-1"
+              "plate": "XKC-629"
             },
             {
-              "plate": "B1-036-2"
+              "plate": "GKH-775"
             },
             {
-              "plate": "B1-036-3"
+              "plate": "AZV-019"
             }
           ]
         }
@@ -426,7 +426,7 @@
           "id": "住戶001",
           "requests": [
             {
-              "plate": "B2-001-1"
+              "plate": "JNC-129"
             }
           ]
         },
@@ -434,11 +434,11 @@
           "id": "住戶002",
           "requests": [
             {
-              "plate": "B2-002-1",
+              "plate": "EAF-435",
               "type": "充電"
             },
             {
-              "plate": "B2-002-2"
+              "plate": "BWX-833"
             }
           ]
         },
@@ -446,14 +446,14 @@
           "id": "住戶003",
           "requests": [
             {
-              "plate": "B2-003-1",
+              "plate": "CNZ-445",
               "type": "無障礙"
             },
             {
-              "plate": "B2-003-2"
+              "plate": "RJO-569"
             },
             {
-              "plate": "B2-003-3"
+              "plate": "GJP-992"
             }
           ]
         },
@@ -461,7 +461,7 @@
           "id": "住戶004",
           "requests": [
             {
-              "plate": "B2-004-1",
+              "plate": "VJW-926",
               "type": "重機"
             }
           ]
@@ -470,10 +470,10 @@
           "id": "住戶005",
           "requests": [
             {
-              "plate": "B2-005-1"
+              "plate": "SQT-453"
             },
             {
-              "plate": "B2-005-2"
+              "plate": "UXZ-498"
             }
           ]
         },
@@ -481,13 +481,13 @@
           "id": "住戶006",
           "requests": [
             {
-              "plate": "B2-006-1"
+              "plate": "UMV-527"
             },
             {
-              "plate": "B2-006-2"
+              "plate": "MQU-424"
             },
             {
-              "plate": "B2-006-3"
+              "plate": "OFN-469"
             }
           ]
         },
@@ -495,7 +495,7 @@
           "id": "住戶007",
           "requests": [
             {
-              "plate": "B2-007-1"
+              "plate": "WVW-471"
             }
           ]
         },
@@ -503,11 +503,11 @@
           "id": "住戶008",
           "requests": [
             {
-              "plate": "B2-008-1",
+              "plate": "GQR-296",
               "type": "充電"
             },
             {
-              "plate": "B2-008-2"
+              "plate": "LPX-777"
             }
           ]
         },
@@ -515,14 +515,14 @@
           "id": "住戶009",
           "requests": [
             {
-              "plate": "B2-009-1",
+              "plate": "KQE-202",
               "type": "無障礙"
             },
             {
-              "plate": "B2-009-2"
+              "plate": "XOC-427"
             },
             {
-              "plate": "B2-009-3"
+              "plate": "JXP-754"
             }
           ]
         },
@@ -530,7 +530,7 @@
           "id": "住戶010",
           "requests": [
             {
-              "plate": "B2-010-1",
+              "plate": "JBZ-076",
               "type": "重機"
             }
           ]
@@ -539,10 +539,10 @@
           "id": "住戶011",
           "requests": [
             {
-              "plate": "B2-011-1"
+              "plate": "UPY-057"
             },
             {
-              "plate": "B2-011-2"
+              "plate": "HGV-352"
             }
           ]
         },
@@ -550,13 +550,13 @@
           "id": "住戶012",
           "requests": [
             {
-              "plate": "B2-012-1"
+              "plate": "WKW-491"
             },
             {
-              "plate": "B2-012-2"
+              "plate": "MDF-292"
             },
             {
-              "plate": "B2-012-3"
+              "plate": "WSP-713"
             }
           ]
         },
@@ -564,7 +564,7 @@
           "id": "住戶013",
           "requests": [
             {
-              "plate": "B2-013-1"
+              "plate": "MZP-036"
             }
           ]
         },
@@ -572,11 +572,11 @@
           "id": "住戶014",
           "requests": [
             {
-              "plate": "B2-014-1",
+              "plate": "YUP-411",
               "type": "充電"
             },
             {
-              "plate": "B2-014-2"
+              "plate": "FDA-380"
             }
           ]
         },
@@ -584,14 +584,14 @@
           "id": "住戶015",
           "requests": [
             {
-              "plate": "B2-015-1",
+              "plate": "PVB-528",
               "type": "無障礙"
             },
             {
-              "plate": "B2-015-2"
+              "plate": "ARJ-344"
             },
             {
-              "plate": "B2-015-3"
+              "plate": "TCZ-448"
             }
           ]
         },
@@ -599,7 +599,7 @@
           "id": "住戶016",
           "requests": [
             {
-              "plate": "B2-016-1",
+              "plate": "WKW-815",
               "type": "重機"
             }
           ]
@@ -608,10 +608,10 @@
           "id": "住戶017",
           "requests": [
             {
-              "plate": "B2-017-1"
+              "plate": "VKU-359"
             },
             {
-              "plate": "B2-017-2"
+              "plate": "LLW-538"
             }
           ]
         },
@@ -619,13 +619,13 @@
           "id": "住戶018",
           "requests": [
             {
-              "plate": "B2-018-1"
+              "plate": "LNK-419"
             },
             {
-              "plate": "B2-018-2"
+              "plate": "RYF-133"
             },
             {
-              "plate": "B2-018-3"
+              "plate": "UJP-864"
             }
           ]
         },
@@ -633,7 +633,7 @@
           "id": "住戶019",
           "requests": [
             {
-              "plate": "B2-019-1"
+              "plate": "EAB-721"
             }
           ]
         },
@@ -641,11 +641,11 @@
           "id": "住戶020",
           "requests": [
             {
-              "plate": "B2-020-1",
+              "plate": "LOJ-123",
               "type": "充電"
             },
             {
-              "plate": "B2-020-2"
+              "plate": "ZWE-064"
             }
           ]
         },
@@ -653,14 +653,14 @@
           "id": "住戶021",
           "requests": [
             {
-              "plate": "B2-021-1",
+              "plate": "MBR-760",
               "type": "無障礙"
             },
             {
-              "plate": "B2-021-2"
+              "plate": "IQE-262"
             },
             {
-              "plate": "B2-021-3"
+              "plate": "XQA-472"
             }
           ]
         },
@@ -668,7 +668,7 @@
           "id": "住戶022",
           "requests": [
             {
-              "plate": "B2-022-1",
+              "plate": "ICP-704",
               "type": "重機"
             }
           ]
@@ -677,10 +677,10 @@
           "id": "住戶023",
           "requests": [
             {
-              "plate": "B2-023-1"
+              "plate": "KNY-836"
             },
             {
-              "plate": "B2-023-2"
+              "plate": "QLS-466"
             }
           ]
         },
@@ -688,13 +688,13 @@
           "id": "住戶024",
           "requests": [
             {
-              "plate": "B2-024-1"
+              "plate": "RCZ-909"
             },
             {
-              "plate": "B2-024-2"
+              "plate": "UGW-833"
             },
             {
-              "plate": "B2-024-3"
+              "plate": "RHI-887"
             }
           ]
         },
@@ -702,7 +702,7 @@
           "id": "住戶025",
           "requests": [
             {
-              "plate": "B2-025-1"
+              "plate": "FJC-405"
             }
           ]
         },
@@ -710,11 +710,11 @@
           "id": "住戶026",
           "requests": [
             {
-              "plate": "B2-026-1",
+              "plate": "NUJ-116",
               "type": "充電"
             },
             {
-              "plate": "B2-026-2"
+              "plate": "CNE-213"
             }
           ]
         },
@@ -722,14 +722,14 @@
           "id": "住戶027",
           "requests": [
             {
-              "plate": "B2-027-1",
+              "plate": "VJI-056",
               "type": "無障礙"
             },
             {
-              "plate": "B2-027-2"
+              "plate": "HSS-271"
             },
             {
-              "plate": "B2-027-3"
+              "plate": "MQI-036"
             }
           ]
         },
@@ -737,7 +737,7 @@
           "id": "住戶028",
           "requests": [
             {
-              "plate": "B2-028-1",
+              "plate": "QST-898",
               "type": "重機"
             }
           ]
@@ -746,10 +746,10 @@
           "id": "住戶029",
           "requests": [
             {
-              "plate": "B2-029-1"
+              "plate": "JKH-720"
             },
             {
-              "plate": "B2-029-2"
+              "plate": "BER-187"
             }
           ]
         },
@@ -757,13 +757,13 @@
           "id": "住戶030",
           "requests": [
             {
-              "plate": "B2-030-1"
+              "plate": "ROA-552"
             },
             {
-              "plate": "B2-030-2"
+              "plate": "VFA-101"
             },
             {
-              "plate": "B2-030-3"
+              "plate": "XVH-183"
             }
           ]
         },
@@ -771,7 +771,7 @@
           "id": "住戶031",
           "requests": [
             {
-              "plate": "B2-031-1"
+              "plate": "VJZ-153"
             }
           ]
         },
@@ -779,11 +779,11 @@
           "id": "住戶032",
           "requests": [
             {
-              "plate": "B2-032-1",
+              "plate": "OJZ-738",
               "type": "充電"
             },
             {
-              "plate": "B2-032-2"
+              "plate": "UEI-550"
             }
           ]
         },
@@ -791,14 +791,14 @@
           "id": "住戶033",
           "requests": [
             {
-              "plate": "B2-033-1",
+              "plate": "ZPY-233",
               "type": "無障礙"
             },
             {
-              "plate": "B2-033-2"
+              "plate": "VJH-919"
             },
             {
-              "plate": "B2-033-3"
+              "plate": "UAY-376"
             }
           ]
         },
@@ -806,7 +806,7 @@
           "id": "住戶034",
           "requests": [
             {
-              "plate": "B2-034-1",
+              "plate": "TCK-575",
               "type": "重機"
             }
           ]
@@ -815,10 +815,10 @@
           "id": "住戶035",
           "requests": [
             {
-              "plate": "B2-035-1"
+              "plate": "QZD-978"
             },
             {
-              "plate": "B2-035-2"
+              "plate": "ZXB-257"
             }
           ]
         },
@@ -826,13 +826,13 @@
           "id": "住戶036",
           "requests": [
             {
-              "plate": "B2-036-1"
+              "plate": "IGV-310"
             },
             {
-              "plate": "B2-036-2"
+              "plate": "PWZ-971"
             },
             {
-              "plate": "B2-036-3"
+              "plate": "KXP-554"
             }
           ]
         }
