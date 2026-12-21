@@ -13,7 +13,7 @@ let config,
   active = null,
   snapshots = null;
 const maps = new Map();
-const floorZoom = new Map();
+const areaZoom = new Map();
 const status = (message) => {
   $('status').textContent = message;
 };
@@ -60,7 +60,7 @@ function tabs() {
   $('tabs').replaceChildren();
   for (const [id, label] of [
     [null, '設定'],
-    ...config.floors.map((f) => [f.id, f.name || f.id]),
+    ...config.areas.map((f) => [f.id, f.name || f.id]),
   ]) {
     const b = document.createElement('button');
     b.textContent = label;
@@ -74,7 +74,7 @@ function tabs() {
     $('tabs').append(b);
   }
   $('settings').hidden = active !== null;
-  $('floor').hidden = active === null;
+  $('area').hidden = active === null;
   if (active !== null) render();
 }
 function svgNode(tag, attrs = {}, text) {
@@ -157,7 +157,7 @@ function updateZoom(value, preserveCenter = true) {
   const centerX = viewport.scrollLeft + viewport.clientWidth / 2;
   const centerY = viewport.scrollTop + viewport.clientHeight / 2;
   const zoom = Math.min(8, Math.max(0.5, value));
-  floorZoom.set(active, zoom);
+  areaZoom.set(active, zoom);
   svg.style.width = `${zoom * 100}%`;
   svg.style.height = 'auto';
   $('zoomLevel').textContent = `${Math.round(zoom * 100)}%`;
@@ -170,15 +170,15 @@ function updateZoom(value, preserveCenter = true) {
   }
 }
 function render() {
-  const floor = config.floors.find((f) => f.id === active);
-  if (!floor) return;
+  const area = config.areas.find((f) => f.id === active);
+  if (!area) return;
   let svg;
   if (maps.has(active)) svg = maps.get(active).cloneNode(true);
   else {
     svg = svgNode('svg', {
-      viewBox: `0 0 800 ${Math.max(220, Math.ceil(floor.slots.length / 8) * 110 + 30)}`,
+      viewBox: `0 0 800 ${Math.max(220, Math.ceil(area.slots.length / 8) * 110 + 30)}`,
     });
-    floor.slots.forEach((s, i) => {
+    area.slots.forEach((s, i) => {
       const g = svgNode('g', { 'data-slot-id': s.id });
       g.append(
         svgNode('rect', {
@@ -207,12 +207,12 @@ function render() {
   const scrollLeft = $('map').scrollLeft;
   const scrollTop = $('map').scrollTop;
   $('map').replaceChildren(svg);
-  updateZoom(floorZoom.get(active) ?? 1, false);
+  updateZoom(areaZoom.get(active) ?? 1, false);
   const centers = new Map();
   const geometry = new Map();
-  const colors = slotColors(config.floors);
+  const colors = slotColors(config.areas);
   const matches = [...svg.querySelectorAll('[data-slot-id], [id]')];
-  for (const slot of floor.slots) {
+  for (const slot of area.slots) {
     const el = matches.find(
       (e) => (e.getAttribute('data-slot-id') || e.id) === slot.id,
     );
@@ -234,7 +234,7 @@ function render() {
         selectedSlots.add(slot.id);
       }
       render();
-      const selection = floor.slots.filter((s) => selectedSlots.has(s.id));
+      const selection = area.slots.filter((s) => selectedSlots.has(s.id));
       if (selection.length) edit(selection);
       else $('editor').textContent = '選擇車位以編輯';
     };
@@ -256,7 +256,7 @@ function render() {
   }
   const layer = svgNode('g', { 'pointer-events': 'none' });
   svg.append(layer);
-  for (const s of floor.slots) {
+  for (const s of area.slots) {
     const p = centers.get(s.id);
     if (!p) continue;
     if ($('showLinks').checked)
@@ -293,7 +293,7 @@ function render() {
         `喜好 ${s.preference}`,
       ),
     );
-    const r = results.find((r) => r.floor === active && r.slot === s.id);
+    const r = results.find((r) => r.area === active && r.slot === s.id);
     const showResult = r && $('showResults').checked;
     if (s.attributes.length) {
       const { box, matrix } = geometry.get(s.id);
@@ -370,7 +370,7 @@ function render() {
 }
 function renderResults() {
   const sorting = resultSort.get(active);
-  let rows = results.filter((r) => r.floor === active);
+  let rows = results.filter((r) => r.area === active);
   if (sorting) rows = sortResults(rows, sorting.field, sorting.direction);
   $('results').replaceChildren();
   if (!rows.length) {
@@ -417,7 +417,7 @@ function renderResults() {
   thead.append(headings);
   const tbody = document.createElement('tbody');
   const slots = new Map(
-    config.floors
+    config.areas
       .find((f) => f.id === active)
       .slots.map((slot) => [slot.id, slot]),
   );
@@ -460,8 +460,8 @@ function edit(selection) {
   const attributes = new Map();
   for (const attrs of Object.values(config.vehicleTypes))
     for (const attr of attrs) attributes.set(attr.name, attr);
-  for (const floor of config.floors)
-    for (const space of floor.slots)
+  for (const area of config.areas)
+    for (const space of area.slots)
       for (const name of space.attributes)
         if (!attributes.has(name)) attributes.set(name, { name });
   const dropdown = document.createElement('details');
@@ -568,7 +568,7 @@ function edit(selection) {
     const ids = selection.map((s) => s.id);
     const draft = updateSlots(config, active, ids, changes);
     if (!multiple) {
-      const target = draft.floors
+      const target = draft.areas
         .find((f) => f.id === active)
         .slots.find((s) => s.id === slot.id);
       for (const key of ['leftRight', 'frontBack'])
@@ -603,7 +603,7 @@ $('svgFile').onchange = guard(async (e) => {
   const ids = [...svg.querySelectorAll('[data-slot-id], [id]')].map(
     (e) => e.getAttribute('data-slot-id') || e.id,
   );
-  const missing = config.floors
+  const missing = config.areas
     .find((f) => f.id === active)
     .slots.filter((s) => !ids.includes(s.id));
   if (missing.length)
@@ -613,8 +613,8 @@ $('svgFile').onchange = guard(async (e) => {
   status('已載入安全清理後的 SVG。');
 });
 $('showLinks').onchange = render;
-$('zoomIn').onclick = () => updateZoom((floorZoom.get(active) ?? 1) * 1.25);
-$('zoomOut').onclick = () => updateZoom((floorZoom.get(active) ?? 1) / 1.25);
+$('zoomIn').onclick = () => updateZoom((areaZoom.get(active) ?? 1) * 1.25);
+$('zoomOut').onclick = () => updateZoom((areaZoom.get(active) ?? 1) / 1.25);
 $('zoomReset').onclick = () => {
   updateZoom(1, false);
   $('map').scrollLeft = 0;
@@ -654,18 +654,18 @@ async function demo() {
     fetch('./examples/parking.json').then((r) => r.json()),
     fetch('./examples/demand.json').then((r) => r.json()),
   ]);
-  const floorMaps = await Promise.all(
-    c.floors.map(async (floor) => {
-      const response = await fetch(`./examples/${floor.id}.svg`);
-      if (!response.ok) throw Error(`無法載入範例平面圖：${floor.id}`);
-      return [floor.id, sanitize(await response.text())];
+  const areaMaps = await Promise.all(
+    c.areas.map(async (area) => {
+      const response = await fetch(`./examples/${area.id}.svg`);
+      if (!response.ok) throw Error(`無法載入範例平面圖：${area.id}`);
+      return [area.id, sanitize(await response.text())];
     }),
   );
   config = c;
   demand = d;
   active = null;
   maps.clear();
-  for (const [id, svg] of floorMaps) maps.set(id, svg);
+  for (const [id, svg] of areaMaps) maps.set(id, svg);
   sync();
   apply();
 }
