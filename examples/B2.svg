@@ -319,4 +319,5 @@
     <text x="778" y="799" text-anchor="middle" font-size="10" fill="#163e36">F13</text>
   </g>
   <text x="24" y="906" font-size="12" fill="#365f48">藍：充電　紫：無障礙　黃：重機　綠：普通 / 上下兩側車位面壁停放</text>
+  <text x="98" y="486" text-anchor="middle" font-size="14" fill="#163e36" font-weight="700">電梯口</text>
 </svg>
