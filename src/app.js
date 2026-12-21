@@ -127,6 +127,7 @@ function sanitize(text) {
           'stroke-width',
           'opacity',
           'font-size',
+          'font-weight',
           'text-anchor',
           'xmlns',
         ].includes(a.name) ||
@@ -164,7 +165,8 @@ function render() {
           {
             x: 22 + (i % 8) * 98,
             y: 43 + Math.floor(i / 8) * 110,
-            'font-size': 13,
+            'font-size': 16,
+            'font-weight': 700,
           },
           s.id,
         ),
@@ -182,6 +184,11 @@ function render() {
     if (!el) continue;
     el.setAttribute('data-slot-id', slot.id);
     el.onclick = () => edit(slot);
+    const idLabel = el.matches('text') ? el : el.querySelector('text');
+    if (idLabel) {
+      idLabel.setAttribute('font-size', '16');
+      idLabel.setAttribute('font-weight', '700');
+    }
     const box = el.getBBox(),
       m = el.getCTM(),
       root = svg.getCTM();
@@ -222,12 +229,23 @@ function render() {
         'text',
         {
           x: p.x,
-          y: p.y,
+          y: p.y - 12,
           'text-anchor': 'middle',
           'font-size': 10,
           fill: '#365f48',
         },
-        `${s.attributes.join(' / ') || '一般'} · ${s.preference}`,
+        `喜好 ${s.preference}`,
+      ),
+      svgNode(
+        'text',
+        {
+          x: p.x,
+          y: p.y + 1,
+          'text-anchor': 'middle',
+          'font-size': 10,
+          fill: '#365f48',
+        },
+        s.attributes.join(' / ') || '一般',
       ),
     );
     const r = results.find((r) => r.floor === active && r.slot === s.id);
