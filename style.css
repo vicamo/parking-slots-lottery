@@ -169,3 +169,19 @@ td {
   outline: 3px solid #e19729;
   outline-offset: 2px;
 }
+
+#results table {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  width: max-content;
+}
+#results thead,
+#results tbody,
+#results tr {
+  display: contents;
+}
+#results th,
+#results td {
+  min-width: max-content;
+  white-space: nowrap;
+}
