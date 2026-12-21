@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>停車位抽籤</title
+  ><link rel="stylesheet" href="./style.css" />
+  <body>
+    <header>
+      <div>
+        <small>LOCAL PARKING LOTTERY</small>
+        <h1>停車位抽籤工作台</h1>
+        <p>設定、平面圖與逐輪分配，全部在你的瀏覽器執行。</p>
+      </div>
+      <button id="draw">執行抽籤</button>
+    </header>
+    <nav id="tabs" aria-label="工作頁籤"></nav>
+    <main>
+      <section id="settings">
+        <div class="toolbar">
+          <button id="demo">載入範例</button><button id="apply">套用設定</button
+          ><button id="exportConfig">匯出車位設定</button
+          ><button id="exportDemand">匯出需求</button
+          ><button id="exportResult">匯出完整結果</button>
+        </div>
+        <div class="columns">
+          <article>
+            <h2>車位與車種設定</h2>
+            <label
+              >載入 JSON
+              <input
+                id="configFile"
+                type="file"
+                accept=".json,application/json" /></label
+            ><textarea
+              id="config"
+              aria-label="車位設定 JSON"
+              spellcheck="false"
+            ></textarea>
+          </article>
+          <article>
+            <h2>各樓層使用需求</h2>
+            <label
+              >載入 JSON
+              <input
+                id="demandFile"
+                type="file"
+                accept=".json,application/json" /></label
+            ><textarea
+              id="demand"
+              aria-label="需求設定 JSON"
+              spellcheck="false"
+            ></textarea>
+          </article>
+        </div>
+        <article>
+          <h2>抽籤規則</h2>
+          <ol class="lottery-rules" role="list">
+            <li>各區塊／樓層使用自己的車位與需求名單，獨立抽籤。</li>
+            <li>從第一車位需求開始，每輪只處理各使用人的該輪需求。</li>
+            <li>隨機排列本輪有需求的使用人，決定本輪權利順位。</li>
+            <li>
+              依權利順位，從尚未分配的車位中篩選完全涵蓋需求屬性的車位。
+              <ol role="list">
+                <li>在符合需求的車位中選擇喜好順序最前的一個。</li>
+                <li>
+                  無符合需求的車位，在所有剩餘車位選擇喜好順序最前的一個。
+                </li>
+              </ol>
+            </li>
+            <li>
+              分配成功後，該車位不再參與後續分配；沒有剩餘車位時，立即結束該樓層分配與後續輪次抽籤，尚未處理的需求列為未分配。
+            </li>
+            <li>
+              若仍有剩餘車位，本輪處理完成後再處理第二、第三等需求，每輪重新抽權利順位，直到所有需求處理完畢或車位耗盡。
+            </li>
+          </ol>
+          <label
+            >同喜好順序
+            <select id="tie">
+              <option value="random">隨機選擇</option>
+              <option value="id">依車位 ID 排序</option>
+            </select></label
+          >
+        </article>
+      </section>
+      <section id="floor" hidden>
+        <div class="toolbar">
+          <label
+            >載入本樓層 SVG
+            <input
+              id="svgFile"
+              type="file"
+              accept=".svg,image/svg+xml" /></label
+          ><label
+            ><input type="checkbox" id="showResults" checked />結果圖層</label
+          ><label><input type="checkbox" id="showLinks" />相鄰關係</label>
+        </div>
+        <p>
+          點選車位編輯屬性、喜好順序與相鄰關係。SVG 元素以 data-slot-id 或 id
+          對應車位 ID。拖曳非車位區域可平移圖面。按住 Ctrl／⌘
+          點擊可增減選取，多選時僅能統一修改屬性與喜好順序。
+        </p>
+        <div class="columns map-layout">
+          <div id="map"></div>
+          <div class="zoom-controls" role="group" aria-label="平面圖縮放">
+            <button
+              type="button"
+              id="zoomIn"
+              aria-label="放大平面圖"
+              title="放大"
+            >
+              +
+            </button>
+            <button
+              type="button"
+              id="zoomOut"
+              aria-label="縮小平面圖"
+              title="縮小"
+            >
+              −
+            </button>
+            <button
+              type="button"
+              id="zoomReset"
+              aria-label="重設為符合寬度"
+              title="符合寬度"
+            >
+              =
+            </button>
+            <output id="zoomLevel" aria-live="polite">100%</output>
+          </div>
+          <article id="editor">選擇車位以編輯</article>
+        </div>
+        <article>
+          <h2>本樓層分配結果</h2>
+          <div id="results"></div>
+        </article>
+      </section>
+      <p id="status" role="status" aria-live="polite"></p>
+    </main>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

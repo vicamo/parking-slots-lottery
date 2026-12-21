@@ -1,0 +1,842 @@
+{
+  "floors": [
+    {
+      "id": "B1",
+      "users": [
+        {
+          "id": "住戶001",
+          "requests": [
+            {
+              "plate": "VFO-302"
+            }
+          ]
+        },
+        {
+          "id": "住戶002",
+          "requests": [
+            {
+              "plate": "BSE-113",
+              "type": "充電"
+            },
+            {
+              "plate": "CWE-505"
+            }
+          ]
+        },
+        {
+          "id": "住戶003",
+          "requests": [
+            {
+              "plate": "VQK-579",
+              "type": "無障礙"
+            },
+            {
+              "plate": "NLT-189"
+            },
+            {
+              "plate": "WJC-478"
+            }
+          ]
+        },
+        {
+          "id": "住戶004",
+          "requests": [
+            {
+              "plate": "DQF-563",
+              "type": "重機"
+            }
+          ]
+        },
+        {
+          "id": "住戶005",
+          "requests": [
+            {
+              "plate": "BBZ-172"
+            },
+            {
+              "plate": "NZJ-536"
+            }
+          ]
+        },
+        {
+          "id": "住戶006",
+          "requests": [
+            {
+              "plate": "GMO-135"
+            },
+            {
+              "plate": "WPZ-321"
+            },
+            {
+              "plate": "ADI-546"
+            }
+          ]
+        },
+        {
+          "id": "住戶007",
+          "requests": [
+            {
+              "plate": "TAL-333"
+            }
+          ]
+        },
+        {
+          "id": "住戶008",
+          "requests": [
+            {
+              "plate": "MJS-379",
+              "type": "充電"
+            },
+            {
+              "plate": "NST-791"
+            }
+          ]
+        },
+        {
+          "id": "住戶009",
+          "requests": [
+            {
+              "plate": "VIW-270",
+              "type": "無障礙"
+            },
+            {
+              "plate": "OPJ-236"
+            },
+            {
+              "plate": "QLB-117"
+            }
+          ]
+        },
+        {
+          "id": "住戶010",
+          "requests": [
+            {
+              "plate": "NON-995",
+              "type": "重機"
+            }
+          ]
+        },
+        {
+          "id": "住戶011",
+          "requests": [
+            {
+              "plate": "IZE-764"
+            },
+            {
+              "plate": "OSW-252"
+            }
+          ]
+        },
+        {
+          "id": "住戶012",
+          "requests": [
+            {
+              "plate": "SPP-464"
+            },
+            {
+              "plate": "LRJ-377"
+            },
+            {
+              "plate": "OTD-995"
+            }
+          ]
+        },
+        {
+          "id": "住戶013",
+          "requests": [
+            {
+              "plate": "ILS-518"
+            }
+          ]
+        },
+        {
+          "id": "住戶014",
+          "requests": [
+            {
+              "plate": "NPP-022",
+              "type": "充電"
+            },
+            {
+              "plate": "URO-428"
+            }
+          ]
+        },
+        {
+          "id": "住戶015",
+          "requests": [
+            {
+              "plate": "ZAA-462",
+              "type": "無障礙"
+            },
+            {
+              "plate": "AMT-454"
+            },
+            {
+              "plate": "BHA-197"
+            }
+          ]
+        },
+        {
+          "id": "住戶016",
+          "requests": [
+            {
+              "plate": "UQT-919",
+              "type": "重機"
+            }
+          ]
+        },
+        {
+          "id": "住戶017",
+          "requests": [
+            {
+              "plate": "KUN-063"
+            },
+            {
+              "plate": "CWR-614"
+            }
+          ]
+        },
+        {
+          "id": "住戶018",
+          "requests": [
+            {
+              "plate": "HCQ-338"
+            },
+            {
+              "plate": "BLA-692"
+            },
+            {
+              "plate": "ZQP-204"
+            }
+          ]
+        },
+        {
+          "id": "住戶019",
+          "requests": [
+            {
+              "plate": "SBQ-823"
+            }
+          ]
+        },
+        {
+          "id": "住戶020",
+          "requests": [
+            {
+              "plate": "EDH-145",
+              "type": "充電"
+            },
+            {
+              "plate": "HCI-912"
+            }
+          ]
+        },
+        {
+          "id": "住戶021",
+          "requests": [
+            {
+              "plate": "BKU-459",
+              "type": "無障礙"
+            },
+            {
+              "plate": "UUA-669"
+            },
+            {
+              "plate": "MYK-269"
+            }
+          ]
+        },
+        {
+          "id": "住戶022",
+          "requests": [
+            {
+              "plate": "ZBE-774",
+              "type": "重機"
+            }
+          ]
+        },
+        {
+          "id": "住戶023",
+          "requests": [
+            {
+              "plate": "FXO-029"
+            },
+            {
+              "plate": "FRC-311"
+            }
+          ]
+        },
+        {
+          "id": "住戶024",
+          "requests": [
+            {
+              "plate": "IQZ-009"
+            },
+            {
+              "plate": "VLV-683"
+            },
+            {
+              "plate": "LKT-281"
+            }
+          ]
+        },
+        {
+          "id": "住戶025",
+          "requests": [
+            {
+              "plate": "JLA-413"
+            }
+          ]
+        },
+        {
+          "id": "住戶026",
+          "requests": [
+            {
+              "plate": "HCM-734",
+              "type": "充電"
+            },
+            {
+              "plate": "XAB-659"
+            }
+          ]
+        },
+        {
+          "id": "住戶027",
+          "requests": [
+            {
+              "plate": "PXA-712",
+              "type": "無障礙"
+            },
+            {
+              "plate": "SWO-301"
+            },
+            {
+              "plate": "WTS-540"
+            }
+          ]
+        },
+        {
+          "id": "住戶028",
+          "requests": [
+            {
+              "plate": "QWU-635",
+              "type": "重機"
+            }
+          ]
+        },
+        {
+          "id": "住戶029",
+          "requests": [
+            {
+              "plate": "UNA-201"
+            },
+            {
+              "plate": "HOZ-929"
+            }
+          ]
+        },
+        {
+          "id": "住戶030",
+          "requests": [
+            {
+              "plate": "VLM-000"
+            },
+            {
+              "plate": "GZE-813"
+            },
+            {
+              "plate": "GXJ-042"
+            }
+          ]
+        },
+        {
+          "id": "住戶031",
+          "requests": [
+            {
+              "plate": "NFB-322"
+            }
+          ]
+        },
+        {
+          "id": "住戶032",
+          "requests": [
+            {
+              "plate": "JEC-784",
+              "type": "充電"
+            },
+            {
+              "plate": "IRI-211"
+            }
+          ]
+        },
+        {
+          "id": "住戶033",
+          "requests": [
+            {
+              "plate": "NSV-049",
+              "type": "無障礙"
+            },
+            {
+              "plate": "UVR-313"
+            },
+            {
+              "plate": "STX-664"
+            }
+          ]
+        },
+        {
+          "id": "住戶034",
+          "requests": [
+            {
+              "plate": "DCK-234",
+              "type": "重機"
+            }
+          ]
+        },
+        {
+          "id": "住戶035",
+          "requests": [
+            {
+              "plate": "NWJ-456"
+            },
+            {
+              "plate": "BII-723"
+            }
+          ]
+        },
+        {
+          "id": "住戶036",
+          "requests": [
+            {
+              "plate": "XKC-629"
+            },
+            {
+              "plate": "GKH-775"
+            },
+            {
+              "plate": "AZV-019"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "users": [
+        {
+          "id": "住戶001",
+          "requests": [
+            {
+              "plate": "JNC-129"
+            }
+          ]
+        },
+        {
+          "id": "住戶002",
+          "requests": [
+            {
+              "plate": "EAF-435",
+              "type": "充電"
+            },
+            {
+              "plate": "BWX-833"
+            }
+          ]
+        },
+        {
+          "id": "住戶003",
+          "requests": [
+            {
+              "plate": "CNZ-445",
+              "type": "無障礙"
+            },
+            {
+              "plate": "RJO-569"
+            },
+            {
+              "plate": "GJP-992"
+            }
+          ]
+        },
+        {
+          "id": "住戶004",
+          "requests": [
+            {
+              "plate": "VJW-926",
+              "type": "重機"
+            }
+          ]
+        },
+        {
+          "id": "住戶005",
+          "requests": [
+            {
+              "plate": "SQT-453"
+            },
+            {
+              "plate": "UXZ-498"
+            }
+          ]
+        },
+        {
+          "id": "住戶006",
+          "requests": [
+            {
+              "plate": "UMV-527"
+            },
+            {
+              "plate": "MQU-424"
+            },
+            {
+              "plate": "OFN-469"
+            }
+          ]
+        },
+        {
+          "id": "住戶007",
+          "requests": [
+            {
+              "plate": "WVW-471"
+            }
+          ]
+        },
+        {
+          "id": "住戶008",
+          "requests": [
+            {
+              "plate": "GQR-296",
+              "type": "充電"
+            },
+            {
+              "plate": "LPX-777"
+            }
+          ]
+        },
+        {
+          "id": "住戶009",
+          "requests": [
+            {
+              "plate": "KQE-202",
+              "type": "無障礙"
+            },
+            {
+              "plate": "XOC-427"
+            },
+            {
+              "plate": "JXP-754"
+            }
+          ]
+        },
+        {
+          "id": "住戶010",
+          "requests": [
+            {
+              "plate": "JBZ-076",
+              "type": "重機"
+            }
+          ]
+        },
+        {
+          "id": "住戶011",
+          "requests": [
+            {
+              "plate": "UPY-057"
+            },
+            {
+              "plate": "HGV-352"
+            }
+          ]
+        },
+        {
+          "id": "住戶012",
+          "requests": [
+            {
+              "plate": "WKW-491"
+            },
+            {
+              "plate": "MDF-292"
+            },
+            {
+              "plate": "WSP-713"
+            }
+          ]
+        },
+        {
+          "id": "住戶013",
+          "requests": [
+            {
+              "plate": "MZP-036"
+            }
+          ]
+        },
+        {
+          "id": "住戶014",
+          "requests": [
+            {
+              "plate": "YUP-411",
+              "type": "充電"
+            },
+            {
+              "plate": "FDA-380"
+            }
+          ]
+        },
+        {
+          "id": "住戶015",
+          "requests": [
+            {
+              "plate": "PVB-528",
+              "type": "無障礙"
+            },
+            {
+              "plate": "ARJ-344"
+            },
+            {
+              "plate": "TCZ-448"
+            }
+          ]
+        },
+        {
+          "id": "住戶016",
+          "requests": [
+            {
+              "plate": "WKW-815",
+              "type": "重機"
+            }
+          ]
+        },
+        {
+          "id": "住戶017",
+          "requests": [
+            {
+              "plate": "VKU-359"
+            },
+            {
+              "plate": "LLW-538"
+            }
+          ]
+        },
+        {
+          "id": "住戶018",
+          "requests": [
+            {
+              "plate": "LNK-419"
+            },
+            {
+              "plate": "RYF-133"
+            },
+            {
+              "plate": "UJP-864"
+            }
+          ]
+        },
+        {
+          "id": "住戶019",
+          "requests": [
+            {
+              "plate": "EAB-721"
+            }
+          ]
+        },
+        {
+          "id": "住戶020",
+          "requests": [
+            {
+              "plate": "LOJ-123",
+              "type": "充電"
+            },
+            {
+              "plate": "ZWE-064"
+            }
+          ]
+        },
+        {
+          "id": "住戶021",
+          "requests": [
+            {
+              "plate": "MBR-760",
+              "type": "無障礙"
+            },
+            {
+              "plate": "IQE-262"
+            },
+            {
+              "plate": "XQA-472"
+            }
+          ]
+        },
+        {
+          "id": "住戶022",
+          "requests": [
+            {
+              "plate": "ICP-704",
+              "type": "重機"
+            }
+          ]
+        },
+        {
+          "id": "住戶023",
+          "requests": [
+            {
+              "plate": "KNY-836"
+            },
+            {
+              "plate": "QLS-466"
+            }
+          ]
+        },
+        {
+          "id": "住戶024",
+          "requests": [
+            {
+              "plate": "RCZ-909"
+            },
+            {
+              "plate": "UGW-833"
+            },
+            {
+              "plate": "RHI-887"
+            }
+          ]
+        },
+        {
+          "id": "住戶025",
+          "requests": [
+            {
+              "plate": "FJC-405"
+            }
+          ]
+        },
+        {
+          "id": "住戶026",
+          "requests": [
+            {
+              "plate": "NUJ-116",
+              "type": "充電"
+            },
+            {
+              "plate": "CNE-213"
+            }
+          ]
+        },
+        {
+          "id": "住戶027",
+          "requests": [
+            {
+              "plate": "VJI-056",
+              "type": "無障礙"
+            },
+            {
+              "plate": "HSS-271"
+            },
+            {
+              "plate": "MQI-036"
+            }
+          ]
+        },
+        {
+          "id": "住戶028",
+          "requests": [
+            {
+              "plate": "QST-898",
+              "type": "重機"
+            }
+          ]
+        },
+        {
+          "id": "住戶029",
+          "requests": [
+            {
+              "plate": "JKH-720"
+            },
+            {
+              "plate": "BER-187"
+            }
+          ]
+        },
+        {
+          "id": "住戶030",
+          "requests": [
+            {
+              "plate": "ROA-552"
+            },
+            {
+              "plate": "VFA-101"
+            },
+            {
+              "plate": "XVH-183"
+            }
+          ]
+        },
+        {
+          "id": "住戶031",
+          "requests": [
+            {
+              "plate": "VJZ-153"
+            }
+          ]
+        },
+        {
+          "id": "住戶032",
+          "requests": [
+            {
+              "plate": "OJZ-738",
+              "type": "充電"
+            },
+            {
+              "plate": "UEI-550"
+            }
+          ]
+        },
+        {
+          "id": "住戶033",
+          "requests": [
+            {
+              "plate": "ZPY-233",
+              "type": "無障礙"
+            },
+            {
+              "plate": "VJH-919"
+            },
+            {
+              "plate": "UAY-376"
+            }
+          ]
+        },
+        {
+          "id": "住戶034",
+          "requests": [
+            {
+              "plate": "TCK-575",
+              "type": "重機"
+            }
+          ]
+        },
+        {
+          "id": "住戶035",
+          "requests": [
+            {
+              "plate": "QZD-978"
+            },
+            {
+              "plate": "ZXB-257"
+            }
+          ]
+        },
+        {
+          "id": "住戶036",
+          "requests": [
+            {
+              "plate": "IGV-310"
+            },
+            {
+              "plate": "PWZ-971"
+            },
+            {
+              "plate": "KXP-554"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
