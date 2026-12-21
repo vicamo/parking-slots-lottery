@@ -98,11 +98,38 @@
         </div>
         <p>
           點選車位編輯屬性、喜好順序與相鄰關係。SVG 元素以 data-slot-id 或 id
-          對應車位 ID。按住 Ctrl／⌘
+          對應車位 ID。拖曳非車位區域可平移圖面。按住 Ctrl／⌘
           點擊可增減選取，多選時僅能統一修改屬性與喜好順序。
         </p>
         <div class="columns map-layout">
           <div id="map"></div>
+          <div class="zoom-controls" role="group" aria-label="平面圖縮放">
+            <button
+              type="button"
+              id="zoomIn"
+              aria-label="放大平面圖"
+              title="放大"
+            >
+              +
+            </button>
+            <button
+              type="button"
+              id="zoomOut"
+              aria-label="縮小平面圖"
+              title="縮小"
+            >
+              −
+            </button>
+            <button
+              type="button"
+              id="zoomReset"
+              aria-label="重設為符合寬度"
+              title="符合寬度"
+            >
+              =
+            </button>
+            <output id="zoomLevel" aria-live="polite">100%</output>
+          </div>
           <article id="editor">選擇車位以編輯</article>
         </div>
         <article>

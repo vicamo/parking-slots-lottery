@@ -13,6 +13,7 @@ let config,
   active = null,
   snapshots = null;
 const maps = new Map();
+const floorZoom = new Map();
 const status = (message) => {
   $('status').textContent = message;
 };
@@ -148,6 +149,26 @@ function sanitize(text) {
   clean(doc.documentElement);
   return document.importNode(doc.documentElement, true);
 }
+function updateZoom(value, preserveCenter = true) {
+  const viewport = $('map');
+  const svg = viewport.querySelector('svg');
+  if (!svg || active === null) return;
+  const oldWidth = svg.getBoundingClientRect().width;
+  const centerX = viewport.scrollLeft + viewport.clientWidth / 2;
+  const centerY = viewport.scrollTop + viewport.clientHeight / 2;
+  const zoom = Math.min(8, Math.max(0.5, value));
+  floorZoom.set(active, zoom);
+  svg.style.width = `${zoom * 100}%`;
+  svg.style.height = 'auto';
+  $('zoomLevel').textContent = `${Math.round(zoom * 100)}%`;
+  $('zoomOut').disabled = zoom <= 0.5;
+  $('zoomIn').disabled = zoom >= 8;
+  if (preserveCenter && oldWidth) {
+    const ratio = svg.getBoundingClientRect().width / oldWidth;
+    viewport.scrollLeft = centerX * ratio - viewport.clientWidth / 2;
+    viewport.scrollTop = centerY * ratio - viewport.clientHeight / 2;
+  }
+}
 function render() {
   const floor = config.floors.find((f) => f.id === active);
   if (!floor) return;
@@ -183,7 +204,10 @@ function render() {
       svg.append(g);
     });
   }
+  const scrollLeft = $('map').scrollLeft;
+  const scrollTop = $('map').scrollTop;
   $('map').replaceChildren(svg);
+  updateZoom(floorZoom.get(active) ?? 1, false);
   const centers = new Map();
   const geometry = new Map();
   const colors = slotColors(config.floors);
@@ -340,6 +364,8 @@ function render() {
     }
   }
 
+  $('map').scrollLeft = scrollLeft;
+  $('map').scrollTop = scrollTop;
   renderResults();
 }
 function renderResults() {
@@ -587,6 +613,13 @@ $('svgFile').onchange = guard(async (e) => {
   status('已載入安全清理後的 SVG。');
 });
 $('showLinks').onchange = render;
+$('zoomIn').onclick = () => updateZoom((floorZoom.get(active) ?? 1) * 1.25);
+$('zoomOut').onclick = () => updateZoom((floorZoom.get(active) ?? 1) / 1.25);
+$('zoomReset').onclick = () => {
+  updateZoom(1, false);
+  $('map').scrollLeft = 0;
+  $('map').scrollTop = 0;
+};
 $('showResults').onchange = render;
 $('draw').onclick = guard(() => {
   apply();
@@ -636,5 +669,63 @@ async function demo() {
   sync();
   apply();
 }
+const mapViewport = $('map');
+let pan = null;
+let suppressPanClick = false;
+mapViewport.addEventListener('pointerdown', (event) => {
+  suppressPanClick = false;
+  if (
+    !event.isPrimary ||
+    event.button !== 0 ||
+    event.target.closest('[data-slot-id]')
+  )
+    return;
+  const bounds = mapViewport.getBoundingClientRect();
+  if (
+    event.clientX >=
+      bounds.left + mapViewport.clientLeft + mapViewport.clientWidth ||
+    event.clientY >=
+      bounds.top + mapViewport.clientTop + mapViewport.clientHeight
+  )
+    return;
+  pan = {
+    pointerId: event.pointerId,
+    x: event.clientX,
+    y: event.clientY,
+    left: mapViewport.scrollLeft,
+    top: mapViewport.scrollTop,
+  };
+  mapViewport.setPointerCapture(event.pointerId);
+});
+mapViewport.addEventListener('pointermove', (event) => {
+  if (!pan || event.pointerId !== pan.pointerId) return;
+  const dx = event.clientX - pan.x;
+  const dy = event.clientY - pan.y;
+  if (!suppressPanClick && Math.hypot(dx, dy) < 4) return;
+  suppressPanClick = true;
+  mapViewport.classList.add('panning');
+  mapViewport.scrollLeft = pan.left - dx;
+  mapViewport.scrollTop = pan.top - dy;
+  event.preventDefault();
+});
+function endPan(event) {
+  if (!pan || event.pointerId !== pan.pointerId) return;
+  pan = null;
+  mapViewport.classList.remove('panning');
+  if (mapViewport.hasPointerCapture(event.pointerId))
+    mapViewport.releasePointerCapture(event.pointerId);
+}
+for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'])
+  mapViewport.addEventListener(type, endPan);
+mapViewport.addEventListener(
+  'click',
+  (event) => {
+    if (!suppressPanClick) return;
+    suppressPanClick = false;
+    event.preventDefault();
+    event.stopPropagation();
+  },
+  true,
+);
 $('demo').onclick = guard(demo);
 guard(demo)();

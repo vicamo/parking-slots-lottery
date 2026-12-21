@@ -99,7 +99,8 @@ p {
   line-height: 1.7;
 }
 .map-layout {
-  grid-template-columns: minmax(0, 3fr) minmax(230px, 1fr);
+  grid-template-columns: minmax(0, 3fr) 44px minmax(230px, 1fr);
+  gap: 12px;
 }
 #map {
   overflow: auto;
@@ -107,10 +108,11 @@ p {
   border: 1px solid #ccd8ce;
   border-radius: 12px;
   min-height: 300px;
+  max-height: 75vh;
+  align-self: start;
 }
 #map svg {
   width: 100%;
-  min-width: 500px;
   display: block;
 }
 [data-slot-id] {
@@ -207,4 +209,51 @@ td {
   position: absolute;
   left: 0;
   font-variant-numeric: tabular-nums;
+}
+
+.zoom-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: start;
+  position: sticky;
+  top: 12px;
+  gap: 8px;
+}
+.zoom-controls button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font-size: 24px;
+}
+#zoomLevel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+@media (max-width: 800px) {
+  .map-layout {
+    grid-template-columns: minmax(0, 1fr) 44px;
+  }
+  #editor {
+    grid-column: 1 / -1;
+  }
+}
+
+#map {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+#map.panning,
+#map.panning * {
+  cursor: grabbing;
 }
