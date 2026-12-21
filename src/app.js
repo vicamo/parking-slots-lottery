@@ -1,6 +1,7 @@
 import { validate, draw } from './lottery.js';
 import { updateSlots } from './slot-edit.js';
 import { sortResults } from './result-sort.js';
+import { formatSlot } from './result-format.js';
 const resultSort = new Map();
 const selectedSlots = new Set();
 const $ = (id) => document.getElementById(id),
@@ -382,6 +383,11 @@ function renderResults() {
   }
   thead.append(headings);
   const tbody = document.createElement('tbody');
+  const slots = new Map(
+    config.floors
+      .find((f) => f.id === active)
+      .slots.map((slot) => [slot.id, slot]),
+  );
   for (const r of rows) {
     const tr = document.createElement('tr');
     for (const value of [
@@ -390,7 +396,7 @@ function renderResults() {
       r.user,
       r.plate,
       r.type,
-      r.slot ?? '未分配',
+      formatSlot(slots.get(r.slot), config.vehicleTypes),
     ]) {
       const td = document.createElement('td');
       td.textContent = value;
