@@ -1,323 +1,1523 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 920">
-  <title>B2 六分區機車停車場</title>
-  <rect width="840" height="920" fill="#f1f4ee" />
-  <text x="24" y="28" font-size="20" fill="#163e36">B2 · 六分區 / 王字形車道</text>
-  <rect x="20" y="170" width="800" height="55" fill="#d1d8d4" />
-  <line x1="25" y1="197" x2="815" y2="197" stroke="#ffffff" stroke-width="2" />
-  <rect x="20" y="440" width="800" height="55" fill="#d1d8d4" />
-  <line x1="25" y1="467" x2="815" y2="467" stroke="#ffffff" stroke-width="2" />
-  <rect x="20" y="710" width="800" height="55" fill="#d1d8d4" />
-  <line x1="25" y1="737" x2="815" y2="737" stroke="#ffffff" stroke-width="2" />
-  <rect x="385" y="170" width="70" height="595" fill="#d1d8d4" />
-  <line x1="420" y1="175" x2="420" y2="760" stroke="#ffffff" stroke-width="2" />
-  <rect x="20" y="48" width="800" height="8" fill="#52695b" />
-  <rect x="20" y="870" width="800" height="8" fill="#52695b" />
-  <text x="30" y="56" font-size="13" fill="#163e36">A 區 · 上側面壁</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3460 920">
+  <title>B2 六分區 · 300 車位</title>
+  <rect width="3460" height="920" fill="#f1f4ee" />
+  <text x="24" y="28" font-size="20" fill="#163e36">B2 · 300 車位 / 六分區 / 王字形車道</text>
+  <rect x="20" y="170" width="3420" height="55" fill="#d1d8d4" />
+  <line x1="25" y1="197.5" x2="3435" y2="197.5" stroke="white" stroke-width="2" />
+  <rect x="20" y="440" width="3420" height="55" fill="#d1d8d4" />
+  <line x1="25" y1="467.5" x2="3435" y2="467.5" stroke="white" stroke-width="2" />
+  <rect x="20" y="710" width="3420" height="55" fill="#d1d8d4" />
+  <line x1="25" y1="737.5" x2="3435" y2="737.5" stroke="white" stroke-width="2" />
+  <rect x="1695" y="170" width="70" height="595" fill="#d1d8d4" />
+  <line x1="1730" y1="175" x2="1730" y2="760" stroke="white" stroke-width="2" />
+  <rect x="20" y="48" width="3420" height="8" fill="#52695b" />
+  <rect x="20" y="870" width="3420" height="8" fill="#52695b" />
+  <text x="230" y="56" font-size="13" fill="#163e36">A 區 · 50 位</text>
   <g data-slot-id="B2-A01">
     <title>B2-A01</title>
-    <rect x="30" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
-    <text x="58" y="79" text-anchor="middle" font-size="10" fill="#163e36">A01</text>
+    <rect x="230" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="258.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A01</text>
   </g>
   <g data-slot-id="B2-A02">
     <title>B2-A02</title>
-    <rect x="90" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
-    <text x="118" y="79" text-anchor="middle" font-size="10" fill="#163e36">A02</text>
+    <rect x="290" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="318.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A02</text>
   </g>
   <g data-slot-id="B2-A03">
     <title>B2-A03</title>
-    <rect x="150" y="65" width="56" height="80" rx="3" fill="#f3e7ca" stroke="#69806c" />
-    <text x="178" y="79" text-anchor="middle" font-size="10" fill="#163e36">A03</text>
+    <rect x="350" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="378.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A03</text>
   </g>
   <g data-slot-id="B2-A04">
     <title>B2-A04</title>
-    <rect x="210" y="65" width="56" height="80" rx="3" fill="#f3e7ca" stroke="#69806c" />
-    <text x="238" y="79" text-anchor="middle" font-size="10" fill="#163e36">A04</text>
+    <rect x="410" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="438.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A04</text>
   </g>
   <g data-slot-id="B2-A05">
     <title>B2-A05</title>
-    <rect x="270" y="65" width="56" height="80" rx="3" fill="#f3e7ca" stroke="#69806c" />
-    <text x="298" y="79" text-anchor="middle" font-size="10" fill="#163e36">A05</text>
+    <rect x="470" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="498.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A05</text>
   </g>
   <g data-slot-id="B2-A06">
     <title>B2-A06</title>
-    <rect x="330" y="65" width="56" height="80" rx="3" fill="#f3e7ca" stroke="#69806c" />
-    <text x="358" y="79" text-anchor="middle" font-size="10" fill="#163e36">A06</text>
+    <rect x="530" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="558.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A06</text>
   </g>
   <g data-slot-id="B2-A07">
     <title>B2-A07</title>
-    <rect x="390" y="65" width="56" height="80" rx="3" fill="#f3e7ca" stroke="#69806c" />
-    <text x="418" y="79" text-anchor="middle" font-size="10" fill="#163e36">A07</text>
+    <rect x="590" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="618.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A07</text>
   </g>
   <g data-slot-id="B2-A08">
     <title>B2-A08</title>
-    <rect x="450" y="65" width="56" height="80" rx="3" fill="#f3e7ca" stroke="#69806c" />
-    <text x="478" y="79" text-anchor="middle" font-size="10" fill="#163e36">A08</text>
+    <rect x="650" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="678.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A08</text>
   </g>
   <g data-slot-id="B2-A09">
     <title>B2-A09</title>
-    <rect x="510" y="65" width="56" height="80" rx="3" fill="#f3e7ca" stroke="#69806c" />
-    <text x="538" y="79" text-anchor="middle" font-size="10" fill="#163e36">A09</text>
+    <rect x="710" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="738.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A09</text>
   </g>
   <g data-slot-id="B2-A10">
     <title>B2-A10</title>
-    <rect x="570" y="65" width="56" height="80" rx="3" fill="#f3e7ca" stroke="#69806c" />
-    <text x="598" y="79" text-anchor="middle" font-size="10" fill="#163e36">A10</text>
+    <rect x="770" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="798.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A10</text>
   </g>
   <g data-slot-id="B2-A11">
     <title>B2-A11</title>
-    <rect x="630" y="65" width="56" height="80" rx="3" fill="#f3e7ca" stroke="#69806c" />
-    <text x="658" y="79" text-anchor="middle" font-size="10" fill="#163e36">A11</text>
+    <rect x="830" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="858.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A11</text>
   </g>
   <g data-slot-id="B2-A12">
     <title>B2-A12</title>
-    <rect x="690" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
-    <text x="718" y="79" text-anchor="middle" font-size="10" fill="#163e36">A12</text>
+    <rect x="890" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="918.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A12</text>
   </g>
   <g data-slot-id="B2-A13">
     <title>B2-A13</title>
-    <rect x="750" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
-    <text x="778" y="79" text-anchor="middle" font-size="10" fill="#163e36">A13</text>
+    <rect x="950" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="978.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A13</text>
   </g>
-  <text x="40" y="236" font-size="13" fill="#163e36">B 區 · 左上</text>
+  <g data-slot-id="B2-A14">
+    <title>B2-A14</title>
+    <rect x="1010" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1038.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A14</text>
+  </g>
+  <g data-slot-id="B2-A15">
+    <title>B2-A15</title>
+    <rect x="1070" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1098.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A15</text>
+  </g>
+  <g data-slot-id="B2-A16">
+    <title>B2-A16</title>
+    <rect x="1130" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1158.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A16</text>
+  </g>
+  <g data-slot-id="B2-A17">
+    <title>B2-A17</title>
+    <rect x="1190" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1218.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A17</text>
+  </g>
+  <g data-slot-id="B2-A18">
+    <title>B2-A18</title>
+    <rect x="1250" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1278.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A18</text>
+  </g>
+  <g data-slot-id="B2-A19">
+    <title>B2-A19</title>
+    <rect x="1310" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1338.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A19</text>
+  </g>
+  <g data-slot-id="B2-A20">
+    <title>B2-A20</title>
+    <rect x="1370" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1398.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A20</text>
+  </g>
+  <g data-slot-id="B2-A21">
+    <title>B2-A21</title>
+    <rect x="1430" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1458.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A21</text>
+  </g>
+  <g data-slot-id="B2-A22">
+    <title>B2-A22</title>
+    <rect x="1490" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1518.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A22</text>
+  </g>
+  <g data-slot-id="B2-A23">
+    <title>B2-A23</title>
+    <rect x="1550" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1578.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A23</text>
+  </g>
+  <g data-slot-id="B2-A24">
+    <title>B2-A24</title>
+    <rect x="1610" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1638.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A24</text>
+  </g>
+  <g data-slot-id="B2-A25">
+    <title>B2-A25</title>
+    <rect x="1670" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1698.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A25</text>
+  </g>
+  <g data-slot-id="B2-A26">
+    <title>B2-A26</title>
+    <rect x="1730" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1758.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A26</text>
+  </g>
+  <g data-slot-id="B2-A27">
+    <title>B2-A27</title>
+    <rect x="1790" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1818.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A27</text>
+  </g>
+  <g data-slot-id="B2-A28">
+    <title>B2-A28</title>
+    <rect x="1850" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1878.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A28</text>
+  </g>
+  <g data-slot-id="B2-A29">
+    <title>B2-A29</title>
+    <rect x="1910" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1938.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A29</text>
+  </g>
+  <g data-slot-id="B2-A30">
+    <title>B2-A30</title>
+    <rect x="1970" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1998.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A30</text>
+  </g>
+  <g data-slot-id="B2-A31">
+    <title>B2-A31</title>
+    <rect x="2030" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2058.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A31</text>
+  </g>
+  <g data-slot-id="B2-A32">
+    <title>B2-A32</title>
+    <rect x="2090" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2118.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A32</text>
+  </g>
+  <g data-slot-id="B2-A33">
+    <title>B2-A33</title>
+    <rect x="2150" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2178.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A33</text>
+  </g>
+  <g data-slot-id="B2-A34">
+    <title>B2-A34</title>
+    <rect x="2210" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2238.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A34</text>
+  </g>
+  <g data-slot-id="B2-A35">
+    <title>B2-A35</title>
+    <rect x="2270" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2298.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A35</text>
+  </g>
+  <g data-slot-id="B2-A36">
+    <title>B2-A36</title>
+    <rect x="2330" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2358.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A36</text>
+  </g>
+  <g data-slot-id="B2-A37">
+    <title>B2-A37</title>
+    <rect x="2390" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2418.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A37</text>
+  </g>
+  <g data-slot-id="B2-A38">
+    <title>B2-A38</title>
+    <rect x="2450" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2478.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A38</text>
+  </g>
+  <g data-slot-id="B2-A39">
+    <title>B2-A39</title>
+    <rect x="2510" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2538.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A39</text>
+  </g>
+  <g data-slot-id="B2-A40">
+    <title>B2-A40</title>
+    <rect x="2570" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2598.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A40</text>
+  </g>
+  <g data-slot-id="B2-A41">
+    <title>B2-A41</title>
+    <rect x="2630" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2658.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A41</text>
+  </g>
+  <g data-slot-id="B2-A42">
+    <title>B2-A42</title>
+    <rect x="2690" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2718.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A42</text>
+  </g>
+  <g data-slot-id="B2-A43">
+    <title>B2-A43</title>
+    <rect x="2750" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2778.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A43</text>
+  </g>
+  <g data-slot-id="B2-A44">
+    <title>B2-A44</title>
+    <rect x="2810" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2838.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A44</text>
+  </g>
+  <g data-slot-id="B2-A45">
+    <title>B2-A45</title>
+    <rect x="2870" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2898.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A45</text>
+  </g>
+  <g data-slot-id="B2-A46">
+    <title>B2-A46</title>
+    <rect x="2930" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2958.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A46</text>
+  </g>
+  <g data-slot-id="B2-A47">
+    <title>B2-A47</title>
+    <rect x="2990" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="3018.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A47</text>
+  </g>
+  <g data-slot-id="B2-A48">
+    <title>B2-A48</title>
+    <rect x="3050" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="3078.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A48</text>
+  </g>
+  <g data-slot-id="B2-A49">
+    <title>B2-A49</title>
+    <rect x="3110" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="3138.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A49</text>
+  </g>
+  <g data-slot-id="B2-A50">
+    <title>B2-A50</title>
+    <rect x="3170" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="3198.0" y="79" font-size="10" text-anchor="middle" fill="#163e36">A50</text>
+  </g>
+  <text x="40" y="236" font-size="13" fill="#163e36">B 區 · 50 位</text>
   <g data-slot-id="B2-B01">
     <title>B2-B01</title>
     <rect x="40" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
-    <text x="68" y="259" text-anchor="middle" font-size="10" fill="#163e36">B01</text>
+    <text x="68.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">B01</text>
   </g>
   <g data-slot-id="B2-B02">
     <title>B2-B02</title>
     <rect x="100" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
-    <text x="128" y="259" text-anchor="middle" font-size="10" fill="#163e36">B02</text>
+    <text x="128.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">B02</text>
   </g>
   <g data-slot-id="B2-B03">
     <title>B2-B03</title>
     <rect x="160" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
-    <text x="188" y="259" text-anchor="middle" font-size="10" fill="#163e36">B03</text>
+    <text x="188.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">B03</text>
   </g>
   <g data-slot-id="B2-B04">
     <title>B2-B04</title>
     <rect x="220" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
-    <text x="248" y="259" text-anchor="middle" font-size="10" fill="#163e36">B04</text>
+    <text x="248.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">B04</text>
   </g>
   <g data-slot-id="B2-B05">
     <title>B2-B05</title>
     <rect x="280" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
-    <text x="308" y="259" text-anchor="middle" font-size="10" fill="#163e36">B05</text>
+    <text x="308.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">B05</text>
   </g>
   <g data-slot-id="B2-B06">
     <title>B2-B06</title>
-    <rect x="40" y="335" width="116" height="80" rx="3" fill="#eee1f7" stroke="#69806c" />
-    <text x="98.0" y="349" text-anchor="middle" font-size="10" fill="#163e36">B06</text>
+    <rect x="340" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="368.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">B06</text>
   </g>
   <g data-slot-id="B2-B07">
     <title>B2-B07</title>
-    <rect x="160" y="335" width="116" height="80" rx="3" fill="#eee1f7" stroke="#69806c" />
-    <text x="218.0" y="349" text-anchor="middle" font-size="10" fill="#163e36">B07</text>
+    <rect x="400" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="428.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">B07</text>
   </g>
-  <text x="500" y="236" font-size="13" fill="#163e36">C 區 · 右上</text>
+  <g data-slot-id="B2-B08">
+    <title>B2-B08</title>
+    <rect x="460" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="488.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">B08</text>
+  </g>
+  <g data-slot-id="B2-B09">
+    <title>B2-B09</title>
+    <rect x="520" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="548.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">B09</text>
+  </g>
+  <g data-slot-id="B2-B10">
+    <title>B2-B10</title>
+    <rect x="580" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="608.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">B10</text>
+  </g>
+  <g data-slot-id="B2-B11">
+    <title>B2-B11</title>
+    <rect x="640" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="668.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">B11</text>
+  </g>
+  <g data-slot-id="B2-B12">
+    <title>B2-B12</title>
+    <rect x="700" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="728.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">B12</text>
+  </g>
+  <g data-slot-id="B2-B13">
+    <title>B2-B13</title>
+    <rect x="760" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="788.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">B13</text>
+  </g>
+  <g data-slot-id="B2-B14">
+    <title>B2-B14</title>
+    <rect x="820" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="848.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">B14</text>
+  </g>
+  <g data-slot-id="B2-B15">
+    <title>B2-B15</title>
+    <rect x="880" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="908.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">B15</text>
+  </g>
+  <g data-slot-id="B2-B16">
+    <title>B2-B16</title>
+    <rect x="940" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="968.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">B16</text>
+  </g>
+  <g data-slot-id="B2-B17">
+    <title>B2-B17</title>
+    <rect x="1000" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1028.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">B17</text>
+  </g>
+  <g data-slot-id="B2-B18">
+    <title>B2-B18</title>
+    <rect x="1060" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1088.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">B18</text>
+  </g>
+  <g data-slot-id="B2-B19">
+    <title>B2-B19</title>
+    <rect x="1120" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1148.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">B19</text>
+  </g>
+  <g data-slot-id="B2-B20">
+    <title>B2-B20</title>
+    <rect x="1180" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1208.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">B20</text>
+  </g>
+  <g data-slot-id="B2-B21">
+    <title>B2-B21</title>
+    <rect x="1240" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1268.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">B21</text>
+  </g>
+  <g data-slot-id="B2-B22">
+    <title>B2-B22</title>
+    <rect x="1300" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1328.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">B22</text>
+  </g>
+  <g data-slot-id="B2-B23">
+    <title>B2-B23</title>
+    <rect x="1360" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1388.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">B23</text>
+  </g>
+  <g data-slot-id="B2-B24">
+    <title>B2-B24</title>
+    <rect x="1420" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1448.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">B24</text>
+  </g>
+  <g data-slot-id="B2-B25">
+    <title>B2-B25</title>
+    <rect x="1480" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1508.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">B25</text>
+  </g>
+  <g data-slot-id="B2-B26">
+    <title>B2-B26</title>
+    <rect x="40" y="335" width="116" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="98.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">B26</text>
+  </g>
+  <g data-slot-id="B2-B27">
+    <title>B2-B27</title>
+    <rect x="160" y="335" width="116" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="218.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">B27</text>
+  </g>
+  <g data-slot-id="B2-B28">
+    <title>B2-B28</title>
+    <rect x="280" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="308.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">B28</text>
+  </g>
+  <g data-slot-id="B2-B29">
+    <title>B2-B29</title>
+    <rect x="340" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="368.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">B29</text>
+  </g>
+  <g data-slot-id="B2-B30">
+    <title>B2-B30</title>
+    <rect x="400" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="428.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">B30</text>
+  </g>
+  <g data-slot-id="B2-B31">
+    <title>B2-B31</title>
+    <rect x="460" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="488.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">B31</text>
+  </g>
+  <g data-slot-id="B2-B32">
+    <title>B2-B32</title>
+    <rect x="520" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="548.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">B32</text>
+  </g>
+  <g data-slot-id="B2-B33">
+    <title>B2-B33</title>
+    <rect x="580" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="608.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">B33</text>
+  </g>
+  <g data-slot-id="B2-B34">
+    <title>B2-B34</title>
+    <rect x="640" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="668.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">B34</text>
+  </g>
+  <g data-slot-id="B2-B35">
+    <title>B2-B35</title>
+    <rect x="700" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="728.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">B35</text>
+  </g>
+  <g data-slot-id="B2-B36">
+    <title>B2-B36</title>
+    <rect x="760" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="788.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">B36</text>
+  </g>
+  <g data-slot-id="B2-B37">
+    <title>B2-B37</title>
+    <rect x="820" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="848.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">B37</text>
+  </g>
+  <g data-slot-id="B2-B38">
+    <title>B2-B38</title>
+    <rect x="880" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="908.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">B38</text>
+  </g>
+  <g data-slot-id="B2-B39">
+    <title>B2-B39</title>
+    <rect x="940" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="968.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">B39</text>
+  </g>
+  <g data-slot-id="B2-B40">
+    <title>B2-B40</title>
+    <rect x="1000" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1028.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">B40</text>
+  </g>
+  <g data-slot-id="B2-B41">
+    <title>B2-B41</title>
+    <rect x="1060" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1088.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">B41</text>
+  </g>
+  <g data-slot-id="B2-B42">
+    <title>B2-B42</title>
+    <rect x="1120" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1148.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">B42</text>
+  </g>
+  <g data-slot-id="B2-B43">
+    <title>B2-B43</title>
+    <rect x="1180" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1208.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">B43</text>
+  </g>
+  <g data-slot-id="B2-B44">
+    <title>B2-B44</title>
+    <rect x="1240" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1268.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">B44</text>
+  </g>
+  <g data-slot-id="B2-B45">
+    <title>B2-B45</title>
+    <rect x="1300" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1328.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">B45</text>
+  </g>
+  <g data-slot-id="B2-B46">
+    <title>B2-B46</title>
+    <rect x="1360" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1388.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">B46</text>
+  </g>
+  <g data-slot-id="B2-B47">
+    <title>B2-B47</title>
+    <rect x="1420" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1448.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">B47</text>
+  </g>
+  <g data-slot-id="B2-B48">
+    <title>B2-B48</title>
+    <rect x="1480" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1508.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">B48</text>
+  </g>
+  <g data-slot-id="B2-B49">
+    <title>B2-B49</title>
+    <rect x="1540" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1568.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">B49</text>
+  </g>
+  <g data-slot-id="B2-B50">
+    <title>B2-B50</title>
+    <rect x="1600" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1628.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">B50</text>
+  </g>
+  <text x="1800" y="236" font-size="13" fill="#163e36">C 區 · 50 位</text>
   <g data-slot-id="B2-C01">
     <title>B2-C01</title>
-    <rect x="500" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
-    <text x="528" y="259" text-anchor="middle" font-size="10" fill="#163e36">C01</text>
+    <rect x="1800" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1828.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">C01</text>
   </g>
   <g data-slot-id="B2-C02">
     <title>B2-C02</title>
-    <rect x="560" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
-    <text x="588" y="259" text-anchor="middle" font-size="10" fill="#163e36">C02</text>
+    <rect x="1860" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1888.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">C02</text>
   </g>
   <g data-slot-id="B2-C03">
     <title>B2-C03</title>
-    <rect x="620" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
-    <text x="648" y="259" text-anchor="middle" font-size="10" fill="#163e36">C03</text>
+    <rect x="1920" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1948.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">C03</text>
   </g>
   <g data-slot-id="B2-C04">
     <title>B2-C04</title>
-    <rect x="680" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
-    <text x="708" y="259" text-anchor="middle" font-size="10" fill="#163e36">C04</text>
+    <rect x="1980" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2008.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">C04</text>
   </g>
   <g data-slot-id="B2-C05">
     <title>B2-C05</title>
-    <rect x="740" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
-    <text x="768" y="259" text-anchor="middle" font-size="10" fill="#163e36">C05</text>
+    <rect x="2040" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2068.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">C05</text>
   </g>
   <g data-slot-id="B2-C06">
     <title>B2-C06</title>
-    <rect x="500" y="335" width="56" height="80" rx="3" fill="#d8e9f5" stroke="#69806c" />
-    <text x="528" y="349" text-anchor="middle" font-size="10" fill="#163e36">C06</text>
+    <rect x="2100" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2128.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">C06</text>
   </g>
   <g data-slot-id="B2-C07">
     <title>B2-C07</title>
-    <rect x="560" y="335" width="56" height="80" rx="3" fill="#d8e9f5" stroke="#69806c" />
-    <text x="588" y="349" text-anchor="middle" font-size="10" fill="#163e36">C07</text>
+    <rect x="2160" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2188.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">C07</text>
   </g>
   <g data-slot-id="B2-C08">
     <title>B2-C08</title>
-    <rect x="620" y="335" width="56" height="80" rx="3" fill="#d8e9f5" stroke="#69806c" />
-    <text x="648" y="349" text-anchor="middle" font-size="10" fill="#163e36">C08</text>
+    <rect x="2220" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2248.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">C08</text>
   </g>
   <g data-slot-id="B2-C09">
     <title>B2-C09</title>
-    <rect x="680" y="335" width="56" height="80" rx="3" fill="#d8e9f5" stroke="#69806c" />
-    <text x="708" y="349" text-anchor="middle" font-size="10" fill="#163e36">C09</text>
+    <rect x="2280" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2308.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">C09</text>
   </g>
   <g data-slot-id="B2-C10">
     <title>B2-C10</title>
-    <rect x="740" y="335" width="56" height="80" rx="3" fill="#d8e9f5" stroke="#69806c" />
-    <text x="768" y="349" text-anchor="middle" font-size="10" fill="#163e36">C10</text>
+    <rect x="2340" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2368.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">C10</text>
   </g>
-  <text x="40" y="506" font-size="13" fill="#163e36">D 區 · 左下</text>
+  <g data-slot-id="B2-C11">
+    <title>B2-C11</title>
+    <rect x="2400" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2428.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">C11</text>
+  </g>
+  <g data-slot-id="B2-C12">
+    <title>B2-C12</title>
+    <rect x="2460" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2488.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">C12</text>
+  </g>
+  <g data-slot-id="B2-C13">
+    <title>B2-C13</title>
+    <rect x="2520" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2548.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">C13</text>
+  </g>
+  <g data-slot-id="B2-C14">
+    <title>B2-C14</title>
+    <rect x="2580" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2608.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">C14</text>
+  </g>
+  <g data-slot-id="B2-C15">
+    <title>B2-C15</title>
+    <rect x="2640" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2668.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">C15</text>
+  </g>
+  <g data-slot-id="B2-C16">
+    <title>B2-C16</title>
+    <rect x="2700" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2728.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">C16</text>
+  </g>
+  <g data-slot-id="B2-C17">
+    <title>B2-C17</title>
+    <rect x="2760" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2788.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">C17</text>
+  </g>
+  <g data-slot-id="B2-C18">
+    <title>B2-C18</title>
+    <rect x="2820" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2848.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">C18</text>
+  </g>
+  <g data-slot-id="B2-C19">
+    <title>B2-C19</title>
+    <rect x="2880" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2908.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">C19</text>
+  </g>
+  <g data-slot-id="B2-C20">
+    <title>B2-C20</title>
+    <rect x="2940" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2968.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">C20</text>
+  </g>
+  <g data-slot-id="B2-C21">
+    <title>B2-C21</title>
+    <rect x="3000" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="3028.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">C21</text>
+  </g>
+  <g data-slot-id="B2-C22">
+    <title>B2-C22</title>
+    <rect x="3060" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="3088.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">C22</text>
+  </g>
+  <g data-slot-id="B2-C23">
+    <title>B2-C23</title>
+    <rect x="3120" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="3148.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">C23</text>
+  </g>
+  <g data-slot-id="B2-C24">
+    <title>B2-C24</title>
+    <rect x="3180" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="3208.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">C24</text>
+  </g>
+  <g data-slot-id="B2-C25">
+    <title>B2-C25</title>
+    <rect x="3240" y="245" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="3268.0" y="259" font-size="10" text-anchor="middle" fill="#163e36">C25</text>
+  </g>
+  <g data-slot-id="B2-C26">
+    <title>B2-C26</title>
+    <rect x="1800" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1828.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">C26</text>
+  </g>
+  <g data-slot-id="B2-C27">
+    <title>B2-C27</title>
+    <rect x="1860" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1888.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">C27</text>
+  </g>
+  <g data-slot-id="B2-C28">
+    <title>B2-C28</title>
+    <rect x="1920" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1948.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">C28</text>
+  </g>
+  <g data-slot-id="B2-C29">
+    <title>B2-C29</title>
+    <rect x="1980" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2008.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">C29</text>
+  </g>
+  <g data-slot-id="B2-C30">
+    <title>B2-C30</title>
+    <rect x="2040" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2068.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">C30</text>
+  </g>
+  <g data-slot-id="B2-C31">
+    <title>B2-C31</title>
+    <rect x="2100" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2128.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">C31</text>
+  </g>
+  <g data-slot-id="B2-C32">
+    <title>B2-C32</title>
+    <rect x="2160" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2188.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">C32</text>
+  </g>
+  <g data-slot-id="B2-C33">
+    <title>B2-C33</title>
+    <rect x="2220" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2248.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">C33</text>
+  </g>
+  <g data-slot-id="B2-C34">
+    <title>B2-C34</title>
+    <rect x="2280" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2308.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">C34</text>
+  </g>
+  <g data-slot-id="B2-C35">
+    <title>B2-C35</title>
+    <rect x="2340" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2368.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">C35</text>
+  </g>
+  <g data-slot-id="B2-C36">
+    <title>B2-C36</title>
+    <rect x="2400" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2428.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">C36</text>
+  </g>
+  <g data-slot-id="B2-C37">
+    <title>B2-C37</title>
+    <rect x="2460" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2488.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">C37</text>
+  </g>
+  <g data-slot-id="B2-C38">
+    <title>B2-C38</title>
+    <rect x="2520" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2548.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">C38</text>
+  </g>
+  <g data-slot-id="B2-C39">
+    <title>B2-C39</title>
+    <rect x="2580" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2608.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">C39</text>
+  </g>
+  <g data-slot-id="B2-C40">
+    <title>B2-C40</title>
+    <rect x="2640" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2668.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">C40</text>
+  </g>
+  <g data-slot-id="B2-C41">
+    <title>B2-C41</title>
+    <rect x="2700" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2728.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">C41</text>
+  </g>
+  <g data-slot-id="B2-C42">
+    <title>B2-C42</title>
+    <rect x="2760" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2788.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">C42</text>
+  </g>
+  <g data-slot-id="B2-C43">
+    <title>B2-C43</title>
+    <rect x="2820" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2848.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">C43</text>
+  </g>
+  <g data-slot-id="B2-C44">
+    <title>B2-C44</title>
+    <rect x="2880" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2908.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">C44</text>
+  </g>
+  <g data-slot-id="B2-C45">
+    <title>B2-C45</title>
+    <rect x="2940" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2968.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">C45</text>
+  </g>
+  <g data-slot-id="B2-C46">
+    <title>B2-C46</title>
+    <rect x="3000" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="3028.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">C46</text>
+  </g>
+  <g data-slot-id="B2-C47">
+    <title>B2-C47</title>
+    <rect x="3060" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="3088.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">C47</text>
+  </g>
+  <g data-slot-id="B2-C48">
+    <title>B2-C48</title>
+    <rect x="3120" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="3148.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">C48</text>
+  </g>
+  <g data-slot-id="B2-C49">
+    <title>B2-C49</title>
+    <rect x="3180" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="3208.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">C49</text>
+  </g>
+  <g data-slot-id="B2-C50">
+    <title>B2-C50</title>
+    <rect x="3240" y="335" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="3268.0" y="349" font-size="10" text-anchor="middle" fill="#163e36">C50</text>
+  </g>
+  <text x="40" y="506" font-size="13" fill="#163e36">D 區 · 50 位</text>
   <g data-slot-id="B2-D01">
     <title>B2-D01</title>
-    <rect x="40" y="515" width="116" height="80" rx="3" fill="#eee1f7" stroke="#69806c" />
-    <text x="98.0" y="529" text-anchor="middle" font-size="10" fill="#163e36">D01</text>
+    <rect x="40" y="515" width="116" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="98.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">D01</text>
   </g>
   <g data-slot-id="B2-D02">
     <title>B2-D02</title>
-    <rect x="160" y="515" width="116" height="80" rx="3" fill="#eee1f7" stroke="#69806c" />
-    <text x="218.0" y="529" text-anchor="middle" font-size="10" fill="#163e36">D02</text>
+    <rect x="160" y="515" width="116" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="218.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">D02</text>
   </g>
   <g data-slot-id="B2-D03">
     <title>B2-D03</title>
-    <rect x="40" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
-    <text x="68" y="619" text-anchor="middle" font-size="10" fill="#163e36">D03</text>
+    <rect x="280" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="308.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">D03</text>
   </g>
   <g data-slot-id="B2-D04">
     <title>B2-D04</title>
-    <rect x="100" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
-    <text x="128" y="619" text-anchor="middle" font-size="10" fill="#163e36">D04</text>
+    <rect x="340" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="368.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">D04</text>
   </g>
   <g data-slot-id="B2-D05">
     <title>B2-D05</title>
-    <rect x="160" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
-    <text x="188" y="619" text-anchor="middle" font-size="10" fill="#163e36">D05</text>
+    <rect x="400" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="428.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">D05</text>
   </g>
   <g data-slot-id="B2-D06">
     <title>B2-D06</title>
-    <rect x="220" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
-    <text x="248" y="619" text-anchor="middle" font-size="10" fill="#163e36">D06</text>
+    <rect x="460" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="488.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">D06</text>
   </g>
   <g data-slot-id="B2-D07">
     <title>B2-D07</title>
-    <rect x="280" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
-    <text x="308" y="619" text-anchor="middle" font-size="10" fill="#163e36">D07</text>
+    <rect x="520" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="548.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">D07</text>
   </g>
-  <text x="500" y="506" font-size="13" fill="#163e36">E 區 · 右下</text>
+  <g data-slot-id="B2-D08">
+    <title>B2-D08</title>
+    <rect x="580" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="608.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">D08</text>
+  </g>
+  <g data-slot-id="B2-D09">
+    <title>B2-D09</title>
+    <rect x="640" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="668.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">D09</text>
+  </g>
+  <g data-slot-id="B2-D10">
+    <title>B2-D10</title>
+    <rect x="700" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="728.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">D10</text>
+  </g>
+  <g data-slot-id="B2-D11">
+    <title>B2-D11</title>
+    <rect x="760" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="788.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">D11</text>
+  </g>
+  <g data-slot-id="B2-D12">
+    <title>B2-D12</title>
+    <rect x="820" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="848.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">D12</text>
+  </g>
+  <g data-slot-id="B2-D13">
+    <title>B2-D13</title>
+    <rect x="880" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="908.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">D13</text>
+  </g>
+  <g data-slot-id="B2-D14">
+    <title>B2-D14</title>
+    <rect x="940" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="968.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">D14</text>
+  </g>
+  <g data-slot-id="B2-D15">
+    <title>B2-D15</title>
+    <rect x="1000" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1028.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">D15</text>
+  </g>
+  <g data-slot-id="B2-D16">
+    <title>B2-D16</title>
+    <rect x="1060" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1088.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">D16</text>
+  </g>
+  <g data-slot-id="B2-D17">
+    <title>B2-D17</title>
+    <rect x="1120" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1148.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">D17</text>
+  </g>
+  <g data-slot-id="B2-D18">
+    <title>B2-D18</title>
+    <rect x="1180" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1208.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">D18</text>
+  </g>
+  <g data-slot-id="B2-D19">
+    <title>B2-D19</title>
+    <rect x="1240" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1268.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">D19</text>
+  </g>
+  <g data-slot-id="B2-D20">
+    <title>B2-D20</title>
+    <rect x="1300" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1328.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">D20</text>
+  </g>
+  <g data-slot-id="B2-D21">
+    <title>B2-D21</title>
+    <rect x="1360" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1388.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">D21</text>
+  </g>
+  <g data-slot-id="B2-D22">
+    <title>B2-D22</title>
+    <rect x="1420" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1448.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">D22</text>
+  </g>
+  <g data-slot-id="B2-D23">
+    <title>B2-D23</title>
+    <rect x="1480" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1508.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">D23</text>
+  </g>
+  <g data-slot-id="B2-D24">
+    <title>B2-D24</title>
+    <rect x="1540" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1568.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">D24</text>
+  </g>
+  <g data-slot-id="B2-D25">
+    <title>B2-D25</title>
+    <rect x="1600" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1628.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">D25</text>
+  </g>
+  <g data-slot-id="B2-D26">
+    <title>B2-D26</title>
+    <rect x="40" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="68.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">D26</text>
+  </g>
+  <g data-slot-id="B2-D27">
+    <title>B2-D27</title>
+    <rect x="100" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="128.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">D27</text>
+  </g>
+  <g data-slot-id="B2-D28">
+    <title>B2-D28</title>
+    <rect x="160" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="188.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">D28</text>
+  </g>
+  <g data-slot-id="B2-D29">
+    <title>B2-D29</title>
+    <rect x="220" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="248.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">D29</text>
+  </g>
+  <g data-slot-id="B2-D30">
+    <title>B2-D30</title>
+    <rect x="280" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="308.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">D30</text>
+  </g>
+  <g data-slot-id="B2-D31">
+    <title>B2-D31</title>
+    <rect x="340" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="368.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">D31</text>
+  </g>
+  <g data-slot-id="B2-D32">
+    <title>B2-D32</title>
+    <rect x="400" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="428.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">D32</text>
+  </g>
+  <g data-slot-id="B2-D33">
+    <title>B2-D33</title>
+    <rect x="460" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="488.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">D33</text>
+  </g>
+  <g data-slot-id="B2-D34">
+    <title>B2-D34</title>
+    <rect x="520" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="548.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">D34</text>
+  </g>
+  <g data-slot-id="B2-D35">
+    <title>B2-D35</title>
+    <rect x="580" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="608.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">D35</text>
+  </g>
+  <g data-slot-id="B2-D36">
+    <title>B2-D36</title>
+    <rect x="640" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="668.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">D36</text>
+  </g>
+  <g data-slot-id="B2-D37">
+    <title>B2-D37</title>
+    <rect x="700" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="728.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">D37</text>
+  </g>
+  <g data-slot-id="B2-D38">
+    <title>B2-D38</title>
+    <rect x="760" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="788.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">D38</text>
+  </g>
+  <g data-slot-id="B2-D39">
+    <title>B2-D39</title>
+    <rect x="820" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="848.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">D39</text>
+  </g>
+  <g data-slot-id="B2-D40">
+    <title>B2-D40</title>
+    <rect x="880" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="908.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">D40</text>
+  </g>
+  <g data-slot-id="B2-D41">
+    <title>B2-D41</title>
+    <rect x="940" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="968.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">D41</text>
+  </g>
+  <g data-slot-id="B2-D42">
+    <title>B2-D42</title>
+    <rect x="1000" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1028.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">D42</text>
+  </g>
+  <g data-slot-id="B2-D43">
+    <title>B2-D43</title>
+    <rect x="1060" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1088.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">D43</text>
+  </g>
+  <g data-slot-id="B2-D44">
+    <title>B2-D44</title>
+    <rect x="1120" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1148.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">D44</text>
+  </g>
+  <g data-slot-id="B2-D45">
+    <title>B2-D45</title>
+    <rect x="1180" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1208.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">D45</text>
+  </g>
+  <g data-slot-id="B2-D46">
+    <title>B2-D46</title>
+    <rect x="1240" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1268.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">D46</text>
+  </g>
+  <g data-slot-id="B2-D47">
+    <title>B2-D47</title>
+    <rect x="1300" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1328.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">D47</text>
+  </g>
+  <g data-slot-id="B2-D48">
+    <title>B2-D48</title>
+    <rect x="1360" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1388.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">D48</text>
+  </g>
+  <g data-slot-id="B2-D49">
+    <title>B2-D49</title>
+    <rect x="1420" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1448.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">D49</text>
+  </g>
+  <g data-slot-id="B2-D50">
+    <title>B2-D50</title>
+    <rect x="1480" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1508.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">D50</text>
+  </g>
+  <text x="1800" y="506" font-size="13" fill="#163e36">E 區 · 50 位</text>
   <g data-slot-id="B2-E01">
     <title>B2-E01</title>
-    <rect x="500" y="515" width="56" height="80" rx="3" fill="#d8e9f5" stroke="#69806c" />
-    <text x="528" y="529" text-anchor="middle" font-size="10" fill="#163e36">E01</text>
+    <rect x="1800" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1828.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">E01</text>
   </g>
   <g data-slot-id="B2-E02">
     <title>B2-E02</title>
-    <rect x="560" y="515" width="56" height="80" rx="3" fill="#d8e9f5" stroke="#69806c" />
-    <text x="588" y="529" text-anchor="middle" font-size="10" fill="#163e36">E02</text>
+    <rect x="1860" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1888.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">E02</text>
   </g>
   <g data-slot-id="B2-E03">
     <title>B2-E03</title>
-    <rect x="620" y="515" width="56" height="80" rx="3" fill="#d8e9f5" stroke="#69806c" />
-    <text x="648" y="529" text-anchor="middle" font-size="10" fill="#163e36">E03</text>
+    <rect x="1920" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1948.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">E03</text>
   </g>
   <g data-slot-id="B2-E04">
     <title>B2-E04</title>
-    <rect x="680" y="515" width="56" height="80" rx="3" fill="#d8e9f5" stroke="#69806c" />
-    <text x="708" y="529" text-anchor="middle" font-size="10" fill="#163e36">E04</text>
+    <rect x="1980" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2008.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">E04</text>
   </g>
   <g data-slot-id="B2-E05">
     <title>B2-E05</title>
-    <rect x="740" y="515" width="56" height="80" rx="3" fill="#d8e9f5" stroke="#69806c" />
-    <text x="768" y="529" text-anchor="middle" font-size="10" fill="#163e36">E05</text>
+    <rect x="2040" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2068.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">E05</text>
   </g>
   <g data-slot-id="B2-E06">
     <title>B2-E06</title>
-    <rect x="500" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
-    <text x="528" y="619" text-anchor="middle" font-size="10" fill="#163e36">E06</text>
+    <rect x="2100" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2128.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">E06</text>
   </g>
   <g data-slot-id="B2-E07">
     <title>B2-E07</title>
-    <rect x="560" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
-    <text x="588" y="619" text-anchor="middle" font-size="10" fill="#163e36">E07</text>
+    <rect x="2160" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2188.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">E07</text>
   </g>
   <g data-slot-id="B2-E08">
     <title>B2-E08</title>
-    <rect x="620" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
-    <text x="648" y="619" text-anchor="middle" font-size="10" fill="#163e36">E08</text>
+    <rect x="2220" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2248.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">E08</text>
   </g>
   <g data-slot-id="B2-E09">
     <title>B2-E09</title>
-    <rect x="680" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
-    <text x="708" y="619" text-anchor="middle" font-size="10" fill="#163e36">E09</text>
+    <rect x="2280" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2308.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">E09</text>
   </g>
   <g data-slot-id="B2-E10">
     <title>B2-E10</title>
-    <rect x="740" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
-    <text x="768" y="619" text-anchor="middle" font-size="10" fill="#163e36">E10</text>
+    <rect x="2340" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2368.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">E10</text>
   </g>
-  <text x="30" y="776" font-size="13" fill="#163e36">F 區 · 下側面壁</text>
+  <g data-slot-id="B2-E11">
+    <title>B2-E11</title>
+    <rect x="2400" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2428.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">E11</text>
+  </g>
+  <g data-slot-id="B2-E12">
+    <title>B2-E12</title>
+    <rect x="2460" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2488.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">E12</text>
+  </g>
+  <g data-slot-id="B2-E13">
+    <title>B2-E13</title>
+    <rect x="2520" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2548.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">E13</text>
+  </g>
+  <g data-slot-id="B2-E14">
+    <title>B2-E14</title>
+    <rect x="2580" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2608.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">E14</text>
+  </g>
+  <g data-slot-id="B2-E15">
+    <title>B2-E15</title>
+    <rect x="2640" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2668.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">E15</text>
+  </g>
+  <g data-slot-id="B2-E16">
+    <title>B2-E16</title>
+    <rect x="2700" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2728.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">E16</text>
+  </g>
+  <g data-slot-id="B2-E17">
+    <title>B2-E17</title>
+    <rect x="2760" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2788.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">E17</text>
+  </g>
+  <g data-slot-id="B2-E18">
+    <title>B2-E18</title>
+    <rect x="2820" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2848.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">E18</text>
+  </g>
+  <g data-slot-id="B2-E19">
+    <title>B2-E19</title>
+    <rect x="2880" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2908.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">E19</text>
+  </g>
+  <g data-slot-id="B2-E20">
+    <title>B2-E20</title>
+    <rect x="2940" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2968.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">E20</text>
+  </g>
+  <g data-slot-id="B2-E21">
+    <title>B2-E21</title>
+    <rect x="3000" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="3028.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">E21</text>
+  </g>
+  <g data-slot-id="B2-E22">
+    <title>B2-E22</title>
+    <rect x="3060" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="3088.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">E22</text>
+  </g>
+  <g data-slot-id="B2-E23">
+    <title>B2-E23</title>
+    <rect x="3120" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="3148.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">E23</text>
+  </g>
+  <g data-slot-id="B2-E24">
+    <title>B2-E24</title>
+    <rect x="3180" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="3208.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">E24</text>
+  </g>
+  <g data-slot-id="B2-E25">
+    <title>B2-E25</title>
+    <rect x="3240" y="515" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="3268.0" y="529" font-size="10" text-anchor="middle" fill="#163e36">E25</text>
+  </g>
+  <g data-slot-id="B2-E26">
+    <title>B2-E26</title>
+    <rect x="1800" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1828.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">E26</text>
+  </g>
+  <g data-slot-id="B2-E27">
+    <title>B2-E27</title>
+    <rect x="1860" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1888.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">E27</text>
+  </g>
+  <g data-slot-id="B2-E28">
+    <title>B2-E28</title>
+    <rect x="1920" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1948.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">E28</text>
+  </g>
+  <g data-slot-id="B2-E29">
+    <title>B2-E29</title>
+    <rect x="1980" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2008.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">E29</text>
+  </g>
+  <g data-slot-id="B2-E30">
+    <title>B2-E30</title>
+    <rect x="2040" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2068.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">E30</text>
+  </g>
+  <g data-slot-id="B2-E31">
+    <title>B2-E31</title>
+    <rect x="2100" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2128.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">E31</text>
+  </g>
+  <g data-slot-id="B2-E32">
+    <title>B2-E32</title>
+    <rect x="2160" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2188.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">E32</text>
+  </g>
+  <g data-slot-id="B2-E33">
+    <title>B2-E33</title>
+    <rect x="2220" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2248.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">E33</text>
+  </g>
+  <g data-slot-id="B2-E34">
+    <title>B2-E34</title>
+    <rect x="2280" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2308.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">E34</text>
+  </g>
+  <g data-slot-id="B2-E35">
+    <title>B2-E35</title>
+    <rect x="2340" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2368.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">E35</text>
+  </g>
+  <g data-slot-id="B2-E36">
+    <title>B2-E36</title>
+    <rect x="2400" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2428.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">E36</text>
+  </g>
+  <g data-slot-id="B2-E37">
+    <title>B2-E37</title>
+    <rect x="2460" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2488.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">E37</text>
+  </g>
+  <g data-slot-id="B2-E38">
+    <title>B2-E38</title>
+    <rect x="2520" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2548.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">E38</text>
+  </g>
+  <g data-slot-id="B2-E39">
+    <title>B2-E39</title>
+    <rect x="2580" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2608.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">E39</text>
+  </g>
+  <g data-slot-id="B2-E40">
+    <title>B2-E40</title>
+    <rect x="2640" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2668.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">E40</text>
+  </g>
+  <g data-slot-id="B2-E41">
+    <title>B2-E41</title>
+    <rect x="2700" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2728.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">E41</text>
+  </g>
+  <g data-slot-id="B2-E42">
+    <title>B2-E42</title>
+    <rect x="2760" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2788.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">E42</text>
+  </g>
+  <g data-slot-id="B2-E43">
+    <title>B2-E43</title>
+    <rect x="2820" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2848.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">E43</text>
+  </g>
+  <g data-slot-id="B2-E44">
+    <title>B2-E44</title>
+    <rect x="2880" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2908.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">E44</text>
+  </g>
+  <g data-slot-id="B2-E45">
+    <title>B2-E45</title>
+    <rect x="2940" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2968.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">E45</text>
+  </g>
+  <g data-slot-id="B2-E46">
+    <title>B2-E46</title>
+    <rect x="3000" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="3028.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">E46</text>
+  </g>
+  <g data-slot-id="B2-E47">
+    <title>B2-E47</title>
+    <rect x="3060" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="3088.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">E47</text>
+  </g>
+  <g data-slot-id="B2-E48">
+    <title>B2-E48</title>
+    <rect x="3120" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="3148.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">E48</text>
+  </g>
+  <g data-slot-id="B2-E49">
+    <title>B2-E49</title>
+    <rect x="3180" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="3208.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">E49</text>
+  </g>
+  <g data-slot-id="B2-E50">
+    <title>B2-E50</title>
+    <rect x="3240" y="605" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="3268.0" y="619" font-size="10" text-anchor="middle" fill="#163e36">E50</text>
+  </g>
+  <text x="230" y="776" font-size="13" fill="#163e36">F 區 · 50 位</text>
   <g data-slot-id="B2-F01">
     <title>B2-F01</title>
-    <rect x="30" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
-    <text x="58" y="799" text-anchor="middle" font-size="10" fill="#163e36">F01</text>
+    <rect x="230" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="258.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F01</text>
   </g>
   <g data-slot-id="B2-F02">
     <title>B2-F02</title>
-    <rect x="90" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
-    <text x="118" y="799" text-anchor="middle" font-size="10" fill="#163e36">F02</text>
+    <rect x="290" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="318.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F02</text>
   </g>
   <g data-slot-id="B2-F03">
     <title>B2-F03</title>
-    <rect x="150" y="785" width="56" height="80" rx="3" fill="#f3e7ca" stroke="#69806c" />
-    <text x="178" y="799" text-anchor="middle" font-size="10" fill="#163e36">F03</text>
+    <rect x="350" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="378.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F03</text>
   </g>
   <g data-slot-id="B2-F04">
     <title>B2-F04</title>
-    <rect x="210" y="785" width="56" height="80" rx="3" fill="#f3e7ca" stroke="#69806c" />
-    <text x="238" y="799" text-anchor="middle" font-size="10" fill="#163e36">F04</text>
+    <rect x="410" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="438.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F04</text>
   </g>
   <g data-slot-id="B2-F05">
     <title>B2-F05</title>
-    <rect x="270" y="785" width="56" height="80" rx="3" fill="#f3e7ca" stroke="#69806c" />
-    <text x="298" y="799" text-anchor="middle" font-size="10" fill="#163e36">F05</text>
+    <rect x="470" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="498.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F05</text>
   </g>
   <g data-slot-id="B2-F06">
     <title>B2-F06</title>
-    <rect x="330" y="785" width="56" height="80" rx="3" fill="#f3e7ca" stroke="#69806c" />
-    <text x="358" y="799" text-anchor="middle" font-size="10" fill="#163e36">F06</text>
+    <rect x="530" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="558.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F06</text>
   </g>
   <g data-slot-id="B2-F07">
     <title>B2-F07</title>
-    <rect x="390" y="785" width="56" height="80" rx="3" fill="#f3e7ca" stroke="#69806c" />
-    <text x="418" y="799" text-anchor="middle" font-size="10" fill="#163e36">F07</text>
+    <rect x="590" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="618.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F07</text>
   </g>
   <g data-slot-id="B2-F08">
     <title>B2-F08</title>
-    <rect x="450" y="785" width="56" height="80" rx="3" fill="#f3e7ca" stroke="#69806c" />
-    <text x="478" y="799" text-anchor="middle" font-size="10" fill="#163e36">F08</text>
+    <rect x="650" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="678.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F08</text>
   </g>
   <g data-slot-id="B2-F09">
     <title>B2-F09</title>
-    <rect x="510" y="785" width="56" height="80" rx="3" fill="#f3e7ca" stroke="#69806c" />
-    <text x="538" y="799" text-anchor="middle" font-size="10" fill="#163e36">F09</text>
+    <rect x="710" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="738.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F09</text>
   </g>
   <g data-slot-id="B2-F10">
     <title>B2-F10</title>
-    <rect x="570" y="785" width="56" height="80" rx="3" fill="#f3e7ca" stroke="#69806c" />
-    <text x="598" y="799" text-anchor="middle" font-size="10" fill="#163e36">F10</text>
+    <rect x="770" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="798.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F10</text>
   </g>
   <g data-slot-id="B2-F11">
     <title>B2-F11</title>
-    <rect x="630" y="785" width="56" height="80" rx="3" fill="#f3e7ca" stroke="#69806c" />
-    <text x="658" y="799" text-anchor="middle" font-size="10" fill="#163e36">F11</text>
+    <rect x="830" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="858.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F11</text>
   </g>
   <g data-slot-id="B2-F12">
     <title>B2-F12</title>
-    <rect x="690" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
-    <text x="718" y="799" text-anchor="middle" font-size="10" fill="#163e36">F12</text>
+    <rect x="890" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="918.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F12</text>
   </g>
   <g data-slot-id="B2-F13">
     <title>B2-F13</title>
-    <rect x="750" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
-    <text x="778" y="799" text-anchor="middle" font-size="10" fill="#163e36">F13</text>
+    <rect x="950" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="978.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F13</text>
   </g>
-  <text x="24" y="906" font-size="12" fill="#365f48">車格顏色依屬性組合自動分配 / 上下兩側車位面壁停放</text>
+  <g data-slot-id="B2-F14">
+    <title>B2-F14</title>
+    <rect x="1010" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1038.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F14</text>
+  </g>
+  <g data-slot-id="B2-F15">
+    <title>B2-F15</title>
+    <rect x="1070" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1098.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F15</text>
+  </g>
+  <g data-slot-id="B2-F16">
+    <title>B2-F16</title>
+    <rect x="1130" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1158.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F16</text>
+  </g>
+  <g data-slot-id="B2-F17">
+    <title>B2-F17</title>
+    <rect x="1190" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1218.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F17</text>
+  </g>
+  <g data-slot-id="B2-F18">
+    <title>B2-F18</title>
+    <rect x="1250" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1278.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F18</text>
+  </g>
+  <g data-slot-id="B2-F19">
+    <title>B2-F19</title>
+    <rect x="1310" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1338.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F19</text>
+  </g>
+  <g data-slot-id="B2-F20">
+    <title>B2-F20</title>
+    <rect x="1370" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1398.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F20</text>
+  </g>
+  <g data-slot-id="B2-F21">
+    <title>B2-F21</title>
+    <rect x="1430" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1458.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F21</text>
+  </g>
+  <g data-slot-id="B2-F22">
+    <title>B2-F22</title>
+    <rect x="1490" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1518.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F22</text>
+  </g>
+  <g data-slot-id="B2-F23">
+    <title>B2-F23</title>
+    <rect x="1550" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1578.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F23</text>
+  </g>
+  <g data-slot-id="B2-F24">
+    <title>B2-F24</title>
+    <rect x="1610" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1638.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F24</text>
+  </g>
+  <g data-slot-id="B2-F25">
+    <title>B2-F25</title>
+    <rect x="1670" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1698.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F25</text>
+  </g>
+  <g data-slot-id="B2-F26">
+    <title>B2-F26</title>
+    <rect x="1730" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1758.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F26</text>
+  </g>
+  <g data-slot-id="B2-F27">
+    <title>B2-F27</title>
+    <rect x="1790" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1818.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F27</text>
+  </g>
+  <g data-slot-id="B2-F28">
+    <title>B2-F28</title>
+    <rect x="1850" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1878.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F28</text>
+  </g>
+  <g data-slot-id="B2-F29">
+    <title>B2-F29</title>
+    <rect x="1910" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1938.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F29</text>
+  </g>
+  <g data-slot-id="B2-F30">
+    <title>B2-F30</title>
+    <rect x="1970" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="1998.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F30</text>
+  </g>
+  <g data-slot-id="B2-F31">
+    <title>B2-F31</title>
+    <rect x="2030" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2058.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F31</text>
+  </g>
+  <g data-slot-id="B2-F32">
+    <title>B2-F32</title>
+    <rect x="2090" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2118.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F32</text>
+  </g>
+  <g data-slot-id="B2-F33">
+    <title>B2-F33</title>
+    <rect x="2150" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2178.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F33</text>
+  </g>
+  <g data-slot-id="B2-F34">
+    <title>B2-F34</title>
+    <rect x="2210" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2238.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F34</text>
+  </g>
+  <g data-slot-id="B2-F35">
+    <title>B2-F35</title>
+    <rect x="2270" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2298.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F35</text>
+  </g>
+  <g data-slot-id="B2-F36">
+    <title>B2-F36</title>
+    <rect x="2330" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2358.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F36</text>
+  </g>
+  <g data-slot-id="B2-F37">
+    <title>B2-F37</title>
+    <rect x="2390" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2418.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F37</text>
+  </g>
+  <g data-slot-id="B2-F38">
+    <title>B2-F38</title>
+    <rect x="2450" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2478.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F38</text>
+  </g>
+  <g data-slot-id="B2-F39">
+    <title>B2-F39</title>
+    <rect x="2510" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2538.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F39</text>
+  </g>
+  <g data-slot-id="B2-F40">
+    <title>B2-F40</title>
+    <rect x="2570" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2598.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F40</text>
+  </g>
+  <g data-slot-id="B2-F41">
+    <title>B2-F41</title>
+    <rect x="2630" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2658.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F41</text>
+  </g>
+  <g data-slot-id="B2-F42">
+    <title>B2-F42</title>
+    <rect x="2690" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2718.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F42</text>
+  </g>
+  <g data-slot-id="B2-F43">
+    <title>B2-F43</title>
+    <rect x="2750" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2778.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F43</text>
+  </g>
+  <g data-slot-id="B2-F44">
+    <title>B2-F44</title>
+    <rect x="2810" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2838.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F44</text>
+  </g>
+  <g data-slot-id="B2-F45">
+    <title>B2-F45</title>
+    <rect x="2870" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2898.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F45</text>
+  </g>
+  <g data-slot-id="B2-F46">
+    <title>B2-F46</title>
+    <rect x="2930" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="2958.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F46</text>
+  </g>
+  <g data-slot-id="B2-F47">
+    <title>B2-F47</title>
+    <rect x="2990" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="3018.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F47</text>
+  </g>
+  <g data-slot-id="B2-F48">
+    <title>B2-F48</title>
+    <rect x="3050" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="3078.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F48</text>
+  </g>
+  <g data-slot-id="B2-F49">
+    <title>B2-F49</title>
+    <rect x="3110" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="3138.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F49</text>
+  </g>
+  <g data-slot-id="B2-F50">
+    <title>B2-F50</title>
+    <rect x="3170" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
+    <text x="3198.0" y="799" font-size="10" text-anchor="middle" fill="#163e36">F50</text>
+  </g>
   <text x="98" y="486" text-anchor="middle" font-size="14" fill="#163e36" font-weight="700">電梯口</text>
+  <text x="24" y="906" font-size="12" fill="#365f48">車格顏色依屬性組合自動分配 / 上下兩側車位面壁停放</text>
 </svg>
