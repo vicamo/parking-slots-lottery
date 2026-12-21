@@ -263,3 +263,52 @@ test('車位耗盡後停止後輪抽籤，保留需求與本輪已抽順位，�
     [1, 2, null, null, 1],
   );
 });
+
+test('左右與前後相鄰欄位可獨立或同時省略，等同空陣列且不修改輸入', () => {
+  const demand = {
+    floors: [
+      {
+        id: 'B1',
+        users: [
+          { id: 'u', requests: [{ plate: 'ABC-001' }, { plate: 'ABC-002' }] },
+        ],
+      },
+    ],
+  };
+  const explicit = structuredClone(config);
+  for (const slot of explicit.floors[0].slots) {
+    slot.leftRight = [];
+    slot.frontBack = [];
+  }
+  const expected = draw(explicit, demand, { tieBreak: 'id' });
+  for (const omitted of [
+    ['leftRight'],
+    ['frontBack'],
+    ['leftRight', 'frontBack'],
+  ]) {
+    const c = structuredClone(explicit);
+    for (const slot of c.floors[0].slots)
+      for (const field of omitted) delete slot[field];
+    const original = structuredClone(c);
+    assert.doesNotThrow(() => validate(c, demand));
+    assert.deepEqual(draw(c, demand, { tieBreak: 'id' }), expected);
+    assert.deepEqual(c, original);
+  }
+});
+
+test('提供相鄰欄位時仍驗證陣列格式、數量及參照', () => {
+  for (const field of ['leftRight', 'frontBack']) {
+    for (const value of [
+      'b',
+      {},
+      ['missing'],
+      ['a'],
+      ['b', 'b'],
+      ['b', 'b', 'b'],
+    ]) {
+      const c = structuredClone(config);
+      c.floors[0].slots[0][field] = value;
+      assert.throws(() => validate(c, { floors: [] }), new RegExp(field));
+    }
+  }
+});
