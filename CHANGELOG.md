@@ -1,5 +1,30 @@
 # Changelog
 
+## [1.0.0](https://github.com/vicamo/parking-slots-lottery/compare/v0.2.0...v1.0.0) (2026-12-21)
+
+
+### ⚠ BREAKING CHANGES
+
+* use parking areas throughout UI and configuration
+
+### Features
+
+* **ci:** deploy persistent versioned Pages sites and development builds ([198affe](https://github.com/vicamo/parking-slots-lottery/commit/198affe0611af465ada36b8b74cdcd31e2f85b72))
+* **ci:** deploy versioned Pages sites and development builds ([7bb33c1](https://github.com/vicamo/parking-slots-lottery/commit/7bb33c1e7af4feb2919e4924f1666bd71a509eb5))
+
+
+### Bug Fixes
+
+* **ui:** align the load example button to the right ([092c0cb](https://github.com/vicamo/parking-slots-lottery/commit/092c0cbde64cd187b1bb11317b0e549e3e203757))
+* **ui:** align the load example button to the right ([d6fad10](https://github.com/vicamo/parking-slots-lottery/commit/d6fad10dae82aa458225bbdda1fbb62039791603))
+* **ui:** remove SVG implementation details from map instructions ([07d22bc](https://github.com/vicamo/parking-slots-lottery/commit/07d22bc0eb1992dd9e937f96b3194c65d085bc4e))
+* **ui:** remove SVG implementation details from map instructions ([ccc7e21](https://github.com/vicamo/parking-slots-lottery/commit/ccc7e212e251dccefa3f05686c7151e7582850a6))
+
+
+### Code Refactoring
+
+* use parking areas throughout UI and configuration ([9820ace](https://github.com/vicamo/parking-slots-lottery/commit/9820ace4fcf0183e0d6d79234cd3425476708732))
+
 ## [0.2.0](https://github.com/vicamo/parking-slots-lottery/compare/v0.1.0...v0.2.0) (2026-12-21)
 
 ### Features
