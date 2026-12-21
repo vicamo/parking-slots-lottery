@@ -15,12 +15,12 @@
   <text x="30" y="56" font-size="13" fill="#163e36">A 區 · 上側面壁</text>
   <g data-slot-id="B1-A01">
     <title>B1-A01</title>
-    <rect x="30" y="65" width="56" height="80" rx="3" fill="#f3e7ca" stroke="#69806c" />
+    <rect x="30" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
     <text x="58" y="79" text-anchor="middle" font-size="10" fill="#163e36">A01</text>
   </g>
   <g data-slot-id="B1-A02">
     <title>B1-A02</title>
-    <rect x="90" y="65" width="56" height="80" rx="3" fill="#f3e7ca" stroke="#69806c" />
+    <rect x="90" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
     <text x="118" y="79" text-anchor="middle" font-size="10" fill="#163e36">A02</text>
   </g>
   <g data-slot-id="B1-A03">
@@ -70,12 +70,12 @@
   </g>
   <g data-slot-id="B1-A12">
     <title>B1-A12</title>
-    <rect x="690" y="65" width="56" height="80" rx="3" fill="#f3e7ca" stroke="#69806c" />
+    <rect x="690" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
     <text x="718" y="79" text-anchor="middle" font-size="10" fill="#163e36">A12</text>
   </g>
   <g data-slot-id="B1-A13">
     <title>B1-A13</title>
-    <rect x="750" y="65" width="56" height="80" rx="3" fill="#f3e7ca" stroke="#69806c" />
+    <rect x="750" y="65" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
     <text x="778" y="79" text-anchor="middle" font-size="10" fill="#163e36">A13</text>
   </g>
   <text x="40" y="236" font-size="13" fill="#163e36">B 區 · 左上</text>
@@ -255,12 +255,12 @@
   <text x="30" y="776" font-size="13" fill="#163e36">F 區 · 下側面壁</text>
   <g data-slot-id="B1-F01">
     <title>B1-F01</title>
-    <rect x="30" y="785" width="56" height="80" rx="3" fill="#f3e7ca" stroke="#69806c" />
+    <rect x="30" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
     <text x="58" y="799" text-anchor="middle" font-size="10" fill="#163e36">F01</text>
   </g>
   <g data-slot-id="B1-F02">
     <title>B1-F02</title>
-    <rect x="90" y="785" width="56" height="80" rx="3" fill="#f3e7ca" stroke="#69806c" />
+    <rect x="90" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
     <text x="118" y="799" text-anchor="middle" font-size="10" fill="#163e36">F02</text>
   </g>
   <g data-slot-id="B1-F03">
@@ -310,12 +310,12 @@
   </g>
   <g data-slot-id="B1-F12">
     <title>B1-F12</title>
-    <rect x="690" y="785" width="56" height="80" rx="3" fill="#f3e7ca" stroke="#69806c" />
+    <rect x="690" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
     <text x="718" y="799" text-anchor="middle" font-size="10" fill="#163e36">F12</text>
   </g>
   <g data-slot-id="B1-F13">
     <title>B1-F13</title>
-    <rect x="750" y="785" width="56" height="80" rx="3" fill="#f3e7ca" stroke="#69806c" />
+    <rect x="750" y="785" width="56" height="80" rx="3" fill="#e3eddf" stroke="#69806c" />
     <text x="778" y="799" text-anchor="middle" font-size="10" fill="#163e36">F13</text>
   </g>
   <text x="24" y="906" font-size="12" fill="#365f48">藍：充電　紫：無障礙　黃：重機　綠：普通 / 上下兩側車位面壁停放</text>

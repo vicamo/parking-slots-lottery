@@ -28,14 +28,14 @@
       "slots": [
         {
           "id": "B1-A01",
-          "attributes": ["重機"],
+          "attributes": [],
           "preference": 2,
           "leftRight": ["B1-A02"],
           "frontBack": []
         },
         {
           "id": "B1-A02",
-          "attributes": ["重機"],
+          "attributes": [],
           "preference": 2,
           "leftRight": ["B1-A01", "B1-A03"],
           "frontBack": []
@@ -105,14 +105,14 @@
         },
         {
           "id": "B1-A12",
-          "attributes": ["重機"],
+          "attributes": [],
           "preference": 2,
           "leftRight": ["B1-A11", "B1-A13"],
           "frontBack": []
         },
         {
           "id": "B1-A13",
-          "attributes": ["重機"],
+          "attributes": [],
           "preference": 2,
           "leftRight": ["B1-A12"],
           "frontBack": []
@@ -357,14 +357,14 @@
         },
         {
           "id": "B1-F01",
-          "attributes": ["重機"],
+          "attributes": [],
           "preference": 3,
           "leftRight": ["B1-F02"],
           "frontBack": []
         },
         {
           "id": "B1-F02",
-          "attributes": ["重機"],
+          "attributes": [],
           "preference": 3,
           "leftRight": ["B1-F01", "B1-F03"],
           "frontBack": []
@@ -434,14 +434,14 @@
         },
         {
           "id": "B1-F12",
-          "attributes": ["重機"],
+          "attributes": [],
           "preference": 3,
           "leftRight": ["B1-F11", "B1-F13"],
           "frontBack": []
         },
         {
           "id": "B1-F13",
-          "attributes": ["重機"],
+          "attributes": [],
           "preference": 3,
           "leftRight": ["B1-F12"],
           "frontBack": []
@@ -454,14 +454,14 @@
       "slots": [
         {
           "id": "B2-A01",
-          "attributes": ["重機"],
+          "attributes": [],
           "preference": 2,
           "leftRight": ["B2-A02"],
           "frontBack": []
         },
         {
           "id": "B2-A02",
-          "attributes": ["重機"],
+          "attributes": [],
           "preference": 2,
           "leftRight": ["B2-A01", "B2-A03"],
           "frontBack": []
@@ -531,14 +531,14 @@
         },
         {
           "id": "B2-A12",
-          "attributes": ["重機"],
+          "attributes": [],
           "preference": 2,
           "leftRight": ["B2-A11", "B2-A13"],
           "frontBack": []
         },
         {
           "id": "B2-A13",
-          "attributes": ["重機"],
+          "attributes": [],
           "preference": 2,
           "leftRight": ["B2-A12"],
           "frontBack": []
@@ -783,14 +783,14 @@
         },
         {
           "id": "B2-F01",
-          "attributes": ["重機"],
+          "attributes": [],
           "preference": 3,
           "leftRight": ["B2-F02"],
           "frontBack": []
         },
         {
           "id": "B2-F02",
-          "attributes": ["重機"],
+          "attributes": [],
           "preference": 3,
           "leftRight": ["B2-F01", "B2-F03"],
           "frontBack": []
@@ -860,14 +860,14 @@
         },
         {
           "id": "B2-F12",
-          "attributes": ["重機"],
+          "attributes": [],
           "preference": 3,
           "leftRight": ["B2-F11", "B2-F13"],
           "frontBack": []
         },
         {
           "id": "B2-F13",
-          "attributes": ["重機"],
+          "attributes": [],
           "preference": 3,
           "leftRight": ["B2-F12"],
           "frontBack": []
