@@ -111,12 +111,12 @@ export function draw(
     const users = demand.floors.find((f) => f.id === floor.id)?.users ?? [];
     const available = new Map(floor.slots.map((s) => [s.id, s]));
     const rounds = Math.max(0, ...users.map((u) => u.requests.length));
-    for (let round = 0; round < rounds; round++) {
+    roundsLoop: for (let round = 0; round < rounds; round++) {
       const order = shuffle(
         users.filter((u) => u.requests[round]),
         pick,
       );
-      order.forEach((u, i) => {
+      for (const [i, u] of order.entries()) {
         const request = {
             ...u.requests[round],
             type:
@@ -128,19 +128,13 @@ export function draw(
         let candidates = [...available.values()].filter((s) =>
           attrs.every((a) => s.attributes.includes(a.name)),
         );
+        if (!candidates.length) candidates = [...available.values()];
         candidates.sort(
-          (a, b) =>
-            a.attributes.length - b.attributes.length ||
-            a.preference - b.preference ||
-            a.id.localeCompare(b.id),
+          (a, b) => a.preference - b.preference || a.id.localeCompare(b.id),
         );
         if (candidates.length) {
-          const best = candidates[0];
-          candidates = candidates.filter(
-            (s) =>
-              s.attributes.length === best.attributes.length &&
-              s.preference === best.preference,
-          );
+          const best = candidates[0].preference;
+          candidates = candidates.filter((s) => s.preference === best);
         }
         const slot = candidates.length
           ? candidates[tieBreak === 'random' ? pick(candidates.length) : 0]
@@ -154,7 +148,33 @@ export function draw(
           ...request,
           slot: slot?.id ?? null,
         });
-      });
+        if (!available.size) {
+          // Preserve unmet demand without running any further allocation or draw.
+          for (
+            let pendingRound = round;
+            pendingRound < rounds;
+            pendingRound++
+          ) {
+            const pending =
+              pendingRound === round
+                ? order.slice(i + 1)
+                : users.filter((user) => user.requests[pendingRound]);
+            for (const user of pending) {
+              const request = user.requests[pendingRound];
+              results.push({
+                floor: floor.id,
+                round: pendingRound + 1,
+                rank: pendingRound === round ? order.indexOf(user) + 1 : null,
+                user: user.id,
+                ...request,
+                type: request.type === undefined ? '普通' : request.type,
+                slot: null,
+              });
+            }
+          }
+          break roundsLoop;
+        }
+      }
     }
   }
   return results;

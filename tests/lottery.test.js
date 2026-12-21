@@ -41,7 +41,7 @@ test('依喜好配置、不重複車位、每輪重新排序', () => {
     [1, 1, 2],
   );
 });
-test('前輪落選仍參與後輪', () => {
+test('無匹配需求時回退剩餘車位，後輪繼續分配', () => {
   const d = {
     floors: [
       {
@@ -63,10 +63,10 @@ test('前輪落選仍參與後輪', () => {
   const r = draw(c, d, { pick: () => 0 });
   assert.deepEqual(
     r.map((x) => x.slot),
-    [null, 'a'],
+    ['a', 'b'],
   );
 });
-test('屬性必須完全涵蓋，空需求屬性允許特殊位', () => {
+test('無完全涵蓋屬性的車位時回退，車位耗盡才未分配', () => {
   const c = structuredClone(config);
   c.vehicleTypes.雙重 = [{ name: '充電' }, { name: '無障礙' }];
   const d = {
@@ -88,7 +88,7 @@ test('屬性必須完全涵蓋，空需求屬性允許特殊位', () => {
   };
   assert.deepEqual(
     draw(c, d, { pick: () => 0 }).map((x) => x.slot),
-    [null, 'a', 'b'],
+    ['a', 'b', null],
   );
 });
 test('拒絕重複 ID 與無效相鄰', () => {
@@ -174,7 +174,7 @@ test('拒絕車種屬性的重複名稱、無效名稱與 emoji', () => {
   }
 });
 
-test('普通先分配無屬性車位，即使特殊車位喜好順序更佳', () => {
+test('普通依喜好順序選擇，不比較屬性數量', () => {
   const c = structuredClone(config);
   c.floors[0].slots[0].preference = 10;
   c.floors[0].slots[1].preference = 0;
@@ -190,11 +190,11 @@ test('普通先分配無屬性車位，即使特殊車位喜好順序更佳', ()
   };
   assert.deepEqual(
     draw(c, d, { pick: () => 0 }).map((r) => r.slot),
-    ['a', 'b'],
+    ['b', 'a'],
   );
 });
 
-test('特殊需求先最少屬性、再喜好順序，並列才按抽籤規則選擇', () => {
+test('符合需求優先，僅比較喜好順序，無匹配才回退且耗盡才落選', () => {
   const c = structuredClone(config);
   c.floors[0].slots = [
     { id: 'combo', attributes: ['充電', '無障礙'], preference: 0 },
@@ -210,7 +210,7 @@ test('特殊需求先最少屬性、再喜好順序，並列才按抽籤規則�
         users: [
           {
             id: 'u',
-            requests: Array.from({ length: 5 }, (_, i) => ({
+            requests: Array.from({ length: 6 }, (_, i) => ({
               plate: `ABC-00${i}`,
               type: '充電',
             })),
@@ -221,7 +221,45 @@ test('特殊需求先最少屬性、再喜好順序，並列才按抽籤規則�
   };
   assert.deepEqual(
     draw(c, d, { tieBreak: 'id' }).map((r) => r.slot),
-    ['near-a', 'near-b', 'far', 'combo', null],
+    ['combo', 'near-a', 'near-b', 'far', 'wrong', null],
   );
-  assert.equal(draw(c, d, { pick: (n) => n - 1 })[0].slot, 'near-b');
+  assert.equal(draw(c, d, { pick: (n) => n - 1 })[1].slot, 'near-b');
+});
+
+test('車位耗盡後停止後輪抽籤，保留需求與本輪已抽順位，其他樓層繼續', () => {
+  const c = structuredClone(config);
+  c.floors[0].slots = [c.floors[0].slots[0]];
+  c.floors.push({
+    id: 'B2',
+    slots: [{ id: 'z', attributes: [], preference: 0 }],
+  });
+  const d = {
+    floors: [
+      {
+        id: 'B1',
+        users: [
+          { id: 'u', requests: [{ plate: 'A' }, { plate: 'B' }] },
+          { id: 'v', requests: [{ plate: 'C' }, { plate: 'D' }] },
+        ],
+      },
+      { id: 'B2', users: [{ id: 'w', requests: [{ plate: 'E' }] }] },
+    ],
+  };
+  let calls = 0;
+  const result = draw(c, d, {
+    tieBreak: 'id',
+    pick: (n) => {
+      calls++;
+      return n - 1;
+    },
+  });
+  assert.equal(calls, 1);
+  assert.deepEqual(
+    result.map((r) => r.slot),
+    ['a', null, null, null, 'z'],
+  );
+  assert.deepEqual(
+    result.map((r) => r.rank),
+    [1, 2, null, null, 1],
+  );
 });

@@ -2,6 +2,7 @@
 
 SVG coordinates use 60 units per standard bay. Distances in the same
 60-unit band share a preference; bands are compressed into ranks from zero.
+Special bays then receive the configured example attribute offsets.
 """
 
 import json
@@ -15,6 +16,7 @@ SPINE_X = 420
 ELEVATOR_X = 98
 ELEVATOR_Y = AISLES[1]
 BAND_WIDTH = 60
+ATTRIBUTE_OFFSETS = {"重機": 100, "充電": 200, "無障礙": 300}
 
 
 def walking_distance(x, aisle_y):
@@ -42,7 +44,9 @@ def main():
             bands[slot_id] = int(walking_distance(x, aisle) // BAND_WIDTH)
         ranks = {band: rank for rank, band in enumerate(sorted(set(bands.values())))}
         for slot in floor["slots"]:
-            slot["preference"] = ranks[bands[slot["id"]]]
+            slot["preference"] = ranks[bands[slot["id"]]] + sum(
+                ATTRIBUTE_OFFSETS.get(attribute, 0) for attribute in slot["attributes"]
+            )
         by_id = {slot["id"]: slot for slot in floor["slots"]}
         prefix = floor["id"] + "-"
         assert by_id[prefix + "D03"]["preference"] == by_id[prefix + "F01"]["preference"]

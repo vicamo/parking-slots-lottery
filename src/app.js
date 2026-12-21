@@ -392,7 +392,7 @@ function renderResults() {
     const tr = document.createElement('tr');
     for (const value of [
       r.round,
-      r.rank,
+      r.rank ?? '—',
       r.user,
       r.plate,
       r.type,
