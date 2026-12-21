@@ -1,0 +1,16 @@
+minimum_pre_commit_version: '3.0.0'
+repos:
+  - repo: local
+    hooks:
+      - id: prettier
+        name: Prettier
+        entry: node_modules/.bin/prettier --write --ignore-unknown
+        language: system
+        types: [text]
+        exclude: ^(dist/|package-lock\.json$|LICENSE$)
+      - id: eslint
+        name: ESLint
+        entry: node_modules/.bin/eslint --max-warnings=0
+        language: system
+        types: [javascript]
+        exclude: ^dist/

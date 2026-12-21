@@ -1,1 +1,101 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>停車位抽籤</title><link rel="stylesheet" href="./style.css"><body><header><div><small>LOCAL PARKING LOTTERY</small><h1>停車位抽籤工作台</h1><p>設定、平面圖與逐輪分配，全部在你的瀏覽器執行。</p></div><button id="draw">執行抽籤</button></header><nav id="tabs" aria-label="工作頁籤"></nav><main><section id="settings"><div class="toolbar"><button id="demo">載入範例</button><button id="apply">套用設定</button><button id="exportConfig">匯出車位設定</button><button id="exportDemand">匯出需求</button><button id="exportResult">匯出完整結果</button></div><div class="columns"><article><h2>車位與車種設定</h2><label>載入 JSON <input id="configFile" type="file" accept=".json,application/json"></label><textarea id="config" aria-label="車位設定 JSON" spellcheck="false"></textarea></article><article><h2>各樓層使用需求</h2><label>載入 JSON <input id="demandFile" type="file" accept=".json,application/json"></label><textarea id="demand" aria-label="需求設定 JSON" spellcheck="false"></textarea></article></div><article><h2>抽籤規則</h2><p>各樓層獨立抽籤；逐輪打亂仍有需求的使用人。依順位選擇涵蓋全部必要屬性的車位，喜好順序數字越小越優先。未分配者仍可參與下一輪。普通車種無屬性限制，因此也可能分到特殊車位。</p><label>同喜好順序 <select id="tie"><option value="random">隨機選擇</option><option value="id">依車位 ID 排序</option></select></label></article></section><section id="floor" hidden><div class="toolbar"><label>載入本樓層 SVG <input id="svgFile" type="file" accept=".svg,image/svg+xml"></label><label><input type="checkbox" id="showResults" checked>結果圖層</label><label><input type="checkbox" id="showLinks" checked>相鄰關係</label></div><p>點選車位編輯屬性、喜好順序與相鄰關係。SVG 元素以 data-slot-id 或 id 對應車位 ID。</p><div class="columns map-layout"><div id="map"></div><article id="editor">選擇車位以編輯</article></div><article><h2>本樓層分配結果</h2><div id="results"></div></article></section><p id="status" role="status" aria-live="polite"></p></main><script type="module" src="./src/app.js"></script></body></html>
+<!doctype html>
+<html lang="zh-Hant">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>停車位抽籤</title
+  ><link rel="stylesheet" href="./style.css" />
+  <body>
+    <header>
+      <div>
+        <small>LOCAL PARKING LOTTERY</small>
+        <h1>停車位抽籤工作台</h1>
+        <p>設定、平面圖與逐輪分配，全部在你的瀏覽器執行。</p>
+      </div>
+      <button id="draw">執行抽籤</button>
+    </header>
+    <nav id="tabs" aria-label="工作頁籤"></nav>
+    <main>
+      <section id="settings">
+        <div class="toolbar">
+          <button id="demo">載入範例</button><button id="apply">套用設定</button
+          ><button id="exportConfig">匯出車位設定</button
+          ><button id="exportDemand">匯出需求</button
+          ><button id="exportResult">匯出完整結果</button>
+        </div>
+        <div class="columns">
+          <article>
+            <h2>車位與車種設定</h2>
+            <label
+              >載入 JSON
+              <input
+                id="configFile"
+                type="file"
+                accept=".json,application/json" /></label
+            ><textarea
+              id="config"
+              aria-label="車位設定 JSON"
+              spellcheck="false"
+            ></textarea>
+          </article>
+          <article>
+            <h2>各樓層使用需求</h2>
+            <label
+              >載入 JSON
+              <input
+                id="demandFile"
+                type="file"
+                accept=".json,application/json" /></label
+            ><textarea
+              id="demand"
+              aria-label="需求設定 JSON"
+              spellcheck="false"
+            ></textarea>
+          </article>
+        </div>
+        <article>
+          <h2>抽籤規則</h2>
+          <p>
+            各樓層獨立抽籤；逐輪打亂仍有需求的使用人。依順位選擇涵蓋全部必要屬性的車位，喜好順序數字越小越優先。未分配者仍可參與下一輪。普通車種無屬性限制，因此也可能分到特殊車位。
+          </p>
+          <label
+            >同喜好順序
+            <select id="tie">
+              <option value="random">隨機選擇</option>
+              <option value="id">依車位 ID 排序</option>
+            </select></label
+          >
+        </article>
+      </section>
+      <section id="floor" hidden>
+        <div class="toolbar">
+          <label
+            >載入本樓層 SVG
+            <input
+              id="svgFile"
+              type="file"
+              accept=".svg,image/svg+xml" /></label
+          ><label
+            ><input type="checkbox" id="showResults" checked />結果圖層</label
+          ><label
+            ><input type="checkbox" id="showLinks" checked />相鄰關係</label
+          >
+        </div>
+        <p>
+          點選車位編輯屬性、喜好順序與相鄰關係。SVG 元素以 data-slot-id 或 id
+          對應車位 ID。
+        </p>
+        <div class="columns map-layout">
+          <div id="map"></div>
+          <article id="editor">選擇車位以編輯</article>
+        </div>
+        <article>
+          <h2>本樓層分配結果</h2>
+          <div id="results"></div>
+        </article>
+      </section>
+      <p id="status" role="status" aria-live="polite"></p>
+    </main>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

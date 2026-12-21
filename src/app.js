@@ -1,27 +1,415 @@
-import {validate,draw} from './lottery.js';
-const $ = id => document.getElementById(id), ns='http://www.w3.org/2000/svg';
-let config, demand, results=[], active=null, snapshots=null;
-const maps=new Map();
-const status=message=>{$('status').textContent=message;};
-const guard=fn=>async(...args)=>{try{await fn(...args);}catch(e){status(e.message);}};
-function download(name,data){const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-function sync(){ $('config').value=JSON.stringify(config,null,2);$('demand').value=JSON.stringify(demand,null,2); }
-function invalidate(){results=[];snapshots=null;$('editor').textContent='選擇車位以編輯';}
-function apply(){const c=JSON.parse($('config').value),d=JSON.parse($('demand').value);validate(c,d);config=c;demand=d;invalidate();tabs();status('設定已套用；舊抽籤結果已清除。');}
-function tabs(){ $('tabs').replaceChildren();for(const [id,label] of [[null,'設定'],...config.floors.map(f=>[f.id,f.name||f.id])]){const b=document.createElement('button');b.textContent=label;b.className=id===active?'active':'';b.onclick=()=>{active=id;tabs();};$('tabs').append(b);}$('settings').hidden=active!==null;$('floor').hidden=active===null;if(active!==null)render();}
-function svgNode(tag,attrs={},text){const el=document.createElementNS(ns,tag);for(const[k,v]of Object.entries(attrs))el.setAttribute(k,v);if(text!==undefined)el.textContent=text;return el;}
-function sanitize(text){const doc=new DOMParser().parseFromString(text,'image/svg+xml');if(doc.querySelector('parsererror')||doc.documentElement.localName!=='svg')throw Error('無效的 SVG');const allowed=new Set(['svg','g','rect','path','circle','ellipse','line','polyline','polygon','text','tspan','title','desc']);function clean(el){if(!allowed.has(el.localName)){el.remove();return;}for(const a of [...el.attributes])if(!['id','data-slot-id','viewBox','x','y','x1','y1','x2','y2','width','height','d','points','cx','cy','r','rx','ry','transform','fill','stroke','stroke-width','opacity','font-size','text-anchor','xmlns'].includes(a.name)||/url\s*\(|javascript:|data:/i.test(a.value))el.removeAttribute(a.name);for(const child of [...el.children])clean(child);}clean(doc.documentElement);return document.importNode(doc.documentElement,true);}
-function render(){const floor=config.floors.find(f=>f.id===active);if(!floor)return;
-let svg;if(maps.has(active))svg=maps.get(active).cloneNode(true);else{svg=svgNode('svg',{viewBox:`0 0 800 ${Math.max(220,Math.ceil(floor.slots.length/8)*110+30)}`});floor.slots.forEach((s,i)=>{const g=svgNode('g',{'data-slot-id':s.id});g.append(svgNode('rect',{x:15+i%8*98,y:20+Math.floor(i/8)*110,width:88,height:95,rx:6,fill:'#e6eee7',stroke:'#6c8a76'}),svgNode('text',{x:22+i%8*98,y:43+Math.floor(i/8)*110,'font-size':13},s.id));svg.append(g);});}
-$('map').replaceChildren(svg);const centers=new Map();const matches=[...svg.querySelectorAll('[data-slot-id], [id]')];for(const slot of floor.slots){const el=matches.find(e=>(e.getAttribute('data-slot-id')||e.id)===slot.id);if(!el)continue;el.setAttribute('data-slot-id',slot.id);el.onclick=()=>edit(slot);const box=el.getBBox(),m=el.getCTM(),root=svg.getCTM();if(!m||!root)continue;const p=new DOMPoint(box.x+box.width/2,box.y+box.height/2).matrixTransform(root.inverse().multiply(m));centers.set(slot.id,p);}
-const layer=svgNode('g',{'pointer-events':'none'});svg.append(layer);for(const s of floor.slots){const p=centers.get(s.id);if(!p)continue;if($('showLinks').checked)for(const [key,color]of [['leftRight','#ce9740'],['frontBack','#5b8ac0']])for(const id of s[key]||[]){const q=centers.get(id);if(q)layer.append(svgNode('line',{x1:p.x,y1:p.y,x2:q.x,y2:q.y,stroke:color,'stroke-width':2,opacity:.6}));}layer.append(svgNode('text',{x:p.x,y:p.y,'text-anchor':'middle','font-size':10,fill:'#365f48'},`${s.attributes.join(' / ')||'一般'} · ${s.preference}`));const r=results.find(r=>r.floor===active&&r.slot===s.id);if(r&&$('showResults').checked){layer.append(svgNode('rect',{x:p.x-42,y:p.y+5,width:84,height:32,fill:'#163e36',rx:4}),svgNode('text',{x:p.x,y:p.y+18,'text-anchor':'middle','font-size':10,fill:'white'},r.user),svgNode('text',{x:p.x,y:p.y+30,'text-anchor':'middle','font-size':9,fill:'white'},r.plate));}}
-const rows=results.filter(r=>r.floor===active);$('results').replaceChildren();if(!rows.length){$('results').textContent='尚未抽籤';return;}const table=document.createElement('table');for(const row of [['輪次','順位','使用人','車牌','車種','車位'],...rows.map(r=>[r.round,r.rank,r.user,r.plate,r.type,r.slot??'未分配'])]){const tr=document.createElement('tr');for(const value of row){const td=document.createElement('td');td.textContent=value;tr.append(td);}table.append(tr);}$('results').append(table);}
-function edit(slot){const panel=$('editor');panel.replaceChildren();const heading=document.createElement('h2');heading.textContent=slot.id;panel.append(heading);const inputs={};for(const[key,label]of [['attributes','屬性（逗號分隔）'],['preference','喜好順序'],['leftRight','左右相鄰 ID（逗號分隔）'],['frontBack','前後相鄰 ID（逗號分隔）']]){const l=document.createElement('label');l.textContent=label;const input=document.createElement('input');input.type=key==='preference'?'number':'text';input.value=Array.isArray(slot[key])?slot[key].join(', '):slot[key]??'';if(key==='preference')input.min='0';l.append(input);panel.append(l);inputs[key]=input;}const save=document.createElement('button');save.textContent='儲存車位';save.onclick=guard(()=>{const draft=structuredClone(config),target=draft.floors.find(f=>f.id===active).slots.find(s=>s.id===slot.id);for(const[key,input]of Object.entries(inputs))target[key]=key==='preference'?Number(input.value):input.value.split(',').map(v=>v.trim()).filter(Boolean);validate(draft,demand);config=draft;invalidate();sync();render();status('已儲存車位，抽籤結果已清除。');});panel.append(save);}
-$('apply').onclick=guard(apply);
-for(const[id,target]of [['configFile','config'],['demandFile','demand']])$(id).onchange=guard(async e=>{const f=e.target.files[0];if(f)$(target).value=await f.text();status('檔案已讀取，請按套用設定。');});
-$('svgFile').onchange=guard(async e=>{const f=e.target.files[0];if(!f)return;const svg=sanitize(await f.text());const ids=[...svg.querySelectorAll('[data-slot-id], [id]')].map(e=>e.getAttribute('data-slot-id')||e.id);const missing=config.floors.find(f=>f.id===active).slots.filter(s=>!ids.includes(s.id));if(missing.length)throw Error(`SVG 缺少車位: ${missing.map(s=>s.id).join(', ')}`);maps.set(active,svg);render();status('已載入安全清理後的 SVG。');});
-$('showLinks').onchange=render;$('showResults').onchange=render;
-$('draw').onclick=guard(()=>{apply();results=draw(config,demand,{tieBreak:$('tie').value});snapshots={schemaVersion:1,createdAt:new Date().toISOString(),config:structuredClone(config),demand:structuredClone(demand),rules:{tieBreak:$('tie').value},results};if(active!==null)render();status(`抽籤完成：${results.filter(r=>r.slot!==null).length} 筆分配，${results.filter(r=>r.slot===null).length} 筆未分配。`);});
-$('exportConfig').onclick=guard(()=>{apply();download('parking.json',config);});$('exportDemand').onclick=guard(()=>{apply();download('demand.json',demand);});$('exportResult').onclick=guard(()=>{if(!snapshots)throw Error('請先執行抽籤');download('lottery-result.json',snapshots);});
-async function demo(){const[c,d]=await Promise.all([fetch('./examples/parking.json').then(r=>r.json()),fetch('./examples/demand.json').then(r=>r.json())]);config=c;demand=d;active=null;maps.clear();sync();apply();}
-$('demo').onclick=guard(demo);guard(demo)();
+import { validate, draw } from './lottery.js';
+const $ = (id) => document.getElementById(id),
+  ns = 'http://www.w3.org/2000/svg';
+let config,
+  demand,
+  results = [],
+  active = null,
+  snapshots = null;
+const maps = new Map();
+const status = (message) => {
+  $('status').textContent = message;
+};
+const guard =
+  (fn) =>
+  async (...args) => {
+    try {
+      await fn(...args);
+    } catch (e) {
+      status(e.message);
+    }
+  };
+function download(name, data) {
+  const url = URL.createObjectURL(
+    new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }),
+  );
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function sync() {
+  $('config').value = JSON.stringify(config, null, 2);
+  $('demand').value = JSON.stringify(demand, null, 2);
+}
+function invalidate() {
+  results = [];
+  snapshots = null;
+  $('editor').textContent = '選擇車位以編輯';
+}
+function apply() {
+  const c = JSON.parse($('config').value),
+    d = JSON.parse($('demand').value);
+  validate(c, d);
+  config = c;
+  demand = d;
+  invalidate();
+  tabs();
+  status('設定已套用；舊抽籤結果已清除。');
+}
+function tabs() {
+  $('tabs').replaceChildren();
+  for (const [id, label] of [
+    [null, '設定'],
+    ...config.floors.map((f) => [f.id, f.name || f.id]),
+  ]) {
+    const b = document.createElement('button');
+    b.textContent = label;
+    b.className = id === active ? 'active' : '';
+    b.onclick = () => {
+      active = id;
+      tabs();
+    };
+    $('tabs').append(b);
+  }
+  $('settings').hidden = active !== null;
+  $('floor').hidden = active === null;
+  if (active !== null) render();
+}
+function svgNode(tag, attrs = {}, text) {
+  const el = document.createElementNS(ns, tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+function sanitize(text) {
+  const doc = new DOMParser().parseFromString(text, 'image/svg+xml');
+  if (
+    doc.querySelector('parsererror') ||
+    doc.documentElement.localName !== 'svg'
+  )
+    throw Error('無效的 SVG');
+  const allowed = new Set([
+    'svg',
+    'g',
+    'rect',
+    'path',
+    'circle',
+    'ellipse',
+    'line',
+    'polyline',
+    'polygon',
+    'text',
+    'tspan',
+    'title',
+    'desc',
+  ]);
+  function clean(el) {
+    if (!allowed.has(el.localName)) {
+      el.remove();
+      return;
+    }
+    for (const a of [...el.attributes])
+      if (
+        ![
+          'id',
+          'data-slot-id',
+          'viewBox',
+          'x',
+          'y',
+          'x1',
+          'y1',
+          'x2',
+          'y2',
+          'width',
+          'height',
+          'd',
+          'points',
+          'cx',
+          'cy',
+          'r',
+          'rx',
+          'ry',
+          'transform',
+          'fill',
+          'stroke',
+          'stroke-width',
+          'opacity',
+          'font-size',
+          'text-anchor',
+          'xmlns',
+        ].includes(a.name) ||
+        /url\s*\(|javascript:|data:/i.test(a.value)
+      )
+        el.removeAttribute(a.name);
+    for (const child of [...el.children]) clean(child);
+  }
+  clean(doc.documentElement);
+  return document.importNode(doc.documentElement, true);
+}
+function render() {
+  const floor = config.floors.find((f) => f.id === active);
+  if (!floor) return;
+  let svg;
+  if (maps.has(active)) svg = maps.get(active).cloneNode(true);
+  else {
+    svg = svgNode('svg', {
+      viewBox: `0 0 800 ${Math.max(220, Math.ceil(floor.slots.length / 8) * 110 + 30)}`,
+    });
+    floor.slots.forEach((s, i) => {
+      const g = svgNode('g', { 'data-slot-id': s.id });
+      g.append(
+        svgNode('rect', {
+          x: 15 + (i % 8) * 98,
+          y: 20 + Math.floor(i / 8) * 110,
+          width: 88,
+          height: 95,
+          rx: 6,
+          fill: '#e6eee7',
+          stroke: '#6c8a76',
+        }),
+        svgNode(
+          'text',
+          {
+            x: 22 + (i % 8) * 98,
+            y: 43 + Math.floor(i / 8) * 110,
+            'font-size': 13,
+          },
+          s.id,
+        ),
+      );
+      svg.append(g);
+    });
+  }
+  $('map').replaceChildren(svg);
+  const centers = new Map();
+  const matches = [...svg.querySelectorAll('[data-slot-id], [id]')];
+  for (const slot of floor.slots) {
+    const el = matches.find(
+      (e) => (e.getAttribute('data-slot-id') || e.id) === slot.id,
+    );
+    if (!el) continue;
+    el.setAttribute('data-slot-id', slot.id);
+    el.onclick = () => edit(slot);
+    const box = el.getBBox(),
+      m = el.getCTM(),
+      root = svg.getCTM();
+    if (!m || !root) continue;
+    const p = new DOMPoint(
+      box.x + box.width / 2,
+      box.y + box.height / 2,
+    ).matrixTransform(root.inverse().multiply(m));
+    centers.set(slot.id, p);
+  }
+  const layer = svgNode('g', { 'pointer-events': 'none' });
+  svg.append(layer);
+  for (const s of floor.slots) {
+    const p = centers.get(s.id);
+    if (!p) continue;
+    if ($('showLinks').checked)
+      for (const [key, color] of [
+        ['leftRight', '#ce9740'],
+        ['frontBack', '#5b8ac0'],
+      ])
+        for (const id of s[key] || []) {
+          const q = centers.get(id);
+          if (q)
+            layer.append(
+              svgNode('line', {
+                x1: p.x,
+                y1: p.y,
+                x2: q.x,
+                y2: q.y,
+                stroke: color,
+                'stroke-width': 2,
+                opacity: 0.6,
+              }),
+            );
+        }
+    layer.append(
+      svgNode(
+        'text',
+        {
+          x: p.x,
+          y: p.y,
+          'text-anchor': 'middle',
+          'font-size': 10,
+          fill: '#365f48',
+        },
+        `${s.attributes.join(' / ') || '一般'} · ${s.preference}`,
+      ),
+    );
+    const r = results.find((r) => r.floor === active && r.slot === s.id);
+    if (r && $('showResults').checked) {
+      layer.append(
+        svgNode('rect', {
+          x: p.x - 42,
+          y: p.y + 5,
+          width: 84,
+          height: 32,
+          fill: '#163e36',
+          rx: 4,
+        }),
+        svgNode(
+          'text',
+          {
+            x: p.x,
+            y: p.y + 18,
+            'text-anchor': 'middle',
+            'font-size': 10,
+            fill: 'white',
+          },
+          r.user,
+        ),
+        svgNode(
+          'text',
+          {
+            x: p.x,
+            y: p.y + 30,
+            'text-anchor': 'middle',
+            'font-size': 9,
+            fill: 'white',
+          },
+          r.plate,
+        ),
+      );
+    }
+  }
+  const rows = results.filter((r) => r.floor === active);
+  $('results').replaceChildren();
+  if (!rows.length) {
+    $('results').textContent = '尚未抽籤';
+    return;
+  }
+  const table = document.createElement('table');
+  for (const row of [
+    ['輪次', '順位', '使用人', '車牌', '車種', '車位'],
+    ...rows.map((r) => [
+      r.round,
+      r.rank,
+      r.user,
+      r.plate,
+      r.type,
+      r.slot ?? '未分配',
+    ]),
+  ]) {
+    const tr = document.createElement('tr');
+    for (const value of row) {
+      const td = document.createElement('td');
+      td.textContent = value;
+      tr.append(td);
+    }
+    table.append(tr);
+  }
+  $('results').append(table);
+}
+function edit(slot) {
+  const panel = $('editor');
+  panel.replaceChildren();
+  const heading = document.createElement('h2');
+  heading.textContent = slot.id;
+  panel.append(heading);
+  const inputs = {};
+  for (const [key, label] of [
+    ['attributes', '屬性（逗號分隔）'],
+    ['preference', '喜好順序'],
+    ['leftRight', '左右相鄰 ID（逗號分隔）'],
+    ['frontBack', '前後相鄰 ID（逗號分隔）'],
+  ]) {
+    const l = document.createElement('label');
+    l.textContent = label;
+    const input = document.createElement('input');
+    input.type = key === 'preference' ? 'number' : 'text';
+    input.value = Array.isArray(slot[key])
+      ? slot[key].join(', ')
+      : (slot[key] ?? '');
+    if (key === 'preference') input.min = '0';
+    l.append(input);
+    panel.append(l);
+    inputs[key] = input;
+  }
+  const save = document.createElement('button');
+  save.textContent = '儲存車位';
+  save.onclick = guard(() => {
+    const draft = structuredClone(config),
+      target = draft.floors
+        .find((f) => f.id === active)
+        .slots.find((s) => s.id === slot.id);
+    for (const [key, input] of Object.entries(inputs))
+      target[key] =
+        key === 'preference'
+          ? Number(input.value)
+          : input.value
+              .split(',')
+              .map((v) => v.trim())
+              .filter(Boolean);
+    validate(draft, demand);
+    config = draft;
+    invalidate();
+    sync();
+    render();
+    status('已儲存車位，抽籤結果已清除。');
+  });
+  panel.append(save);
+}
+$('apply').onclick = guard(apply);
+for (const [id, target] of [
+  ['configFile', 'config'],
+  ['demandFile', 'demand'],
+])
+  $(id).onchange = guard(async (e) => {
+    const f = e.target.files[0];
+    if (f) $(target).value = await f.text();
+    status('檔案已讀取，請按套用設定。');
+  });
+$('svgFile').onchange = guard(async (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const svg = sanitize(await f.text());
+  const ids = [...svg.querySelectorAll('[data-slot-id], [id]')].map(
+    (e) => e.getAttribute('data-slot-id') || e.id,
+  );
+  const missing = config.floors
+    .find((f) => f.id === active)
+    .slots.filter((s) => !ids.includes(s.id));
+  if (missing.length)
+    throw Error(`SVG 缺少車位: ${missing.map((s) => s.id).join(', ')}`);
+  maps.set(active, svg);
+  render();
+  status('已載入安全清理後的 SVG。');
+});
+$('showLinks').onchange = render;
+$('showResults').onchange = render;
+$('draw').onclick = guard(() => {
+  apply();
+  results = draw(config, demand, { tieBreak: $('tie').value });
+  snapshots = {
+    schemaVersion: 1,
+    createdAt: new Date().toISOString(),
+    config: structuredClone(config),
+    demand: structuredClone(demand),
+    rules: { tieBreak: $('tie').value },
+    results,
+  };
+  if (active !== null) render();
+  status(
+    `抽籤完成：${results.filter((r) => r.slot !== null).length} 筆分配，${results.filter((r) => r.slot === null).length} 筆未分配。`,
+  );
+});
+$('exportConfig').onclick = guard(() => {
+  apply();
+  download('parking.json', config);
+});
+$('exportDemand').onclick = guard(() => {
+  apply();
+  download('demand.json', demand);
+});
+$('exportResult').onclick = guard(() => {
+  if (!snapshots) throw Error('請先執行抽籤');
+  download('lottery-result.json', snapshots);
+});
+async function demo() {
+  const [c, d] = await Promise.all([
+    fetch('./examples/parking.json').then((r) => r.json()),
+    fetch('./examples/demand.json').then((r) => r.json()),
+  ]);
+  config = c;
+  demand = d;
+  active = null;
+  maps.clear();
+  sync();
+  apply();
+}
+$('demo').onclick = guard(demo);
+guard(demo)();

@@ -2,15 +2,9 @@
   "schemaVersion": 1,
   "vehicleTypes": {
     "普通": [],
-    "充電": [
-      "充電"
-    ],
-    "無障礙": [
-      "無障礙"
-    ],
-    "重機": [
-      "重機"
-    ]
+    "充電": ["充電"],
+    "無障礙": ["無障礙"],
+    "重機": ["重機"]
   },
   "floors": [
     {
@@ -19,203 +13,115 @@
       "slots": [
         {
           "id": "B1-01",
-          "attributes": [
-            "充電"
-          ],
+          "attributes": ["充電"],
           "preference": 0,
-          "leftRight": [
-            "B1-02"
-          ],
-          "frontBack": [
-            "B1-09"
-          ]
+          "leftRight": ["B1-02"],
+          "frontBack": ["B1-09"]
         },
         {
           "id": "B1-02",
-          "attributes": [
-            "充電"
-          ],
+          "attributes": ["充電"],
           "preference": 0,
-          "leftRight": [
-            "B1-01",
-            "B1-03"
-          ],
-          "frontBack": [
-            "B1-10"
-          ]
+          "leftRight": ["B1-01", "B1-03"],
+          "frontBack": ["B1-10"]
         },
         {
           "id": "B1-03",
-          "attributes": [
-            "無障礙"
-          ],
+          "attributes": ["無障礙"],
           "preference": 0,
-          "leftRight": [
-            "B1-02",
-            "B1-04"
-          ],
-          "frontBack": [
-            "B1-11"
-          ]
+          "leftRight": ["B1-02", "B1-04"],
+          "frontBack": ["B1-11"]
         },
         {
           "id": "B1-04",
-          "attributes": [
-            "重機"
-          ],
+          "attributes": ["重機"],
           "preference": 0,
-          "leftRight": [
-            "B1-03",
-            "B1-05"
-          ],
-          "frontBack": [
-            "B1-12"
-          ]
+          "leftRight": ["B1-03", "B1-05"],
+          "frontBack": ["B1-12"]
         },
         {
           "id": "B1-05",
-          "attributes": [
-            "重機"
-          ],
+          "attributes": ["重機"],
           "preference": 1,
-          "leftRight": [
-            "B1-04",
-            "B1-06"
-          ],
-          "frontBack": [
-            "B1-13"
-          ]
+          "leftRight": ["B1-04", "B1-06"],
+          "frontBack": ["B1-13"]
         },
         {
           "id": "B1-06",
-          "attributes": [
-            "重機"
-          ],
+          "attributes": ["重機"],
           "preference": 1,
-          "leftRight": [
-            "B1-05",
-            "B1-07"
-          ],
-          "frontBack": [
-            "B1-14"
-          ]
+          "leftRight": ["B1-05", "B1-07"],
+          "frontBack": ["B1-14"]
         },
         {
           "id": "B1-07",
           "attributes": [],
           "preference": 1,
-          "leftRight": [
-            "B1-06",
-            "B1-08"
-          ],
-          "frontBack": [
-            "B1-15"
-          ]
+          "leftRight": ["B1-06", "B1-08"],
+          "frontBack": ["B1-15"]
         },
         {
           "id": "B1-08",
           "attributes": [],
           "preference": 1,
-          "leftRight": [
-            "B1-07"
-          ],
-          "frontBack": [
-            "B1-16"
-          ]
+          "leftRight": ["B1-07"],
+          "frontBack": ["B1-16"]
         },
         {
           "id": "B1-09",
           "attributes": [],
           "preference": 2,
-          "leftRight": [
-            "B1-10"
-          ],
-          "frontBack": [
-            "B1-01"
-          ]
+          "leftRight": ["B1-10"],
+          "frontBack": ["B1-01"]
         },
         {
           "id": "B1-10",
           "attributes": [],
           "preference": 2,
-          "leftRight": [
-            "B1-09",
-            "B1-11"
-          ],
-          "frontBack": [
-            "B1-02"
-          ]
+          "leftRight": ["B1-09", "B1-11"],
+          "frontBack": ["B1-02"]
         },
         {
           "id": "B1-11",
           "attributes": [],
           "preference": 2,
-          "leftRight": [
-            "B1-10",
-            "B1-12"
-          ],
-          "frontBack": [
-            "B1-03"
-          ]
+          "leftRight": ["B1-10", "B1-12"],
+          "frontBack": ["B1-03"]
         },
         {
           "id": "B1-12",
           "attributes": [],
           "preference": 2,
-          "leftRight": [
-            "B1-11",
-            "B1-13"
-          ],
-          "frontBack": [
-            "B1-04"
-          ]
+          "leftRight": ["B1-11", "B1-13"],
+          "frontBack": ["B1-04"]
         },
         {
           "id": "B1-13",
           "attributes": [],
           "preference": 3,
-          "leftRight": [
-            "B1-12",
-            "B1-14"
-          ],
-          "frontBack": [
-            "B1-05"
-          ]
+          "leftRight": ["B1-12", "B1-14"],
+          "frontBack": ["B1-05"]
         },
         {
           "id": "B1-14",
           "attributes": [],
           "preference": 3,
-          "leftRight": [
-            "B1-13",
-            "B1-15"
-          ],
-          "frontBack": [
-            "B1-06"
-          ]
+          "leftRight": ["B1-13", "B1-15"],
+          "frontBack": ["B1-06"]
         },
         {
           "id": "B1-15",
           "attributes": [],
           "preference": 3,
-          "leftRight": [
-            "B1-14",
-            "B1-16"
-          ],
-          "frontBack": [
-            "B1-07"
-          ]
+          "leftRight": ["B1-14", "B1-16"],
+          "frontBack": ["B1-07"]
         },
         {
           "id": "B1-16",
           "attributes": [],
           "preference": 3,
-          "leftRight": [
-            "B1-15"
-          ],
-          "frontBack": [
-            "B1-08"
-          ]
+          "leftRight": ["B1-15"],
+          "frontBack": ["B1-08"]
         }
       ]
     },
@@ -225,203 +131,115 @@
       "slots": [
         {
           "id": "B2-01",
-          "attributes": [
-            "充電"
-          ],
+          "attributes": ["充電"],
           "preference": 0,
-          "leftRight": [
-            "B2-02"
-          ],
-          "frontBack": [
-            "B2-09"
-          ]
+          "leftRight": ["B2-02"],
+          "frontBack": ["B2-09"]
         },
         {
           "id": "B2-02",
-          "attributes": [
-            "充電"
-          ],
+          "attributes": ["充電"],
           "preference": 0,
-          "leftRight": [
-            "B2-01",
-            "B2-03"
-          ],
-          "frontBack": [
-            "B2-10"
-          ]
+          "leftRight": ["B2-01", "B2-03"],
+          "frontBack": ["B2-10"]
         },
         {
           "id": "B2-03",
-          "attributes": [
-            "無障礙"
-          ],
+          "attributes": ["無障礙"],
           "preference": 0,
-          "leftRight": [
-            "B2-02",
-            "B2-04"
-          ],
-          "frontBack": [
-            "B2-11"
-          ]
+          "leftRight": ["B2-02", "B2-04"],
+          "frontBack": ["B2-11"]
         },
         {
           "id": "B2-04",
-          "attributes": [
-            "重機"
-          ],
+          "attributes": ["重機"],
           "preference": 0,
-          "leftRight": [
-            "B2-03",
-            "B2-05"
-          ],
-          "frontBack": [
-            "B2-12"
-          ]
+          "leftRight": ["B2-03", "B2-05"],
+          "frontBack": ["B2-12"]
         },
         {
           "id": "B2-05",
-          "attributes": [
-            "重機"
-          ],
+          "attributes": ["重機"],
           "preference": 1,
-          "leftRight": [
-            "B2-04",
-            "B2-06"
-          ],
-          "frontBack": [
-            "B2-13"
-          ]
+          "leftRight": ["B2-04", "B2-06"],
+          "frontBack": ["B2-13"]
         },
         {
           "id": "B2-06",
-          "attributes": [
-            "重機"
-          ],
+          "attributes": ["重機"],
           "preference": 1,
-          "leftRight": [
-            "B2-05",
-            "B2-07"
-          ],
-          "frontBack": [
-            "B2-14"
-          ]
+          "leftRight": ["B2-05", "B2-07"],
+          "frontBack": ["B2-14"]
         },
         {
           "id": "B2-07",
           "attributes": [],
           "preference": 1,
-          "leftRight": [
-            "B2-06",
-            "B2-08"
-          ],
-          "frontBack": [
-            "B2-15"
-          ]
+          "leftRight": ["B2-06", "B2-08"],
+          "frontBack": ["B2-15"]
         },
         {
           "id": "B2-08",
           "attributes": [],
           "preference": 1,
-          "leftRight": [
-            "B2-07"
-          ],
-          "frontBack": [
-            "B2-16"
-          ]
+          "leftRight": ["B2-07"],
+          "frontBack": ["B2-16"]
         },
         {
           "id": "B2-09",
           "attributes": [],
           "preference": 2,
-          "leftRight": [
-            "B2-10"
-          ],
-          "frontBack": [
-            "B2-01"
-          ]
+          "leftRight": ["B2-10"],
+          "frontBack": ["B2-01"]
         },
         {
           "id": "B2-10",
           "attributes": [],
           "preference": 2,
-          "leftRight": [
-            "B2-09",
-            "B2-11"
-          ],
-          "frontBack": [
-            "B2-02"
-          ]
+          "leftRight": ["B2-09", "B2-11"],
+          "frontBack": ["B2-02"]
         },
         {
           "id": "B2-11",
           "attributes": [],
           "preference": 2,
-          "leftRight": [
-            "B2-10",
-            "B2-12"
-          ],
-          "frontBack": [
-            "B2-03"
-          ]
+          "leftRight": ["B2-10", "B2-12"],
+          "frontBack": ["B2-03"]
         },
         {
           "id": "B2-12",
           "attributes": [],
           "preference": 2,
-          "leftRight": [
-            "B2-11",
-            "B2-13"
-          ],
-          "frontBack": [
-            "B2-04"
-          ]
+          "leftRight": ["B2-11", "B2-13"],
+          "frontBack": ["B2-04"]
         },
         {
           "id": "B2-13",
           "attributes": [],
           "preference": 3,
-          "leftRight": [
-            "B2-12",
-            "B2-14"
-          ],
-          "frontBack": [
-            "B2-05"
-          ]
+          "leftRight": ["B2-12", "B2-14"],
+          "frontBack": ["B2-05"]
         },
         {
           "id": "B2-14",
           "attributes": [],
           "preference": 3,
-          "leftRight": [
-            "B2-13",
-            "B2-15"
-          ],
-          "frontBack": [
-            "B2-06"
-          ]
+          "leftRight": ["B2-13", "B2-15"],
+          "frontBack": ["B2-06"]
         },
         {
           "id": "B2-15",
           "attributes": [],
           "preference": 3,
-          "leftRight": [
-            "B2-14",
-            "B2-16"
-          ],
-          "frontBack": [
-            "B2-07"
-          ]
+          "leftRight": ["B2-14", "B2-16"],
+          "frontBack": ["B2-07"]
         },
         {
           "id": "B2-16",
           "attributes": [],
           "preference": 3,
-          "leftRight": [
-            "B2-15"
-          ],
-          "frontBack": [
-            "B2-08"
-          ]
+          "leftRight": ["B2-15"],
+          "frontBack": ["B2-08"]
         }
       ]
     }

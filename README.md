@@ -36,3 +36,17 @@ SVG 每個車位用 `<g data-slot-id="B1-01">…</g>` 或元素 `id` 對應車�
 ## License
 
 Licensed under the GNU General Public License version 3 only (`GPL-3.0-only`). See [LICENSE](LICENSE).
+
+## 開發檢查
+
+先執行 `npm ci` 安裝鎖定版本的開發工具，再安裝 pre-commit 並啟用 Git hook：
+
+```sh
+python3 -m pip install pre-commit
+pre-commit install
+pre-commit run --all-files
+```
+
+每次 commit 會使用本專案的 Prettier 自動格式化文字檔，並以 ESLint 檢查 JavaScript。若格式被修改，請檢閱、重新 stage 後再 commit。新增的設定檔必須先加入 Git，才會被 `--all-files` 納入。
+
+也可直接執行 `npm run lint`、`npm run format:check` 或 `npm run format`。CI 使用相同工具檢查全專案，再執行測試與建置。格式規範為兩空格縮排、JavaScript 單引號與尾逗號；LICENSE 與自動產生的 lockfile 不做格式化。
