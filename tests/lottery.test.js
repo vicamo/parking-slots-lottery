@@ -173,3 +173,55 @@ test('拒絕車種屬性的重複名稱、無效名稱與 emoji', () => {
     assert.throws(() => validate(c, { floors: [] }), /屬性/);
   }
 });
+
+test('普通先分配無屬性車位，即使特殊車位喜好順序更佳', () => {
+  const c = structuredClone(config);
+  c.floors[0].slots[0].preference = 10;
+  c.floors[0].slots[1].preference = 0;
+  const d = {
+    floors: [
+      {
+        id: 'B1',
+        users: [
+          { id: 'u', requests: [{ plate: 'ABC-001' }, { plate: 'ABC-002' }] },
+        ],
+      },
+    ],
+  };
+  assert.deepEqual(
+    draw(c, d, { pick: () => 0 }).map((r) => r.slot),
+    ['a', 'b'],
+  );
+});
+
+test('特殊需求先最少屬性、再喜好順序，並列才按抽籤規則選擇', () => {
+  const c = structuredClone(config);
+  c.floors[0].slots = [
+    { id: 'combo', attributes: ['充電', '無障礙'], preference: 0 },
+    { id: 'far', attributes: ['充電'], preference: 9 },
+    { id: 'near-a', attributes: ['充電'], preference: 3 },
+    { id: 'near-b', attributes: ['充電'], preference: 3 },
+    { id: 'wrong', attributes: [], preference: 0 },
+  ];
+  const d = {
+    floors: [
+      {
+        id: 'B1',
+        users: [
+          {
+            id: 'u',
+            requests: Array.from({ length: 5 }, (_, i) => ({
+              plate: `ABC-00${i}`,
+              type: '充電',
+            })),
+          },
+        ],
+      },
+    ],
+  };
+  assert.deepEqual(
+    draw(c, d, { tieBreak: 'id' }).map((r) => r.slot),
+    ['near-a', 'near-b', 'far', 'combo', null],
+  );
+  assert.equal(draw(c, d, { pick: (n) => n - 1 })[0].slot, 'near-b');
+});

@@ -129,11 +129,18 @@ export function draw(
           attrs.every((a) => s.attributes.includes(a.name)),
         );
         candidates.sort(
-          (a, b) => a.preference - b.preference || a.id.localeCompare(b.id),
+          (a, b) =>
+            a.attributes.length - b.attributes.length ||
+            a.preference - b.preference ||
+            a.id.localeCompare(b.id),
         );
         if (candidates.length) {
-          const best = candidates[0].preference;
-          candidates = candidates.filter((s) => s.preference === best);
+          const best = candidates[0];
+          candidates = candidates.filter(
+            (s) =>
+              s.attributes.length === best.attributes.length &&
+              s.preference === best.preference,
+          );
         }
         const slot = candidates.length
           ? candidates[tieBreak === 'random' ? pick(candidates.length) : 0]
