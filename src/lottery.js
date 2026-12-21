@@ -13,10 +13,17 @@ export function validate(config, demand) {
   for (const attrs of Object.values(config.vehicleTypes || {}))
     if (
       !Array.isArray(attrs) ||
-      attrs.some((a) => typeof a !== 'string') ||
-      !unique(attrs)
+      attrs.some(
+        (a) =>
+          !a ||
+          typeof a !== 'object' ||
+          typeof a.name !== 'string' ||
+          !a.name.trim() ||
+          (a.emoji !== undefined && typeof a.emoji !== 'string'),
+      ) ||
+      !unique(attrs.map((a) => a.name))
     )
-      errors.push('車種屬性必須為不重複字串陣列');
+      errors.push('車種屬性必須為名稱不重複的 {name, emoji?} 陣列');
   for (const floor of config.floors) {
     if (typeof floor.id !== 'string' || !floor.id || ids.has(floor.id))
       errors.push('樓層 ID 必須為非空且不重複的字串');
@@ -32,10 +39,10 @@ export function validate(config, demand) {
         errors.push(`${s.id}: 喜好順序必須為非負整數`);
       if (
         !Array.isArray(s.attributes) ||
-        s.attributes.some((a) => typeof a !== 'string') ||
+        s.attributes.some((a) => typeof a !== 'string' || !a.trim()) ||
         !unique(s.attributes)
       )
-        errors.push(`${s.id}: 屬性必須為不重複字串陣列`);
+        errors.push(`${s.id}: 屬性必須為不重複名稱字串陣列`);
     }
     for (const s of floor.slots)
       for (const key of ['leftRight', 'frontBack']) {
@@ -119,7 +126,7 @@ export function draw(
           },
           attrs = config.vehicleTypes[request.type];
         let candidates = [...available.values()].filter((s) =>
-          attrs.every((a) => s.attributes.includes(a)),
+          attrs.every((a) => s.attributes.includes(a.name)),
         );
         candidates.sort(
           (a, b) => a.preference - b.preference || a.id.localeCompare(b.id),

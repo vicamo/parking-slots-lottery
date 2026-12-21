@@ -19,9 +19,11 @@ npm run build
 
 完整範例在 examples/parking.json 與 examples/demand.json。初次開啟自動載入虛構範例與對應的 `examples/B1.svg`、`examples/B2.svg`。每層採「王」字形車道，共六區、66 位：上下 A／F 區各 13 個單排面壁車位，中間 B／C／D／E 區各兩排、每排 5 位。範例含充電、無障礙、重機車位及不同喜好順序，每層有 36 戶、共 72 筆需求，可觀察多輪抽籤與未分配結果。
 
-車位設定：`vehicleTypes` 將車種名稱對應必要屬性陣列，必須包含 `普通: []`。`floors` 包含不同字串 `id`、選填 `name` 及非空 `slots`。車位有字串 `id`、字串陣列 `attributes`、非負整數 `preference`，以及選填陣列 `leftRight`、`frontBack`（各最多兩個同樓層車位 ID，不要求雙向宣告）。車位 ID 在樓層內唯一，跨樓層可重用；喜好順序從 0 開始，允許並列或跳號。
+車位設定：`vehicleTypes` 將車種名稱對應必要屬性物件陣列（例如 `"充電": [{"name": "充電", "emoji": "⚡"}]`，`emoji` 可省略），必須包含 `普通: []`。`floors` 包含不同字串 `id`、選填 `name` 及非空 `slots`。車位有字串 `id`、字串陣列 `attributes`（例如 `["充電"]`）、非負整數 `preference`，以及選填陣列 `leftRight`、`frontBack`（各最多兩個同樓層車位 ID，不要求雙向宣告）。車位 ID 在樓層內唯一，跨樓層可重用；喜好順序從 0 開始，允許並列或跳號。
 
 需求設定：`floors: [{id, users: [{id, requests: [{plate, type}]}]}]`。`type` 可省略，預設為「普通」；明確指定的車種必須存在於 `vehicleTypes`，空字串或 `null` 無效。使用人 ID 在各樓層內唯一；需求陣列順序代表第一、第二等需求。無需求的樓層可省略。
+
+平面圖的屬性有 emoji 時顯示 emoji，否則顯示名稱；無屬性時不顯示文字。車位編輯器以複選下拉選單選擇屬性，選項來自所有樓層的車位屬性與車種必要屬性。emoji 統一定義於 `vehicleTypes` 的必要屬性物件，車位僅保存屬性名稱；依 `name` 匹配，不受 emoji 影響。
 
 SVG 每個車位用 `<g data-slot-id="B1-01">…</g>` 或元素 `id` 對應車位，應提供 viewBox。每樓層分別載入；必須涵蓋該樓層全部車位。匯入會以白名單移除腳本、樣式、外部參照等內容，複雜 SVG 可能需要先簡化。未載入 SVG 時自動產生網格圖。金色線為左右關係，藍色線為前後關係。
 

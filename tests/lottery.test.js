@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { draw, validate } from '../src/lottery.js';
 const config = {
-  vehicleTypes: { 普通: [], 充電: ['充電'] },
+  vehicleTypes: { 普通: [], 充電: [{ name: '充電', emoji: '⚡' }] },
   floors: [
     {
       id: 'B1',
@@ -59,7 +59,7 @@ test('前輪落選仍參與後輪', () => {
     ],
   };
   const c = structuredClone(config);
-  c.vehicleTypes.特殊 = ['不存在'];
+  c.vehicleTypes.特殊 = [{ name: '不存在' }];
   const r = draw(c, d, { pick: () => 0 });
   assert.deepEqual(
     r.map((x) => x.slot),
@@ -68,7 +68,7 @@ test('前輪落選仍參與後輪', () => {
 });
 test('屬性必須完全涵蓋，空需求屬性允許特殊位', () => {
   const c = structuredClone(config);
-  c.vehicleTypes.雙重 = ['充電', '無障礙'];
+  c.vehicleTypes.雙重 = [{ name: '充電' }, { name: '無障礙' }];
   const d = {
     floors: [
       {
@@ -141,5 +141,35 @@ test('預設車種仍須設定，明確的無效車種不會套用預設', () =>
   for (const type of ['', null, '不存在']) {
     demand.floors[0].users[0].requests[0].type = type;
     assert.throws(() => validate(config, demand), /車牌或車種無效/);
+  }
+});
+
+test('屬性依名稱匹配，emoji 可省略且不影響資格', () => {
+  const c = structuredClone(config);
+  const d = {
+    floors: [
+      {
+        id: 'B1',
+        users: [{ id: 'u', requests: [{ plate: 'x', type: '充電' }] }],
+      },
+    ],
+  };
+  for (const attribute of [{ name: '充電' }, { name: '充電', emoji: '🔋' }]) {
+    c.vehicleTypes.充電 = [attribute];
+    assert.equal(draw(c, d, { pick: () => 0 })[0].slot, 'b');
+  }
+});
+
+test('拒絕車種屬性的重複名稱、無效名稱與 emoji', () => {
+  for (const attributes of [
+    ['充電'],
+    [{ name: '' }],
+    [{ name: '充電', emoji: 1 }],
+    [{ name: '充電' }, { name: '充電', emoji: '⚡' }],
+    [null],
+  ]) {
+    const c = structuredClone(config);
+    c.vehicleTypes.充電 = attributes;
+    assert.throws(() => validate(c, { floors: [] }), /屬性/);
   }
 });

@@ -176,6 +176,7 @@ function render() {
   }
   $('map').replaceChildren(svg);
   const centers = new Map();
+  const geometry = new Map();
   const matches = [...svg.querySelectorAll('[data-slot-id], [id]')];
   for (const slot of floor.slots) {
     const el = matches.find(
@@ -198,6 +199,7 @@ function render() {
       box.y + box.height / 2,
     ).matrixTransform(root.inverse().multiply(m));
     centers.set(slot.id, p);
+    geometry.set(slot.id, { box, matrix: root.inverse().multiply(m) });
   }
   const layer = svgNode('g', { 'pointer-events': 'none' });
   svg.append(layer);
@@ -228,44 +230,67 @@ function render() {
       svgNode(
         'text',
         {
-          x: p.x,
-          y: p.y - 12,
+          x: geometry.get(s.id).box.x + geometry.get(s.id).box.width / 2,
+          y: geometry.get(s.id).box.y + 30,
+          transform: geometry.get(s.id).matrix.toString(),
           'text-anchor': 'middle',
           'font-size': 10,
           fill: '#365f48',
         },
         `喜好 ${s.preference}`,
       ),
-      svgNode(
-        'text',
-        {
-          x: p.x,
-          y: p.y + 1,
-          'text-anchor': 'middle',
-          'font-size': 10,
-          fill: '#365f48',
-        },
-        s.attributes.join(' / ') || '一般',
-      ),
     );
     const r = results.find((r) => r.floor === active && r.slot === s.id);
-    if (r && $('showResults').checked) {
-      layer.append(
+    const showResult = r && $('showResults').checked;
+    if (s.attributes.length) {
+      const { box, matrix } = geometry.get(s.id);
+      const attributes = svgNode('g', { transform: matrix.toString() });
+      const rows = Math.ceil(s.attributes.length / 2);
+      const rowHeight = Math.min(
+        22,
+        Math.max(3, (box.height - (showResult ? 62 : 34)) / rows),
+      );
+      s.attributes.forEach((name, index) => {
+        const attribute = Object.values(config.vehicleTypes)
+          .flat()
+          .find((a) => a.name === name) || { name };
+        const row = Math.floor(index / 2);
+        const columns = Math.min(2, s.attributes.length - row * 2);
+        const columnWidth = box.width / columns;
+        const text = svgNode(
+          'text',
+          {
+            x: box.x + columnWidth * ((index % 2) + 0.5),
+            y: box.y + box.height - 6 - row * rowHeight,
+            'text-anchor': 'middle',
+            'font-size': Math.min(attribute.emoji ? 18 : 10, rowHeight - 2),
+            fill: '#365f48',
+          },
+          attribute.emoji || attribute.name,
+        );
+        attributes.append(text);
+      });
+      layer.append(attributes);
+    }
+    if (showResult) {
+      const { box, matrix } = geometry.get(s.id);
+      const resultLayer = svgNode('g', { transform: matrix.toString() });
+      resultLayer.append(
         svgNode('rect', {
-          x: p.x - 42,
-          y: p.y + 5,
-          width: 84,
-          height: 32,
+          x: box.x + 2,
+          y: box.y + 34,
+          width: Math.max(1, box.width - 4),
+          height: 22,
           fill: '#163e36',
-          rx: 4,
+          rx: 3,
         }),
         svgNode(
           'text',
           {
-            x: p.x,
-            y: p.y + 18,
+            x: box.x + box.width / 2,
+            y: box.y + 43,
             'text-anchor': 'middle',
-            'font-size': 10,
+            'font-size': 8,
             fill: 'white',
           },
           r.user,
@@ -273,17 +298,19 @@ function render() {
         svgNode(
           'text',
           {
-            x: p.x,
-            y: p.y + 30,
+            x: box.x + box.width / 2,
+            y: box.y + 53,
             'text-anchor': 'middle',
-            'font-size': 9,
+            'font-size': 8,
             fill: 'white',
           },
           r.plate,
         ),
       );
+      layer.append(resultLayer);
     }
   }
+
   const rows = results.filter((r) => r.floor === active);
   $('results').replaceChildren();
   if (!rows.length) {
@@ -318,9 +345,41 @@ function edit(slot) {
   const heading = document.createElement('h2');
   heading.textContent = slot.id;
   panel.append(heading);
+  const attributes = new Map();
+  for (const attrs of Object.values(config.vehicleTypes))
+    for (const attr of attrs) attributes.set(attr.name, attr);
+  for (const floor of config.floors)
+    for (const space of floor.slots)
+      for (const name of space.attributes)
+        if (!attributes.has(name)) attributes.set(name, { name });
+  const dropdown = document.createElement('details');
+  dropdown.className = 'attribute-select';
+  const summary = document.createElement('summary');
+  const choices = [];
+  const updateSummary = () => {
+    const selected = choices.filter(({ input }) => input.checked);
+    summary.textContent = `車位屬性：${selected.map(({ attr }) => (attr.emoji ? `${attr.emoji} ${attr.name}` : attr.name)).join('、') || '無'}`;
+  };
+  dropdown.append(summary);
+  for (const attr of attributes.values()) {
+    const label = document.createElement('label');
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.checked = slot.attributes.includes(attr.name);
+    input.onchange = updateSummary;
+    label.append(
+      input,
+      document.createTextNode(
+        attr.emoji ? ` ${attr.emoji} ${attr.name}` : ` ${attr.name}`,
+      ),
+    );
+    dropdown.append(label);
+    choices.push({ input, attr });
+  }
+  updateSummary();
+  panel.append(dropdown);
   const inputs = {};
   for (const [key, label] of [
-    ['attributes', '屬性（逗號分隔）'],
     ['preference', '喜好順序'],
     ['leftRight', '左右相鄰 ID（逗號分隔）'],
     ['frontBack', '前後相鄰 ID（逗號分隔）'],
@@ -352,6 +411,9 @@ function edit(slot) {
               .split(',')
               .map((v) => v.trim())
               .filter(Boolean);
+    target.attributes = choices
+      .filter(({ input }) => input.checked)
+      .map(({ attr }) => attr.name);
     validate(draft, demand);
     config = draft;
     invalidate();
