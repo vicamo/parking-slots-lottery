@@ -2,18 +2,11 @@
 
 純本機 JavaScript、無第三方執行期依賴的靜態網站。資料不會傳到伺服器。設定頁編輯 JSON，各樓層有獨立頁籤；可載入 SVG、點選車位編輯，以及切換相鄰關係與結果圖層。
 
-## 執行
+## 使用方式
 
-需要 Node.js 22（測試、建置）與 Python 3（開發伺服器）。
+開啟[停車位抽籤網頁](https://vicamo.github.io/parking-slots-lottery/)，在設定頁載入或編輯車位設定與使用需求，套用後切換至各樓層頁籤載入 SVG。確認設定後執行抽籤，檢視結果並匯出備份。
 
-```sh
-npm run dev
-# 開啟 http://localhost:5173
-npm test
-npm run build
-```
-
-部署 dist/ 即可。GitHub Settings → Pages → Source 選 GitHub Actions；main 通過測試後自動部署。所有路徑皆為相對路徑，支援 repository Pages 子路徑。
+本機啟動、測試、程式風格與發布流程請參閱 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 資料格式
 
@@ -36,25 +29,3 @@ SVG 每個車位用 `<g data-slot-id="B1-01">…</g>` 或元素 `id` 對應車�
 ## License
 
 Licensed under the GNU General Public License version 3 only (`GPL-3.0-only`). See [LICENSE](LICENSE).
-
-## 開發檢查
-
-先執行 `npm ci` 安裝鎖定版本的開發工具，再安裝 pre-commit 並啟用 Git hook：
-
-```sh
-python3 -m pip install pre-commit
-pre-commit install
-pre-commit run --all-files
-```
-
-每次 commit 會使用本專案的 Prettier 自動格式化文字檔，並以 ESLint 檢查 JavaScript。若格式被修改，請檢閱、重新 stage 後再 commit。新增的設定檔必須先加入 Git，才會被 `--all-files` 納入。
-
-也可直接執行 `npm run lint`、`npm run format:check` 或 `npm run format`。CI 使用相同工具檢查全專案，再執行測試與建置。格式規範為兩空格縮排、JavaScript 單引號與尾逗號；LICENSE 與自動產生的 lockfile 不做格式化。
-
-## 自動版本發布
-
-Release Please 在 `main` 更新或手動執行 workflow 時，依 Conventional Commits 建立及更新 release PR。合併 release PR 後會建立版本 tag 與 GitHub Release；Node 策略會同步更新 `package.json`、`package-lock.json`、`CHANGELOG.md` 與版本 manifest。不會發布到 npm，Pages 維持原有部署流程。
-
-目前以 `0.1.0` 為版本基準。後續提交使用 `feat: ...`（功能）、`fix: ...`（修正），破壞性變更使用 `feat!: ...` 或 `BREAKING CHANGE:` footer；`chore:` 與純格式調整通常不會單獨觸發版本 PR。Squash merge 時也需保留符合格式的 PR 標題或最終 commit 訊息。
-
-GitHub Settings → Actions → General 必須允許 GitHub Actions 建立及核准 pull requests。預設使用 `GITHUB_TOKEN`；它建立的 release PR 不會自動觸發其他 Actions workflow。若需要 release PR 自動執行現有 CI，可設定 `RELEASE_PLEASE_TOKEN` secret，使用具備此 repo Contents、Issues、Pull requests 讀寫權限的 token。未設定時可由管理者在 Actions 的 Check and deploy Pages 選擇 release PR 分支手動執行 CI；發布 workflow 也支援 `workflow_dispatch`。此限制與 token 設定見 [Release Please 官方說明](https://github.com/googleapis/release-please-action#other-actions-on-release-please-prs)。
