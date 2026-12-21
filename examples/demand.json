@@ -1,0 +1,278 @@
+{
+  "floors": [
+    {
+      "id": "B1",
+      "users": [
+        {
+          "id": "住戶1",
+          "requests": [
+            {
+              "plate": "B1-1",
+              "type": "普通"
+            },
+            {
+              "plate": "B1-SECOND-0",
+              "type": "普通"
+            }
+          ]
+        },
+        {
+          "id": "住戶2",
+          "requests": [
+            {
+              "plate": "B1-2",
+              "type": "充電"
+            }
+          ]
+        },
+        {
+          "id": "住戶3",
+          "requests": [
+            {
+              "plate": "B1-3",
+              "type": "無障礙"
+            },
+            {
+              "plate": "B1-SECOND-2",
+              "type": "普通"
+            }
+          ]
+        },
+        {
+          "id": "住戶4",
+          "requests": [
+            {
+              "plate": "B1-4",
+              "type": "重機"
+            }
+          ]
+        },
+        {
+          "id": "住戶5",
+          "requests": [
+            {
+              "plate": "B1-5",
+              "type": "普通"
+            },
+            {
+              "plate": "B1-SECOND-4",
+              "type": "普通"
+            }
+          ]
+        },
+        {
+          "id": "住戶6",
+          "requests": [
+            {
+              "plate": "B1-6",
+              "type": "充電"
+            }
+          ]
+        },
+        {
+          "id": "住戶7",
+          "requests": [
+            {
+              "plate": "B1-7",
+              "type": "無障礙"
+            },
+            {
+              "plate": "B1-SECOND-6",
+              "type": "普通"
+            }
+          ]
+        },
+        {
+          "id": "住戶8",
+          "requests": [
+            {
+              "plate": "B1-8",
+              "type": "重機"
+            }
+          ]
+        },
+        {
+          "id": "住戶9",
+          "requests": [
+            {
+              "plate": "B1-9",
+              "type": "普通"
+            },
+            {
+              "plate": "B1-SECOND-8",
+              "type": "普通"
+            }
+          ]
+        },
+        {
+          "id": "住戶10",
+          "requests": [
+            {
+              "plate": "B1-10",
+              "type": "充電"
+            }
+          ]
+        },
+        {
+          "id": "住戶11",
+          "requests": [
+            {
+              "plate": "B1-11",
+              "type": "無障礙"
+            },
+            {
+              "plate": "B1-SECOND-10",
+              "type": "普通"
+            }
+          ]
+        },
+        {
+          "id": "住戶12",
+          "requests": [
+            {
+              "plate": "B1-12",
+              "type": "重機"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "users": [
+        {
+          "id": "住戶1",
+          "requests": [
+            {
+              "plate": "B2-1",
+              "type": "普通"
+            },
+            {
+              "plate": "B2-SECOND-0",
+              "type": "普通"
+            }
+          ]
+        },
+        {
+          "id": "住戶2",
+          "requests": [
+            {
+              "plate": "B2-2",
+              "type": "充電"
+            }
+          ]
+        },
+        {
+          "id": "住戶3",
+          "requests": [
+            {
+              "plate": "B2-3",
+              "type": "無障礙"
+            },
+            {
+              "plate": "B2-SECOND-2",
+              "type": "普通"
+            }
+          ]
+        },
+        {
+          "id": "住戶4",
+          "requests": [
+            {
+              "plate": "B2-4",
+              "type": "重機"
+            }
+          ]
+        },
+        {
+          "id": "住戶5",
+          "requests": [
+            {
+              "plate": "B2-5",
+              "type": "普通"
+            },
+            {
+              "plate": "B2-SECOND-4",
+              "type": "普通"
+            }
+          ]
+        },
+        {
+          "id": "住戶6",
+          "requests": [
+            {
+              "plate": "B2-6",
+              "type": "充電"
+            }
+          ]
+        },
+        {
+          "id": "住戶7",
+          "requests": [
+            {
+              "plate": "B2-7",
+              "type": "無障礙"
+            },
+            {
+              "plate": "B2-SECOND-6",
+              "type": "普通"
+            }
+          ]
+        },
+        {
+          "id": "住戶8",
+          "requests": [
+            {
+              "plate": "B2-8",
+              "type": "重機"
+            }
+          ]
+        },
+        {
+          "id": "住戶9",
+          "requests": [
+            {
+              "plate": "B2-9",
+              "type": "普通"
+            },
+            {
+              "plate": "B2-SECOND-8",
+              "type": "普通"
+            }
+          ]
+        },
+        {
+          "id": "住戶10",
+          "requests": [
+            {
+              "plate": "B2-10",
+              "type": "充電"
+            }
+          ]
+        },
+        {
+          "id": "住戶11",
+          "requests": [
+            {
+              "plate": "B2-11",
+              "type": "無障礙"
+            },
+            {
+              "plate": "B2-SECOND-10",
+              "type": "普通"
+            }
+          ]
+        },
+        {
+          "id": "住戶12",
+          "requests": [
+            {
+              "plate": "B2-12",
+              "type": "重機"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

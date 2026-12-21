@@ -1,0 +1,38 @@
+# 停車位抽籤工作台
+
+純本機 JavaScript、無第三方執行期依賴的靜態網站。資料不會傳到伺服器。設定頁編輯 JSON，各樓層有獨立頁籤；可載入 SVG、點選車位編輯，以及切換相鄰關係與結果圖層。
+
+## 執行
+
+需要 Node.js 22（測試、建置）與 Python 3（開發伺服器）。
+
+```sh
+npm run dev
+# 開啟 http://localhost:5173
+npm test
+npm run build
+```
+
+部署 dist/ 即可。GitHub Settings → Pages → Source 選 GitHub Actions；main 通過測試後自動部署。所有路徑皆為相對路徑，支援 repository Pages 子路徑。
+
+## 資料格式
+
+完整範例在 examples/parking.json 與 examples/demand.json。初次開啟自動載入虛構範例。
+
+車位設定：`vehicleTypes` 將車種名稱對應必要屬性陣列，必須包含 `普通: []`。`floors` 包含不同字串 `id`、選填 `name` 及非空 `slots`。車位有字串 `id`、字串陣列 `attributes`、非負整數 `preference`，以及選填陣列 `leftRight`、`frontBack`（各最多兩個同樓層車位 ID，不要求雙向宣告）。車位 ID 在樓層內唯一，跨樓層可重用；喜好順序從 0 開始，允許並列或跳號。
+
+需求設定：`floors: [{id, users: [{id, requests: [{plate, type}]}]}]`。使用人 ID 在各樓層內唯一；需求陣列順序代表第一、第二等需求。無需求的樓層可省略。
+
+SVG 每個車位用 `<g data-slot-id="B1-01">…</g>` 或元素 `id` 對應車位，應提供 viewBox。每樓層分別載入；必須涵蓋該樓層全部車位。匯入會以白名單移除腳本、樣式、外部參照等內容，複雜 SVG 可能需要先簡化。未載入 SVG 時自動產生網格圖。金色線為左右關係，藍色線為前後關係。
+
+## 分配規則
+
+每個樓層獨立，逐輪以 Fisher–Yates 洗牌決定本輪使用人順位，隨機索引來自 Web Crypto 並以 rejection sampling 避免取模偏差。依順位從剩餘且完全涵蓋車種屬性的車位中選最小 preference；並列可隨機或按 ID。本輪無匹配則未分配，仍參與下輪。普通沒有必要屬性，也可能分到特殊位。這版依最新規則，不做同戶相鄰最佳化。
+
+套用設定、編輯車位或重新抽籤會清除舊結果。匯出結果含當次設定、需求、規則、時間與每輪順位（含未分配記錄）。車位與需求匯出以編輯區內容為準，會先套用設定並清除結果；需要保存抽籤結果時請先匯出完整結果。
+
+資料與 SVG 僅存在記憶體，重新整理會遺失；請下載備份。SVG 不包含在結果 JSON 中，需保留原始檔案。純前端無法阻止操作者修改程式或重抽，也不提供多人同步或可驗證公平性的證明。請勿將真實個資提交到 repository。
+
+## License
+
+Licensed under the GNU General Public License version 3 only (`GPL-3.0-only`). See [LICENSE](LICENSE).
