@@ -257,3 +257,7 @@ button:disabled {
 #map.panning * {
   cursor: grabbing;
 }
+
+#demo {
+  margin-left: auto;
+}
