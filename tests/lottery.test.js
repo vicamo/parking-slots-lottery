@@ -99,3 +99,47 @@ test('拒絕重複 ID 與無效相鄰', () => {
   c.floors[0].slots[1].id = 'a';
   assert.throws(() => validate(c, { floors: [] }));
 });
+
+test('省略車種等同普通，結果包含預設車種且不修改輸入', () => {
+  const demand = {
+    floors: [
+      {
+        id: 'B1',
+        users: [
+          {
+            id: 'u',
+            requests: [{ plate: 'x' }, { plate: 'y' }, { plate: 'z' }],
+          },
+        ],
+      },
+    ],
+  };
+  const original = structuredClone(demand);
+  const explicit = structuredClone(demand);
+  for (const request of explicit.floors[0].users[0].requests)
+    request.type = '普通';
+  const result = draw(config, demand, { pick: () => 0 });
+  assert.deepEqual(result, draw(config, explicit, { pick: () => 0 }));
+  assert.deepEqual(
+    result.map((r) => r.slot),
+    ['a', 'b', null],
+  );
+  assert.ok(result.every((r) => r.type === '普通'));
+  assert.deepEqual(demand, original);
+});
+
+test('預設車種仍須設定，明確的無效車種不會套用預設', () => {
+  const demand = {
+    floors: [{ id: 'B1', users: [{ id: 'u', requests: [{ plate: 'x' }] }] }],
+  };
+  const missing = structuredClone(config);
+  delete missing.vehicleTypes.普通;
+  assert.throws(() => validate(missing, demand), /普通車種/);
+  const nonempty = structuredClone(config);
+  nonempty.vehicleTypes.普通 = ['充電'];
+  assert.throws(() => validate(nonempty, demand), /普通車種/);
+  for (const type of ['', null, '不存在']) {
+    demand.floors[0].users[0].requests[0].type = type;
+    assert.throws(() => validate(config, demand), /車牌或車種無效/);
+  }
+});

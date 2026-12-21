@@ -67,7 +67,10 @@ export function validate(config, demand) {
         if (
           typeof r.plate !== 'string' ||
           !r.plate.trim() ||
-          !Object.hasOwn(config.vehicleTypes || {}, r.type)
+          !Object.hasOwn(
+            config.vehicleTypes || {},
+            r.type === undefined ? '普通' : r.type,
+          )
         )
           errors.push(`${u.id}: 車牌或車種無效`);
     }
@@ -107,7 +110,13 @@ export function draw(
         pick,
       );
       order.forEach((u, i) => {
-        const request = u.requests[round],
+        const request = {
+            ...u.requests[round],
+            type:
+              u.requests[round].type === undefined
+                ? '普通'
+                : u.requests[round].type,
+          },
           attrs = config.vehicleTypes[request.type];
         let candidates = [...available.values()].filter((s) =>
           attrs.every((a) => s.attributes.includes(a)),

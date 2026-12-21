@@ -21,7 +21,7 @@ npm run build
 
 車位設定：`vehicleTypes` 將車種名稱對應必要屬性陣列，必須包含 `普通: []`。`floors` 包含不同字串 `id`、選填 `name` 及非空 `slots`。車位有字串 `id`、字串陣列 `attributes`、非負整數 `preference`，以及選填陣列 `leftRight`、`frontBack`（各最多兩個同樓層車位 ID，不要求雙向宣告）。車位 ID 在樓層內唯一，跨樓層可重用；喜好順序從 0 開始，允許並列或跳號。
 
-需求設定：`floors: [{id, users: [{id, requests: [{plate, type}]}]}]`。使用人 ID 在各樓層內唯一；需求陣列順序代表第一、第二等需求。無需求的樓層可省略。
+需求設定：`floors: [{id, users: [{id, requests: [{plate, type}]}]}]`。`type` 可省略，預設為「普通」；明確指定的車種必須存在於 `vehicleTypes`，空字串或 `null` 無效。使用人 ID 在各樓層內唯一；需求陣列順序代表第一、第二等需求。無需求的樓層可省略。
 
 SVG 每個車位用 `<g data-slot-id="B1-01">…</g>` 或元素 `id` 對應車位，應提供 viewBox。每樓層分別載入；必須涵蓋該樓層全部車位。匯入會以白名單移除腳本、樣式、外部參照等內容，複雜 SVG 可能需要先簡化。未載入 SVG 時自動產生網格圖。金色線為左右關係，藍色線為前後關係。
 
