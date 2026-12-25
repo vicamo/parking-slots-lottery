@@ -19,3 +19,10 @@ updates:
       day: monday
       time: '09:00'
       timezone: Asia/Taipei
+  - package-ecosystem: pip
+    directory: /tools
+    schedule:
+      interval: weekly
+      day: monday
+      time: '09:00'
+      timezone: Asia/Taipei
