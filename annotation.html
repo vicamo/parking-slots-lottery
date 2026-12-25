@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>停車格圖面標註</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./src/annotation.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>停車格圖面標註</h1>
+        <p>劃過一排車格，檢查填色範圍與外框，再確認加入。</p>
+      </div>
+    </header>
+    <main>
+      <div class="toolbar">
+        <label
+          >圖面 SVG／PNG
+          <input id="drawing" type="file" accept=".svg,.png" /></label
+        ><label>匯入標註 <input id="import" type="file" accept=".json" /></label
+        ><button id="save">儲存標註 JSON</button
+        ><button id="svgExport">匯出車位 SVG</button
+        ><button id="configExport">匯出車位設定</button>
+      </div>
+      <div class="toolbar">
+        <div class="tool-tabs" role="tablist" aria-label="圖面工具">
+          <button id="pan" role="tab" aria-controls="panOptions">
+            平移／選取
+          </button>
+          <button id="rowMode" role="tab" aria-controls="markOptions">
+            標記
+          </button>
+          <button id="eraseLines" role="tab" aria-controls="cutOptions">
+            剪開線條
+          </button>
+        </div>
+        <button id="undo">復原</button><button id="redo">重做</button
+        ><output id="total">0 位</output>
+      </div>
+      <section id="panOptions" role="tabpanel">
+        Ctrl／⌘ 點擊增減選取，拖曳空白處平移圖面。<button id="clearSelection">
+          清除選取
+        </button>
+      </section>
+      <section id="markOptions" role="tabpanel" hidden>
+        <div class="toolbar">
+          <label
+            >填色搜尋距離（圖面單位）<input
+              id="fillRadius"
+              type="number"
+              min="5"
+              max="200"
+              value="30"
+          /></label>
+          <label
+            >線條亮度門檻（1–254）<input
+              id="fillThreshold"
+              type="number"
+              min="1"
+              max="254"
+              value="190"
+          /></label>
+          <button id="searchAll">依目前標註搜尋全圖</button
+          ><button id="searchCancel" disabled>取消搜尋</button>
+          <button id="fillAccept" disabled>確認全部車格</button
+          ><button id="fillCancel" disabled>清除待確認</button>
+        </div>
+      </section>
+      <section id="cutOptions" role="tabpanel" hidden>
+        <label
+          >剪線筆寬（圖面單位）<input
+            id="eraseWidth"
+            type="number"
+            value="0.6"
+            min="0.1"
+            max="50"
+            step="0.1" /></label
+        ><button id="clearMasks">恢復全部線條</button>
+        <p>
+          劃過要暫時剪開的干擾線，不改原圖；可復原。請勿剪開真正的車格邊界。
+        </p>
+      </section>
+      <p>
+        開啟「畫筆標記車格」，按住滑鼠劃過車格內部，放開後產生填色與外框；可連續劃多筆累積。重複車格自動略過，文字與漏色位置不會加入。確認範圍後按「確認全部車格」。標註儲存不含原圖，下次請重新載入同一份圖面。
+      </p>
+      <div class="annotation-layout">
+        <div id="viewport">
+          <svg
+            id="canvas"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 1200 800"
+          >
+            <image id="background" width="1200" height="800" />
+            <g id="overlay"></g>
+          </svg>
+        </div>
+        <div class="annotation-zoom" role="group" aria-label="圖面縮放">
+          <button id="plus" aria-label="放大">+</button
+          ><button id="minus" aria-label="縮小">−</button
+          ><button id="fit" aria-label="符合寬度">=</button>
+        </div>
+        <article>
+          <h2>車格屬性</h2>
+          <p id="selectionInfo">尚未選取車格</p>
+          <label>區域 ID <input id="areaId" type="text" value="B1" /></label
+          ><label
+            >匯出 ID 前綴（未設定車格）<input
+              id="prefix"
+              type="text"
+              value="B1-"
+          /></label>
+          <label
+            >車格 ID <input id="slotId" type="text" placeholder="可手動輸入"
+          /></label>
+          <label
+            ><input id="showIds" type="checkbox" checked />顯示車格 ID</label
+          >
+          <details class="attribute-select">
+            <summary id="attributeSummary">車位屬性：無</summary>
+            <div id="attributeChoices"></div>
+            <button id="clearAttributes">清空屬性</button>
+          </details>
+          <label
+            >喜好順序<input id="preference" type="number" min="0" value="0"
+          /></label>
+          <button id="update">套用至選取車格</button
+          ><button id="delete">刪除選取車格</button>
+          <button id="suggestAccessible">依尺寸找無障礙候選</button
+          ><button id="applyAccessible" disabled>確認候選為無障礙</button>
+        </article>
+      </div>
+      <p id="message" role="status"></p>
+    </main>
+    <script type="module" src="./src/annotation.js"></script>
+  </body>
+</html>

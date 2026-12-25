@@ -1,0 +1,86 @@
+.annotation-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px 280px;
+  gap: 16px;
+}
+#viewport {
+  overflow: auto;
+  height: 70vh;
+  background: #dde3df;
+  border: 1px solid #a7bfb0;
+}
+#canvas {
+  display: block;
+  width: 100%;
+  touch-action: none;
+  user-select: none;
+}
+#overlay polygon {
+  fill: #f2b644;
+  fill-opacity: 0.25;
+  stroke: #c27b10;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+}
+#overlay .selected {
+  stroke: #126fbd;
+  stroke-width: 2;
+}
+#overlay circle {
+  fill: white;
+  stroke: #126fbd;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+  cursor: move;
+}
+#overlay text {
+  fill: #754500;
+}
+#message {
+  white-space: pre-wrap;
+}
+@media (max-width: 800px) {
+  .annotation-layout {
+    grid-template-columns: minmax(0, 1fr) 44px;
+  }
+  .annotation-layout > article {
+    grid-column: 1 / -1;
+  }
+}
+
+#overlay .fill-preview {
+  fill: none;
+  stroke: #168449;
+  stroke-width: 2;
+  stroke-dasharray: 5 3;
+}
+
+#overlay text {
+  pointer-events: none;
+}
+.annotation-zoom {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-self: start;
+  position: sticky;
+  top: 12px;
+}
+.annotation-zoom button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font-size: 24px;
+}
+.tool-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid #a7bfb0;
+}
+[role='tabpanel'] {
+  padding: 12px;
+  background: #fff;
+  border: 1px solid #d6e0d6;
+  margin-bottom: 12px;
+}

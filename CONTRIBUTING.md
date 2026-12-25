@@ -55,3 +55,11 @@ Pages publishes one combined site, backed by the generated `pages-archive` branc
 Existing `v0.2.0` is not backfilled. Future Release Please releases explicitly dispatch `pages.yml` with the new tag, including when Release Please uses `GITHUB_TOKEN`. The workflow checks out and validates that tag before building; archive assembly runs from the workflow source. To retry a release deployment, manually run **Check and deploy Pages** on `main` and provide `release_tag`. Only stable `vMAJOR.MINOR.PATCH` tags are accepted. Leave the input blank to update the development build.
 
 Published version directories are reused on retries. Publishing an older release cannot replace the root's newer stable version. All archive updates and Pages deployments share a concurrency group with queued runs, preserving version directories across development and release deployments. The `pages-archive` branch stores build output only; do not use it for development. Keep the Pages source set to GitHub Actions and allow the workflow's `main` branch to deploy to the `github-pages` environment. No additional secret is required for the release dispatch.
+
+## Standalone annotation page
+
+Run `npm ci` and `npm run dev`, then open `/annotation.html` directly. The application pages do not link to this tool. Image processing runs locally in the browser.
+
+The annotation file retains internal geometry IDs separately from `slotId`, which is the building drawing's manually entered bay number. Legacy row annotations are expanded into individual selectable bays when imported. Removing a bay does not renumber verified IDs. The legacy `facing` field is no longer used and is removed when importing. Unset bay IDs display `?`; exports use internal fallback IDs until a bay number is entered.
+
+Accessibility suggestions use the relative area and aspect ratio of annotated bays. They are proposals rather than automatic relabeling; selection can be adjusted before confirmation. Charging and motorcycle attributes are explicit multi-select attributes and cannot be inferred from geometry alone.
